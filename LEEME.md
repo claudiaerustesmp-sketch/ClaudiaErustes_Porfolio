@@ -194,8 +194,7 @@ direcciones de los casos apuntan a
 de GitHub Pages del repositorio. Si algún día cambias de repositorio o usas un
 dominio propio, busca esa dirección en los archivos HTML y cámbiala.
 
-**El CV.** El enlace *Descargar CV* apunta a `cv-claudia-erustes.pdf` en la raíz.
-Sube el archivo con ese nombre exacto o el enlace no funcionará.
+**El CV.** Está en la raíz como `cv-claudia-erustes.pdf`. Para actualizarlo, sustituye el archivo manteniendo ese nombre.
 
 **Las imágenes de «Otros trabajos».** Esa sección espera un archivo que todavía
 no existen. Mientras falten, se ven recuadros grises con el nombre del archivo que
