@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sistema multimarca · Caso de estudio UX/UI · Claudia Erustes Barba</title>
+<meta content="Diseño de interfaz para email: siete sistemas de diseño, arquitectura de la información y jerarquía de acción en campañas que se leen en móvil." name="description"/>
+<script>
+document.documentElement.className += " js";
+
+/* Un caso empieza por su título. Al volver a él, el navegador recupera por su
+   cuenta dónde te quedaste y, como estas páginas son largas, lo normal era
+   abrirlas por el final. Aquí se desactiva esa recuperación; el índice sí la
+   conserva, porque al volver de un proyecto conviene caer en la ficha desde la
+   que saliste. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* Y si la página vuelve de la caché del navegador, que tampoco recuerde. */
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) window.scrollTo(0, 0);
+});
+
+/* Caso aparte: los visores que meten la web dentro de un iframe (la vista
+   previa de Claude, por ejemplo). Ahí el que se desplaza es el marco de fuera,
+   la página de dentro siempre está en y=0 y no puede mover al de fuera: son
+   orígenes distintos. Lo único que sí lo arrastra es el foco, porque el
+   navegador trae a la vista lo que se enfoca aunque esté dentro de un marco.
+   En la web publicada esto no se ejecuta: la condición no se cumple. */
+if (window.parent !== window) {
+  var alPrincipio = function () {
+    var t = document.querySelector('h1');
+    if (!t) return;
+    t.setAttribute('tabindex', '-1');
+    t.focus();
+  };
+  window.addEventListener('load', function () {
+    alPrincipio();
+    setTimeout(alPrincipio, 350);
+  });
+}
+</script>
+<link href="../imagenes/icono-32.png" rel="icon" sizes="32x32"/>
+<link href="../imagenes/icono-180.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Claudia Erustes Barba" property="og:site_name"/>
+<meta content="Sistema multimarca · Caso de estudio UX/UI · Claudia Erustes Barba" property="og:title"/>
+<meta content="Diseño de interfaz para email: siete sistemas de diseño, arquitectura de la información y jerarquía de acción en campañas que se leen en móvil." property="og:description"/>
+<meta content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/og-claudia-erustes.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Claudia Erustes Barba · Diseño de producto digital UX/UI" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&amp;family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500&amp;family=Delius&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Poppins:wght@400;500;600&amp;family=Questrial&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&amp;family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500&amp;family=Delius&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Poppins:wght@400;500;600&amp;family=Questrial&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&amp;family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500&amp;family=Delius&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Poppins:wght@400;500;600&amp;family=Questrial&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&amp;family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500&amp;family=Delius&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Poppins:wght@400;500;600&amp;family=Questrial&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&amp;family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500&amp;family=Delius&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Poppins:wght@400;500;600&amp;family=Questrial&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<style>
+
+:root {
+  --papel:      #FAFAFA;
+  --papel-hond: #EDF1F7;
+  --tinta:      #101C2B;
+  --gris:       #586A80;
+  --gris-claro: #5E6F88;
+  --linea:      #D6DEE9;
+  --acento:     #163E6F;
+  --acento-luz: #B4C7E6;
+  --tinta-rotulo: #93A3B8;
+  --rayado: rgba(88, 106, 128, 0.07);
+  --sombra-tarjeta-1: rgba(16, 28, 43, 0.04);
+  --sombra-tarjeta-2: rgba(16, 28, 43, 0.10);
+
+  --display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --texto:   "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --t-nota: 0.6875rem;
+  --t-xs:   0.8125rem;
+  --t-s:    0.875rem;
+  --t-m:    1rem;
+  --t-l:    1.25rem;
+  --t-xl:   clamp(1.5rem, 1rem + 2vw, 2.25rem);
+
+  /* Margen lateral: 24 px en móvil, 56 en pantalla grande. */
+  --margen: clamp(1.5rem, 3.5vw, 3.5rem);
+
+  /* Tope de anchura. A partir de 1600 px la página deja de estirarse y lo que
+     sobra se reparte como margen. Sin esto, en un monitor de 27 pulgadas el
+     nombre se quedaba en una esquina y las dos columnas de cada sección se
+     separaban tanto que dejaban de leerse juntas. */
+  --ancho-max: 100rem;
+  --hueco:  clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: var(--t-s);
+  line-height: 1.55;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--tinta); color: var(--papel); }
+
+:focus-visible {
+  outline: 1px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* Lo que lleva tabindex="-1" no se alcanza con el tabulador: solo recibe el
+   foco por código. En los casos, el título lo recibe al cargar dentro de un
+   visor, para arrastrar el marco de fuera hasta arriba, y el navegador le
+   dibujaba su recuadro alrededor. Ahí no informa de nada y se ve. Lo que sí se
+   recorre con teclado conserva el suyo. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.75rem 1.25rem;
+  font-size: var(--t-s);
+  text-decoration: none;
+}
+
+.saltar:focus { left: 0; }
+
+/* ============================================================
+   Rejilla editorial: 12 columnas, con los filetes a la vista
+   ============================================================ */
+
+.marco {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hueco);
+}
+
+.filete { border-top: 1px solid var(--linea); }
+
+/* Etiquetas de dato, en minúscula como en la referencia editorial */
+.dato {
+  font-size: var(--t-nota);
+  line-height: 1.45;
+  color: var(--gris-claro);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.valor {
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+.valor a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--linea);
+  transition: border-color 0.15s ease;
+}
+
+.valor a:hover { border-color: var(--tinta); }
+
+/* ---------- Encabezado de sección ---------- */
+
+.seccion { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+.seccion__cabeza {
+  padding-top: 0.9rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: baseline;
+}
+
+.seccion__rotulo {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.seccion__titulo {
+  grid-column: 5 / 11;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-s);
+  margin: 0;
+}
+
+.seccion__cuenta {
+  grid-column: 11 / -1;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  text-align: right;
+  margin: 0;
+}
+
+/* ---------- Contacto ---------- */
+
+.contacto {
+  background: var(--tinta);
+  color: var(--papel);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.contacto .dato { color: var(--tinta-rotulo); }
+
+.contacto__titular {
+  grid-column: 1 / -1;
+  /* El correo es una cadena larga sin sitios por donde partir: en una pantalla
+     de 320 px no cabía y sacaba 2 px de barra horizontal. Así parte si hace
+     falta, y solo hace falta por debajo de 360 px. */
+  overflow-wrap: anywhere;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 4.4vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.contacto__titular a { text-decoration: none; }
+.contacto__titular a:hover { color: var(--acento-luz); }
+
+.contacto__col { display: grid; gap: 0.3rem; align-content: start; }
+.contacto__col:nth-of-type(1) { grid-column: 1 / 4; }
+.contacto__col:nth-of-type(2) { grid-column: 4 / 7; }
+.contacto__col:nth-of-type(3) { grid-column: 7 / 10; }
+.contacto__col:nth-of-type(4) { grid-column: 10 / -1; }
+
+.contacto__col a { color: var(--acento-luz); text-decoration: none; }
+.contacto__col a:hover { color: var(--papel); }
+
+.contacto .valor { color: var(--papel); }
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: 1rem;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  border-top: 1px solid var(--linea);
+}
+
+.pie span:nth-of-type(1) { grid-column: 1 / 5; }
+.pie span:nth-of-type(2) { grid-column: 5 / 10; }
+.pie span:nth-of-type(3) { grid-column: 10 / -1; text-align: right; }
+
+.pie a { color: var(--gris); }
+
+/* ---------- Marca de posición mientras falta una imagen ---------- */
+
+.hueco-img {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  text-align: center;
+  padding: 1rem;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, var(--rayado) 12px 24px);
+}
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 62rem) {
+  .portada__frase { grid-column: 1 / 9; }
+  .portada__ficha { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+  .proyecto__titulo { grid-column: 2 / -1; margin-bottom: 1.25rem;
+}
+  .proyecto__meta { grid-column: 2 / 7; }
+  .proyecto__texto { grid-column: 7 / -1; }
+  .sobre__texto { grid-column: 1 / 8; }
+  .sobre__retrato { grid-column: 9 / -1; }
+  .otro { grid-column: span 6; }
+  .contacto__titular { grid-column: 1 / -1; }
+  .contacto__col:nth-of-type(1) { grid-column: 1 / 7; }
+  .contacto__col:nth-of-type(2) { grid-column: 7 / -1; }
+  .contacto__col:nth-of-type(3) { grid-column: 1 / 7; margin-top: 1.5rem; }
+  .contacto__col:nth-of-type(4) { grid-column: 7 / -1; margin-top: 1.5rem; }
+}
+
+@media (max-width: 44rem) {
+
+  .seccion__rotulo { grid-column: 1 / 7; }
+  .seccion__titulo { grid-column: 1 / -1; margin-top: 0.4rem; }
+  .seccion__cuenta { grid-column: 7 / -1; grid-row: 1; }
+
+  .portada__frase,
+  .proyecto__medio,
+  .proyecto__titulo,
+  .proyecto__meta,
+  .proyecto__texto,
+  .sobre__texto,
+  .sobre__retrato,
+  .otro,
+  .tabla__clave,
+  .tabla__valor { grid-column: 1 / -1; }
+
+  .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+  .proyecto__meta { grid-template-columns: repeat(2, 1fr); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+  .sobre__retrato { max-width: 18rem; margin-top: 2rem; }
+  .tabla__valor { margin-top: 0.6rem; }
+  .pie span:nth-of-type(1),
+  .pie span:nth-of-type(2),
+  .pie span:nth-of-type(3) { grid-column: 1 / -1; text-align: left; }
+  .pie span:nth-of-type(2) { margin-block: 0.3rem; }
+}
+
+/* ---------- Entrada al hacer scroll ---------- */
+
+.js .revela {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.revela.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .revela { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Estilos propios de las páginas de caso.
+   Se añaden al sistema base compartido con el inicio.
+   ============================================================ */
+
+/* ---------- Cabecera del caso ---------- */
+
+.caso { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem); }
+
+.caso__titulo {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 9vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.caso__entrada {
+  grid-column: 1 / 7;
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.caso__ficha {
+  grid-column: 8 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+  align-content: start;
+}
+
+.caso__enlaces {
+  grid-column: 1 / -1;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.caso__portada {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--papel-hond);
+  overflow: hidden;
+}
+
+.caso__portada img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Bloques de contenido ---------- */
+
+.bloque {
+  padding-top: 0.9rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.bloque__indice {
+  grid-column: 1 / 2;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.bloque__titulo {
+  grid-column: 2 / 5;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-s);
+  margin: 0;
+}
+
+.bloque__cuerpo { grid-column: 6 / -1; }
+
+.bloque__cuerpo > * { max-width: 60ch; }
+.bloque__cuerpo > :first-child { margin-top: 0; }
+.bloque__cuerpo > :last-child { margin-bottom: 0; }
+
+.bloque__cuerpo p {
+  margin: 0 0 1.1rem;
+  font-size: var(--t-m);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.bloque__cuerpo h3 {
+  font-size: var(--t-s);
+  font-weight: 500;
+  margin: 2rem 0 0.6rem;
+}
+
+.bloque__cuerpo ul { padding-left: 1.1rem; margin: 0 0 1.1rem; }
+.bloque__cuerpo li { margin-bottom: 0.5rem; font-size: var(--t-m); line-height: 1.5; }
+
+.destacado {
+  font-size: var(--t-l);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  border-left: 1px solid var(--tinta);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  max-width: 38ch;
+}
+
+/* ---------- Figuras ---------- */
+
+.figura { margin: 2rem 0 0; max-width: none; }
+
+.figura__marco {
+  aspect-ratio: 3 / 2;
+  background: var(--papel-hond);
+  overflow: hidden;
+}
+
+.figura__marco img { width: 100%; height: 100%; object-fit: cover; }
+.figura__marco--panoramica { aspect-ratio: 3 / 1; }
+.figura__marco--alta { aspect-ratio: 4 / 5; max-width: 20rem; }
+
+.figura figcaption,
+.pie-figura {
+  font-size: var(--t-nota);
+  color: var(--gris);
+  margin-top: 0.7rem;
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+  max-width: none;
+}
+
+.galeria .figura { margin: 0; }
+.galeria .figura__marco { aspect-ratio: 4 / 5; }
+
+/* ---------- Paleta de color ---------- */
+
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.muestra { font-size: var(--t-nota); }
+
+.muestra span {
+  display: block;
+  height: 4rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--linea);
+}
+
+.muestra b { font-weight: 400; display: block; }
+.muestra i { font-style: normal; color: var(--gris); }
+
+/* ---------- Secuencias numeradas ---------- */
+
+.pasos,
+.secuencia {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  counter-reset: paso;
+  max-width: 60ch;
+}
+
+.pasos li,
+.secuencia li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--linea);
+  font-size: var(--t-m);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pasos li::before,
+.secuencia li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  line-height: 1.7;
+}
+
+.secuencia b { font-weight: 500; }
+
+/* ---------- Fichas de persona ---------- */
+
+.perfiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.perfil img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+}
+
+.perfil h3 { font-size: var(--t-xs); font-weight: 500; margin: 0 0 0.2rem; }
+.perfil p { font-size: var(--t-nota); color: var(--gris); margin: 0; line-height: 1.5; }
+
+/* ---------- Cifras destacadas ---------- */
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.cifra b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.cifra span {
+  display: block;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Listas de datos en dos columnas ---------- */
+
+.clientes,
+.limites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 1.25rem 1.5rem;
+  margin: 2rem 0 0;
+  max-width: none;
+  font-size: var(--t-xs);
+}
+
+.clientes b,
+.limite-item b { font-weight: 500; display: block; margin-bottom: 0.2rem; }
+.clientes span,
+.limite-item span { color: var(--gris); line-height: 1.5; }
+
+.mujeres {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 60ch;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: var(--t-xs);
+}
+
+.mujeres li { break-inside: avoid; margin-bottom: 0.8rem; }
+.mujeres span { display: block; color: var(--gris); font-size: var(--t-nota); }
+
+/* ---------- Embudo ---------- */
+
+.embudo { margin: 1.75rem 0 0; max-width: none; }
+
+.embudo__paso {
+  width: var(--w);
+  min-width: 14rem;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.7rem 1rem;
+  margin-bottom: 4px;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.embudo__num { font-size: var(--t-nota); opacity: 0.55; }
+.embudo__paso b { font-weight: 500; font-size: var(--t-xs); }
+.embudo__paso span { display: block; font-size: var(--t-nota); opacity: 0.75; }
+
+/* ---------- Priorización ICE ---------- */
+
+.ice { margin: 1.75rem 0 0; max-width: none; font-size: var(--t-xs); }
+
+.ice__grupo {
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.ice__grupo:first-child { margin-top: 0; }
+.ice__fila { margin-bottom: 0.7rem; }
+.ice__fila b { font-weight: 400; }
+.ice__fila i { font-style: normal; color: var(--gris); }
+
+.ice__pista { height: 1.25rem; background: var(--papel-hond); margin-top: 0.3rem; }
+
+.ice__barra {
+  height: 100%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: var(--t-nota);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+}
+
+.ice__fila--despues .ice__barra { background: var(--gris); }
+
+/* ---------- Piezas de mailing ---------- */
+
+.piezas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.pieza { margin: 0; }
+
+.pieza img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--linea);
+}
+
+.pieza figcaption { margin-top: 0.6rem; font-size: var(--t-nota); }
+.pieza b { font-weight: 500; display: block; }
+.pieza span { color: var(--gris); }
+
+.pieza-larga { max-width: 20rem; margin: 2rem 0 0; }
+.pieza-larga img { width: 100%; border: 1px solid var(--linea); }
+
+/* ---------- Fases del proceso ---------- */
+
+.fases { margin: 1.75rem 0 0; max-width: none; }
+
+.fase {
+  border-top: 1px solid var(--linea);
+  padding-block: 1.25rem;
+}
+
+.fase:last-child { border-bottom: 1px solid var(--linea); }
+
+.fase__cabeza {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.fase__num { font-size: var(--t-nota); color: var(--gris-claro); }
+
+.fase__nombre {
+  font-weight: 600;
+  font-size: var(--t-s);
+  margin: 0;
+}
+
+.fase__ritmo { font-size: var(--t-nota); color: var(--gris); }
+
+.fase ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: etapa;
+  display: grid;
+  gap: 0.55rem;
+  max-width: 58ch;
+}
+
+.fase li {
+  counter-increment: etapa;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.6rem;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fase li::before {
+  content: counter(etapa);
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  line-height: 1.6;
+}
+
+.fase li b { font-weight: 500; }
+
+/* ---------- Enlace destacado ---------- */
+
+.visitar {
+  font-size: var(--t-xs);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.visitar:hover { border-color: var(--tinta); }
+
+/* ---------- Siguiente proyecto ---------- */
+
+.siguiente {
+  padding-top: 0.9rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: baseline;
+}
+
+.siguiente__aviso {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.siguiente__titulo {
+  grid-column: 5 / -1;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1rem + 4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.siguiente__titulo a { text-decoration: none; transition: color 0.15s ease; }
+.siguiente__titulo a:hover { color: var(--acento); }
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 62rem) {
+  .caso__entrada { grid-column: 1 / 9; }
+  .caso__ficha { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+  .bloque__titulo { grid-column: 2 / 6; }
+  .bloque__cuerpo { grid-column: 6 / -1; }
+}
+
+@media (max-width: 44rem) {
+  .caso__entrada,
+  .caso__ficha,
+  .bloque__titulo,
+  .bloque__cuerpo,
+  .siguiente__titulo { grid-column: 1 / -1; }
+
+  .caso__ficha { grid-template-columns: repeat(2, 1fr); }
+  .bloque__indice { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+  .bloque__titulo { margin-bottom: 1rem; }
+  .siguiente__aviso { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+  .mujeres { columns: 1; }
+}
+
+/* ---------- Marcas ---------- */
+
+/* Cada marca: a la izquierda qué resuelve su sistema y con qué envíos se
+   usa; a la derecha, sus piezas reproducidas en código. Sin capturas. */
+.marcas-indice {
+  list-style: none; padding: 0; margin: 1.75rem 0 0; max-width: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0.6rem 1.5rem;
+}
+.marcas-indice li { border-top: 1px solid var(--linea); padding-top: 0.5rem; font-size: var(--t-s); }
+.marcas-indice a { color: var(--tinta); text-decoration: none; display: block; }
+.marcas-indice a:hover { color: var(--acento); }
+.marcas-indice span { color: var(--gris); font-size: var(--t-nota); }
+
+.marcas { margin-top: clamp(2rem, 4vw, 3.25rem); }
+
+.marca {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: start;
+  border-top: 1px solid var(--tinta);
+  padding: 1.25rem 0 clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 5rem;
+}
+
+.marca__nombre { font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+.marca__sector { font-size: 0.8125rem; color: var(--gris-claro); margin: 0.35rem 0 1rem; }
+.marca__criterio { font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; color: var(--tinta); max-width: 52ch; margin: 0 0 1.5rem; }
+
+.marca__colores { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.8125rem; color: var(--gris); }
+.marca__colores li { display: flex; align-items: center; gap: 0.45rem; }
+.muestra { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--linea); flex: none; }
+
+.ds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); align-content: start; }
+.ds__item { margin: 0; min-width: 0; }
+.ds__muestra {
+  background: var(--papel-hond); border-radius: 10px; padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  display: grid; place-items: center; min-height: 9rem;
+}
+.ds__muestra .zoom { width: auto; height: auto; }
+.ds__muestra img { display: block; max-width: 100%; max-height: 17rem; width: auto; height: auto; border-radius: 6px; }
+.ds__item figcaption { font-size: 0.875rem; line-height: 1.5; color: var(--gris); margin-top: 0.6rem; }
+.ds__item figcaption b, .marca__imagen b {
+  display: block; font-size: 0.75rem;
+  font-weight: 600; color: var(--tinta); margin-bottom: 0.15rem;
+}
+.marca__imagen { font-size: 0.875rem; line-height: 1.5; color: var(--gris); margin: 1.25rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--linea); }
+
+.marca__envios { margin: 1.25rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--linea); font-size: 0.875rem; color: var(--gris); }
+.marca__envios b { display: block; font-size: 0.75rem; font-weight: 600; color: var(--tinta); margin-bottom: 0.35rem; }
+.marca__envios ul { margin: 0; padding: 0; list-style: none; }
+.marca__envios li { padding: 0.3rem 0; border-bottom: 1px dashed var(--linea); }
+.marca__envios li:last-child { border-bottom: 0; }
+
+/* Portada: los siete sistemas, uno por franja, hechos en código. */
+.vista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vista li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px;
+  max-width: none; background: var(--r-fondo); color: var(--r-tx); border-radius: 12px;
+  padding: 14px 18px; text-align: left; min-height: 64px;
+}
+.vista .nom { font-family: var(--r-t); font-size: 22px; line-height: 1.1; }
+.vista .r-9 .nom { font-style: italic; font-weight: 600; text-transform: uppercase; color: #DA988A; font-size: 24px; }
+.vista .r-ak .nom { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 20px; }
+.vista .r-ic .nom { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 19px; }
+.vista .r-bi .nom { color: #948571; }
+.vista .r-vi .nom { text-transform: uppercase; letter-spacing: 0.22em; font-size: 19px; }
+.vista .r-ca .nom { font-weight: 700; letter-spacing: -0.02em; }
+.vista .r-be .nom { color: #CCBF96; font-size: 26px; letter-spacing: 0.04em; }
+.vista .dots { display: flex; gap: 5px; }
+.vista .dots span { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(127,127,127,.35); }
+.vista .b { zoom: 0.78; white-space: nowrap; margin: 0; }
+@media (max-width: 34rem) {
+  .vista li { grid-template-columns: minmax(0, 1fr) auto; }
+  .vista li .b { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 62rem) {
+  .marca { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) { .ds { grid-template-columns: 1fr; } }
+
+/* ---------- Reproducciones de cada sistema ----------
+   Las piezas del sistema no son capturas: están rehechas aquí en HTML y CSS,
+   con los colores de cada marca y tipografías de Google Fonts lo más cercanas
+   posible a las originales. Donde el original lleva una foto hay un bloque de
+   color. Todo cuelga de .rp y de una clase por marca para no pisar nada. */
+.rp { width: 100%; max-width: 26rem; margin: 0; line-height: 1.35; text-align: center; color: var(--r-tx); font-family: var(--r-b); font-size: 13px; }
+.rp p { margin: 0; max-width: none; }
+.rp .b { display: inline-block; text-decoration: none; }
+.ds__muestra { background: var(--r-fondo, var(--papel-hond)); min-height: 11rem; }
+
+/* 9más5 */
+.r-9 { --r-fondo: #FBF3EA; --r-tx: #202123; --r-b: "Poppins", sans-serif; --r-t: "Cormorant Garamond", serif; }
+.r-9 .t1 { font-family: var(--r-t); font-style: italic; font-weight: 500; font-size: 23px; }
+.r-9 .t2 { font-family: var(--r-t); font-style: italic; font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: #DA988A; margin-top: 6px; }
+.r-9 .cuerpo { font-size: 12px; margin-top: 12px; color: #3a3a3c; }
+.r-9 .b { background: #202123; color: #fff; border-radius: 999px; padding: 12px 26px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(32,33,35,.18); }
+.r-9 .capsula { position: relative; border: 1px solid #202123; border-radius: 999px; padding: 14px 34px; font-family: var(--r-t); font-style: italic; font-size: 17px; }
+.r-9 .capsula b { display: block; font-weight: 600; font-size: 21px; letter-spacing: 0.02em; text-transform: uppercase; }
+.r-9 .capsula::before, .r-9 .capsula::after { content: "✦"; position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 12px; background: #FBF3EA; padding: 0 3px; }
+.r-9 .capsula::before { left: -8px; } .r-9 .capsula::after { right: -8px; }
+.r-9 .tarjeta { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; text-align: left; background: #F9E3DC; border: 1px solid #DA988A; border-radius: 14px; padding: 14px 16px; }
+.r-9 .tarjeta i { font-family: var(--r-t); font-style: normal; font-size: 30px; line-height: 1; color: #E3A99C; grid-row: span 2; }
+.r-9 .tarjeta b { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C5F52; }
+.r-9 .tarjeta span { font-size: 12px; color: #3a3a3c; }
+
+/* Akon */
+.r-ak { --r-fondo: #0E0E0E; --r-tx: #fff; --r-b: "Inter", sans-serif; --r-t: "Archivo", sans-serif; }
+.r-ak .t1 { font-family: var(--r-t); font-stretch: 125%; font-weight: 700; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.r-ak .t2 { font-family: var(--r-t); font-stretch: 125%; font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; margin-top: 8px; text-shadow: 0 0 22px rgba(227,36,27,.85), 0 0 4px rgba(227,36,27,.6); }
+.r-ak .t3 { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 12px; }
+.r-ak .b { font-family: var(--r-t); font-stretch: 125%; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; padding: 11px 26px; border-radius: 999px; border: 1px solid #5c5c5c; background: linear-gradient(#4a4a4a, #2c2c2c); }
+.r-ak .tarjeta { text-align: left; background: #1A1C1E; border: 1px solid #34373a; border-radius: 14px; padding: 12px; }
+.r-ak .foto { height: 84px; border-radius: 9px; background: radial-gradient(ellipse at 50% 110%, #7a0f0a 0%, #1b0504 55%, #0b0b0b 100%); }
+.r-ak .nombre { font-family: var(--r-t); font-stretch: 125%; font-weight: 800; font-size: 14px; text-transform: uppercase; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.r-ak .dto { font-family: var(--r-b); font-weight: 600; font-size: 10px; color: #E3241B; border: 1px solid #E3241B; border-radius: 4px; padding: 1px 5px; background: rgba(227,36,27,.12); }
+.r-ak .desc { font-size: 11px; color: #c9c9c9; margin-top: 6px; }
+.r-ak .aviso { font-size: 10px; color: #c9c9c9; border-left: 2px solid #E3241B; background: #232527; padding: 6px 8px; margin-top: 8px; border-radius: 0 4px 4px 0; }
+.r-ak .tarjeta .b { display: block; text-align: center; font-size: 10px; padding: 7px 0; margin-top: 10px; }
+.r-ak .etiquetas { display: flex; gap: 8px; justify-content: center; }
+.r-ak .etiquetas span { border: 1px solid #5a2a28; background: #241110; border-radius: 6px; padding: 7px 10px; font-family: var(--r-t); font-stretch: 125%; font-weight: 800; font-size: 16px; color: #E3241B; }
+.r-ak .etiquetas small { display: block; font-family: var(--r-b); font-weight: 600; font-size: 9px; letter-spacing: 0.08em; color: #d8d8d8; margin-top: 2px; }
+
+/* International Cosmetic */
+.r-ic { --r-fondo: #0D0E12; --r-tx: #fff; --r-b: "Plus Jakarta Sans", sans-serif; --r-t: "Cormorant Garamond", serif; }
+.r-ic .ventajas { background: #710412; font-size: 8.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 4px; }
+.r-ic .logo { background: #fff; color: #17181c; border-radius: 999px; margin: 12px 10px 0; padding: 9px 0 8px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1; }
+.r-ic .logo small { display: block; font-size: 6.5px; letter-spacing: 0.6em; margin-top: 3px; padding-left: 0.6em; }
+.r-ic .t2 { font-family: var(--r-t); font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+.r-ic .pastilla { display: inline-block; margin-top: 12px; border-radius: 999px; background: rgba(113,4,18,.55); padding: 6px 18px; font-size: 15px; letter-spacing: 0.14em; color: #F3C9CF; }
+.r-ic .cuerpo { font-size: 12px; font-weight: 600; margin-top: 12px; }
+.r-ic .b { background: #710412; color: #fff; border-radius: 999px; padding: 12px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+.r-ic .fila { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; text-align: left; background: #17131A; border: 1px solid #2A2229; border-radius: 8px; padding: 11px 13px; }
+.r-ic .fila + .fila { margin-top: 8px; }
+.r-ic .fila i { font-style: normal; font-size: 15px; color: #8E1022; grid-row: span 2; }
+.r-ic .fila b { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.r-ic .fila span { font-size: 10.5px; color: #A9A6AE; }
+
+/* Bichobola */
+.r-bi { --r-fondo: #F0EFEE; --r-tx: #44382B; --r-b: "Questrial", sans-serif; --r-t: "Delius", cursive; }
+.r-bi .t2 { font-family: var(--r-t); font-size: 31px; line-height: 1.25; color: #948571; }
+.r-bi .cuerpo { font-size: 13px; margin-top: 12px; color: #5d5246; }
+.r-bi .caja { background: #DDD7D0; border-radius: 22px; padding: 18px 20px 20px; }
+.r-bi .caja .t3 { font-family: var(--r-t); font-size: 19px; color: #6B5D50; }
+.r-bi .cupon { margin: 12px auto; max-width: 15rem; border: 2px dashed #B9A48F; border-radius: 8px; background: #F7F2EE; padding: 9px 0; font-family: "Special Elite", monospace; font-size: 17px; letter-spacing: 0.24em; color: #6B5D50; }
+.r-bi .b { background: #6B5D50; color: #fff; border-radius: 999px; padding: 11px 26px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.r-bi .mosaico { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 78px 78px; gap: 8px; }
+.r-bi .mosaico div { position: relative; border-radius: 10px; background: linear-gradient(160deg, #E4DCD3, #CDBFB0); }
+.r-bi .mosaico div:first-child { grid-row: span 2; background: linear-gradient(170deg, #EDE8E1, #D6CCC0); }
+.r-bi .mosaico div:last-child { background: linear-gradient(160deg, #E9D8D2, #D9BDB4); }
+.r-bi .mosaico span { position: absolute; left: 7px; bottom: 7px; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 9.5px; letter-spacing: 0.06em; color: #6B5D50; }
+.r-bi.banda { --r-fondo: #EAE1D9; }
+.r-bi .logo { font-family: "Special Elite", monospace; font-size: 34px; color: #2c2620; }
+.r-bi .nota { font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #8b7f72; margin-top: 10px; }
+
+/* Vinnalia */
+.r-vi { --r-fondo: #EFEFE9; --r-tx: #181818; --r-b: "DM Sans", sans-serif; --r-t: "Cormorant Garamond", serif; }
+.r-vi .t2 { font-family: var(--r-t); font-weight: 500; font-size: 22px; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; }
+.r-vi .raya { width: 9rem; height: 1px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #181818, transparent); }
+.r-vi .cuerpo { font-size: 12.5px; margin-top: 12px; }
+.r-vi.rasgado { --r-fondo: #EFEFE9; }
+.r-vi .rasgado__arriba { height: 74px; background: linear-gradient(#8d7d68, #5b5146); clip-path: polygon(0 0, 100% 0, 100% 78%, 94% 70%, 88% 80%, 80% 72%, 73% 84%, 65% 75%, 57% 86%, 49% 76%, 41% 88%, 33% 78%, 25% 90%, 17% 79%, 9% 88%, 0 80%); }
+.r-vi .rasgado__abajo { height: 34px; }
+.r-vi .ficha { display: grid; grid-template-columns: 1fr 54px; gap: 14px; text-align: left; align-items: center; }
+.r-vi .ficha .n { font-family: var(--r-t); font-weight: 500; font-size: 21px; letter-spacing: 0.12em; text-transform: uppercase; }
+.r-vi .do { display: inline-block; background: #E3D3D0; border-radius: 999px; padding: 3px 10px; font-size: 10px; margin-top: 6px; }
+.r-vi .chips { display: flex; gap: 6px; margin-top: 6px; }
+.r-vi .chips span { border: 1px solid #68302F; border-radius: 999px; padding: 2px 9px; font-size: 10px; }
+.r-vi .antes { font-size: 10px; text-decoration: line-through; color: #555; margin-top: 8px; }
+.r-vi .ahora { font-size: 14px; font-weight: 500; }
+.r-vi .ahora em { font-style: normal; font-weight: 400; font-size: 12px; color: #BB0000; }
+.r-vi .b { background: #68302F; color: #fff; border-radius: 999px; padding: 9px 18px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 10px; }
+.r-vi .botella { margin-top: 36px; height: 150px; border-radius: 9px 9px 5px 5px; background: linear-gradient(90deg, #1b0f10, #3a1c1d 45%, #1b0f10); position: relative; }
+.r-vi .botella::before { content: ""; position: absolute; left: 32%; right: 32%; top: -34px; height: 38px; background: #68302F; border-radius: 3px 3px 0 0; }
+.r-vi .botella::after { content: ""; position: absolute; left: 6px; right: 6px; top: 46px; height: 66px; background: #F3EFE8; }
+.r-vi .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r-vi .datos span { background: #fff; border: 1px solid #68302F; border-radius: 6px; padding: 9px 6px; font-size: 10.5px; }
+
+/* Canallita */
+.r-ca { --r-fondo: #fff; --r-tx: #111720; --r-b: Helvetica, Arial, sans-serif; --r-t: Helvetica, Arial, sans-serif; }
+.r-ca.oscuro { --r-fondo: linear-gradient(#111720, #25323f); --r-tx: #fff; }
+.r-ca .t2 { font-weight: 700; font-size: 30px; line-height: 1.08; letter-spacing: -0.02em; text-transform: uppercase; }
+.r-ca .sobre { font-size: 10.5px; letter-spacing: 0.4em; text-transform: uppercase; opacity: 0.75; margin-bottom: 8px; }
+.r-ca .cuerpo { font-size: 15px; }
+.r-ca .cuerpo mark { background: #111720; color: #fff; padding: 2px 7px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.r-ca .b { border-radius: 999px; padding: 12px 28px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; background: #111720; color: #fff; border: 1.5px solid #111720; }
+.r-ca .b.contorno { background: #fff; color: #111720; border-color: #8a9099; margin-top: 12px; }
+.r-ca .mosaico { display: grid; grid-template-columns: repeat(3, 1fr); height: 110px; }
+.r-ca .mosaico div:nth-child(1) { background: #2F6F66; } .r-ca .mosaico div:nth-child(2) { background: #2B4A6B; } .r-ca .mosaico div:nth-child(3) { background: #EDEAE2; }
+.ds__muestra.sin-margen { padding: 0; overflow: hidden; }
+.ds__muestra.sin-margen .rp { max-width: none; }
+
+/* Beer Republic */
+.r-be { --r-fondo: #003835; --r-tx: #fff; --r-b: "Inter", sans-serif; --r-t: "Bebas Neue", sans-serif; }
+.r-be .t1 { font-family: var(--r-t); font-size: 17px; letter-spacing: 0.02em; color: #CCBF96; }
+.r-be .t2 { font-family: var(--r-t); font-size: 32px; line-height: 1; letter-spacing: 0.02em; margin-top: 4px; }
+.r-be .t3 { font-family: var(--r-t); font-size: 62px; line-height: 0.95; color: #CCBF96; }
+.r-be .b { background: #CCBF96; color: #003835; border-radius: 999px; padding: 11px 28px 9px; font-family: var(--r-t); font-size: 19px; letter-spacing: 0.14em; }
+.r-be .caja { border: 1px solid #CCBF96; border-radius: 16px; padding: 14px 18px 16px; background: rgba(0,0,0,.25); }
+.r-be .caja .t { font-family: var(--r-t); font-size: 25px; letter-spacing: 0.1em; color: #CCBF96; }
+.r-be .codigo { border: 1px solid #CCBF96; border-radius: 9px; padding: 7px 0; margin: 8px 0; font-size: 13px; letter-spacing: 0.42em; color: #E6DDBF; }
+.r-be .caja .l { font-family: var(--r-t); font-size: 16px; letter-spacing: 0.1em; }
+.r-be .caja small { display: block; font-size: 9.5px; letter-spacing: 0.06em; margin-top: 3px; }
+.r-be .prod { border: 1px solid #CCBF96; border-radius: 14px; padding: 10px; max-width: 11rem; margin: 0 auto; }
+.r-be .prod .foto { height: 92px; border-radius: 10px; background: #3A5C58; }
+.r-be .prod .n { font-family: var(--r-t); font-size: 15px; letter-spacing: 0.04em; margin-top: 9px; }
+.r-be .prod .p { font-size: 10.5px; color: #CCBF96; margin: 2px 0 8px; }
+.r-be .prod .b { display: block; background: none; color: #E6DDBF; border: 1px solid #CCBF96; font-size: 11px; padding: 5px 0 3px; letter-spacing: 0.2em; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MAQUETACIÓN DE CASO · la misma retícula que UXFlow AI
+   Barra oscura con tu nombre y el índice del caso, portada partida en
+   dos (texto a la izquierda, imagen sobre fondo oscuro a la derecha),
+   secciones a todo el ancho que alternan papel y blanco, títulos
+   grandes, imágenes que se amplían y un cierre oscuro. Los colores y la
+   letra son los del porfolio; la estructura es la de UXFlow. Este bloque
+   es idéntico en los ocho casos: si lo cambias, cámbialo en todos.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --c-wrap: 1280px;
+  --c-pad: clamp(20px, 5vw, 72px);
+  --c-sec: clamp(56px, 7.5vw, 112px);
+  --c-hueco: clamp(32px, 5vw, 80px);
+
+  /* Colores de esta capa. Todos salen del azul de marca: ni un blanco ni
+     un negro puros. */
+  --blanco:          #FDFEFF;
+  --c-oscuro:        var(--tinta);
+  --c-oscuro-velo:   rgba(16, 28, 43, 0.97);
+  --c-oscuro-linea:  #2A3B52;
+  --c-oscuro-borde:  #4A5D78;
+  --c-oscuro-num:    #8597B0;
+  --c-sobre-oscuro:  var(--blanco);
+  --c-sobre-oscuro-2: var(--acento-luz);
+  --c-visor:         rgba(10, 18, 30, 0.96);
+  --c-visor-fondo:   rgba(10, 18, 30, 0.9);
+  --c-visor-barra:   rgba(10, 18, 30, 0.92);
+  --c-pastilla:      rgba(16, 28, 43, 0.88);
+  --c-sombra:        rgba(5, 10, 18, 0.45);
+  --c-filo-claro:    rgba(253, 254, 255, 0.1);
+}
+
+/* Nada se sale por los lados, y sin crear una caja con scroll propio:
+   con clip, la barra fija sigue funcionando. */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 72px; }
+body { font-size: 1rem; }
+
+/* ---- Barra superior: tu nombre, la vuelta y el índice ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--c-oscuro-velo);
+  color: var(--c-sobre-oscuro);
+  border-bottom: 1px solid var(--c-oscuro-linea);
+}
+.topbar-in {
+  max-width: calc(var(--c-wrap) + 2 * var(--c-pad));
+  margin: 0 auto; padding: 0 var(--c-pad);
+  display: flex; align-items: center; gap: 16px; min-height: 56px;
+}
+.firma {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--c-sobre-oscuro); text-decoration: none;
+  font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em;
+}
+.firma:hover { color: var(--acento-luz); }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding-left: 16px; border-left: 1px solid var(--c-oscuro-linea);
+  color: var(--c-sobre-oscuro-2); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+.back:hover { color: var(--c-sobre-oscuro); }
+.back svg, .arrow {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.toc { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc ol { display: flex; gap: 4px; justify-content: center; width: max-content; margin: 0 auto; padding: 0; list-style: none; }
+.toc a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  color: var(--c-sobre-oscuro-2); text-decoration: none; font-size: 14px; font-weight: 500;
+  white-space: nowrap; border-bottom: 2px solid transparent;
+}
+.toc a .n { font-size: 12px; color: var(--c-oscuro-num); }
+.toc a:hover { color: var(--c-sobre-oscuro); }
+.toc a[aria-current="true"] { color: var(--c-sobre-oscuro); border-bottom-color: var(--acento-luz); }
+.cta {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px;
+  border-radius: 8px; background: var(--blanco); color: var(--tinta);
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.cta:hover { background: var(--acento-luz); }
+.topbar :focus-visible { outline-color: var(--acento-luz); }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 112px; }
+  .topbar-in { flex-wrap: wrap; gap: 0 16px; padding-top: 4px; }
+  .toc { order: 3; flex: 1 0 100%; }
+  .toc ol { margin: 0; justify-content: flex-start; }
+  .back { margin-right: auto; }
+}
+/* En un móvil estrecho la vuelta se queda en la flecha (el texto sigue
+   ahí para los lectores de pantalla) y el botón de la derecha se va: el
+   contacto está al final de cada caso y el prototipo, nada más empezar. */
+@media (max-width: 520px) {
+  .back { padding-left: 12px; }
+  .back span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@media (max-width: 359px) { .cta { display: none; } }
+
+/* ---- Retícula ---- */
+.wrap { max-width: calc(var(--c-wrap) + 2 * var(--c-pad)); margin: 0 auto; padding: 0 var(--c-pad); }
+.sec { padding: var(--c-sec) 0; }
+.sec.white { background: var(--blanco); border-block: 1px solid var(--linea); }
+.sec.dark { background: var(--c-oscuro); color: var(--c-sobre-oscuro); }
+
+/* Rótulos: la letra del texto, un paso más pequeña, en minúscula y sin
+   espaciar. Los mismos que los del inicio. */
+.eyebrow {
+  margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gris-claro);
+}
+.eyebrow-n { font-family: var(--display); font-weight: 600; color: var(--tinta); margin-right: 8px; }
+.dark .eyebrow { color: var(--acento-luz); }
+.dark .eyebrow-n { color: var(--c-sobre-oscuro); }
+
+/* ---- Portada partida ---- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: min(calc(100dvh - 57px), 960px);
+}
+.hero-text {
+  padding: clamp(40px, 6vw, 88px) var(--c-pad);
+  display: flex; flex-direction: column; gap: 24px; justify-content: center;
+}
+.meta-row {
+  margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: 14px; color: var(--gris-claro);
+}
+.hero-title {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(38px, 4.3vw, 76px); line-height: 0.98; letter-spacing: -0.04em;
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.hero-lead {
+  margin: 0; max-width: 34ch; font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 25px); line-height: 1.3; font-weight: 500;
+  letter-spacing: -0.012em; color: var(--tinta); text-wrap: pretty;
+}
+.facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px;
+  margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--linea);
+}
+.facts dt { font-size: 14px; color: var(--gris-claro); }
+.facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.facts a { color: inherit; }
+.hero-text .caso__enlaces { margin: 0; }
+.hero-visual {
+  background: var(--c-oscuro); color: var(--c-sobre-oscuro);
+  padding: clamp(28px, 4.5vw, 72px) clamp(20px, 4vw, 64px);
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2vw, 28px);
+}
+.hero-main .zoom img { width: 100%; height: auto; }
+.hero-cap { margin: 0; font-size: 14px; line-height: 1.45; color: var(--c-sobre-oscuro-2); }
+
+/* En móvil la portada se lee en este orden: título, entradilla, imagen y
+   ficha. Así lo primero que se ve es de qué va el caso y la imagen, y los
+   datos esperan debajo. */
+@media (max-width: 1040px) {
+  .hero {
+    display: flex; flex-direction: column; min-height: 0;
+    padding-top: clamp(32px, 6vw, 56px); gap: 20px;
+  }
+  .hero-text { display: contents; }
+  .hero-text > * { order: 1; margin-inline: var(--c-pad); }
+  .hero-visual { order: 2; margin-block: 8px; }
+  .hero-text > .facts,
+  .hero-text > .facts ~ * { order: 3; }
+  .hero-text > .facts { margin-top: 0; }
+  .hero > :last-child { margin-bottom: clamp(32px, 6vw, 56px); }
+  .hero-title { font-size: clamp(32px, 8.4vw, 76px); }
+}
+@media (max-width: 520px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Secciones del caso ---- */
+.sec .bloque__titulo {
+  grid-column: auto; margin: 20px 0 0; max-width: 20ch;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -0.03em;
+  text-transform: none; text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.sec .bloque__cuerpo { grid-column: auto; margin-top: clamp(28px, 3.5vw, 48px); max-width: none; }
+.sec .bloque__cuerpo > * { max-width: 64ch; }
+.sec .bloque__cuerpo > p,
+.sec .bloque__cuerpo > ul > li,
+.sec .bloque__cuerpo > ol:not([class]) > li {
+  font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: var(--gris);
+}
+.sec .bloque__cuerpo > p b,
+.sec .bloque__cuerpo > p strong { color: var(--tinta); }
+.sec .bloque__cuerpo > .destacado { font-size: clamp(20px, 1.9vw, 26px); color: var(--tinta); max-width: 34ch; }
+
+/* Lo que no es texto corrido usa el ancho de la retícula. */
+.sec .bloque__cuerpo > .galeria,
+.sec .bloque__cuerpo > .cifras,
+.sec .bloque__cuerpo > .limites,
+.sec .bloque__cuerpo > .fases,
+.sec .bloque__cuerpo > .secuencia,
+.sec .bloque__cuerpo > .marcas-indice,
+.sec .bloque__cuerpo > .frente,
+.sec .bloque__cuerpo > .paleta,
+.sec .bloque__cuerpo > .pareja,
+.sec .bloque__cuerpo > .lamina { max-width: none; }
+.sec .bloque__cuerpo > .secuencia { max-width: 80ch; }
+.sec > .wrap > .lamina { margin: clamp(32px, 4vw, 56px) 0 0; }
+
+/* ---- Figuras según la pieza ----
+   Apaisada (ancha al menos 1,3 veces su alto): a todo el ancho de la
+   retícula. Casi cuadrada: a una anchura que se lee de un vistazo.
+   Vertical (carteles, páginas, pantallas de móvil): al lado del texto,
+   en su propia columna, y se queda a la vista mientras se lee. Dos
+   verticales seguidas van en pareja, a todo el ancho. En móvil, todo
+   se apila. */
+.sec .bloque__cuerpo > .figura { max-width: 880px; }
+.sec .bloque__cuerpo > .figura--ancha { max-width: none; }
+
+.pareja {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px); margin-top: 32px; align-items: start;
+}
+.pareja > .figura { margin: 0; }
+.pareja .figura__marco--alta { max-width: none; }
+
+.lado {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+  gap: var(--c-hueco); align-items: start;
+}
+.lado__texto { min-width: 0; }
+.lado > .figura { margin: 0; position: sticky; top: 88px; }
+.lado > .figura .figura__marco { max-width: none; }
+.lado > .figura .figura__marco--movil { max-width: 19rem; margin-inline: auto; }
+.lado > .figura .zoom img { max-height: calc(100dvh - 160px); width: auto; max-width: 100%; margin-inline: auto; }
+.sec .wrap > .bloque__cuerpo--resto { margin-top: 0; }
+@media (max-width: 900px) {
+  .lado { grid-template-columns: minmax(0, 1fr); }
+  .lado > .figura { position: static; max-width: 30rem; margin-top: 32px; }
+}
+@media (max-width: 520px) { .pareja { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Imágenes ampliables ---- */
+.zoom {
+  position: relative; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: zoom-in;
+  font: inherit; color: inherit; text-align: left; border-radius: 10px;
+}
+.zoom img { border-radius: 10px; }
+.figura__marco, .producto__marco, .galeria .figura__marco { border-radius: 10px; }
+.hero-visual .zoom img { box-shadow: 0 24px 60px var(--c-sombra); outline: 1px solid var(--c-filo-claro); }
+.zoom-hint {
+  position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 99px;
+  background: var(--c-pastilla); color: var(--c-sobre-oscuro); font-size: 12px; font-weight: 600;
+  opacity: 0; transition: opacity 0.15s;
+}
+.zoom:hover .zoom-hint, .zoom:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) { .zoom-hint { opacity: 1; } }
+
+/* ---- Cierre ---- */
+.final-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--c-hueco); align-items: center;
+}
+.final-grid.solo { grid-template-columns: minmax(0, 1fr); }
+.final-text { display: flex; flex-direction: column; gap: 24px; }
+.final-title {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(38px, 5vw, 80px); line-height: 0.98; letter-spacing: -0.04em;
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.final-title a { color: var(--c-sobre-oscuro); text-decoration: none; transition: color 0.15s ease; }
+.final-title a:hover { color: var(--acento-luz); }
+/* La imagen no se mueve: al pasar por encima se enciende el filo del
+   marco. El foco del teclado sigue siendo el contorno de siempre. */
+.final-visual a {
+  display: block; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 24px 60px var(--c-sombra), 0 0 0 2px transparent;
+  transition: box-shadow 0.15s ease;
+}
+.final-visual a:hover { box-shadow: 0 24px 60px var(--c-sombra), 0 0 0 2px var(--acento-luz); }
+.final-visual img { display: block; width: 100%; height: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.btn-primary, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px;
+  border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary { background: var(--blanco); color: var(--tinta); }
+.btn-primary:hover { background: var(--acento-luz); }
+.btn-ghost { border: 1px solid var(--c-oscuro-borde); color: var(--c-sobre-oscuro); }
+.btn-ghost:hover { border-color: var(--acento-luz); }
+.final-firma { margin: 8px 0 0; font-size: 14px; color: var(--c-sobre-oscuro-2); }
+.dark :focus-visible { outline-color: var(--acento-luz); }
+@media (max-width: 900px) { .final-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Al pulsar: una respuesta breve, la misma en enlaces y botones. */
+.topbar a:active, .zoom:active, .actions a:active, .final-title a:active,
+.viewer button:active, .caso__enlaces a:active { opacity: 0.72; }
+
+/* ---- Visor de imágenes ---- */
+dialog.viewer {
+  width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0; background: var(--c-visor); color: var(--c-sobre-oscuro);
+}
+dialog.viewer::backdrop { background: var(--c-visor-fondo); }
+.viewer-bar {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; background: var(--c-visor-barra);
+}
+.viewer-cap { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.4; color: var(--c-sobre-oscuro-2); }
+.viewer button {
+  min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--c-oscuro-borde);
+  background: transparent; color: var(--c-sobre-oscuro); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.viewer button.close { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+.viewer-stage { height: calc(100dvh - 68px); overflow: auto; display: flex; padding: 16px; }
+.viewer-stage img { margin: auto; border-radius: 8px; max-width: none; }
+.viewer-stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación del caso" class="topbar">
+<div class="topbar-in">
+<a class="firma" href="../index.html">Claudia Erustes Barba</a><a class="back" href="../index.html#trabajo"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg><span>Proyectos</span></a>
+<div class="toc"><ol><li><a href="#inicio">Inicio</a></li><li><a href="#s01"><span class="n">01</span>Cómo trabajo</a></li><li><a href="#s02"><span class="n">02</span>Siete marcas</a></li><li><a href="#s03"><span class="n">03</span>Lo que comparten todos</a></li></ol></div>
+<a class="cta" href="../index.html#contacto">Contacto</a>
+</div>
+</nav>
+<main id="contenido">
+<header class="hero" id="inicio">
+<div class="hero-text">
+<p class="meta-row"><span>Claudia Erustes Barba</span><span></span></p>
+<p class="eyebrow">Sistemas de diseño y diseño de interfaz</p>
+<h1 class="hero-title">Sistema <br/>multimarca</h1>
+<p class="hero-lead">Diseño y mantengo el sistema de diseño de varias marcas
+      de ecommerce y lo aplico cada semana a sus campañas de email. Aquí hay
+      siete, cada una con el sistema que diseñé para ella.</p>
+<dl class="facts"><div><dt>tipo de proyecto</dt><dd>Trabajo continuado de cliente</dd></div><div><dt>disciplina</dt><dd>Sistemas de diseño y diseño de interfaz</dd></div><div><dt>mi papel</dt><dd>Sistema de cada marca, arquitectura de cada envío e interfaz</dd></div><div><dt>clientes</dt><dd>Marcas de ecommerce; siete en esta página</dd></div><div><dt>contexto</dt><dd>Parte del trabajo, con <a href="https://migraciones.io/">Migraciones.io</a>, agencia Shopify</dd></div><div><dt>ritmo</dt><dd>Entre 10 y 20 envíos al mes</dd></div><div><dt>herramientas</dt><dd>Figma; Claude y ChatGPT en producción</dd></div></dl>
+</div>
+<div class="hero-visual"><div class="hero-main"><ul aria-label="Los siete sistemas: nombre, colores y botón de cada marca" class="vista"><li class="rp r-9"><span class="nom">9más5</span><span aria-hidden="true" class="dots"><span style="background:#FBF3EA"></span><span style="background:#F9C1B5"></span><span style="background:#DA988A"></span><span style="background:#202123"></span></span><span aria-hidden="true" class="b">Ver colección</span></li><li class="rp r-ak"><span class="nom">Akon</span><span aria-hidden="true" class="dots"><span style="background:#0E0E0E"></span><span style="background:#1A1C1E"></span><span style="background:#E3241B"></span><span style="background:#FFFFFF"></span></span><span aria-hidden="true" class="b">Ver mancuernas</span></li><li class="rp r-ic"><span class="nom">International Cosmetic</span><span aria-hidden="true" class="dots"><span style="background:#0D0E12"></span><span style="background:#F1F2F6"></span><span style="background:#710412"></span><span style="background:#835A5C"></span></span><span aria-hidden="true" class="b">Descubrir →</span></li><li class="rp r-bi"><span class="nom">Bichobola</span><span aria-hidden="true" class="dots"><span style="background:#F0EFEE"></span><span style="background:#EAE1D9"></span><span style="background:#948571"></span><span style="background:#6B5D50"></span></span><span aria-hidden="true" class="b">Descubrir</span></li><li class="rp r-vi"><span class="nom">Vinnalia</span><span aria-hidden="true" class="dots"><span style="background:#181818"></span><span style="background:#EFEFE9"></span><span style="background:#68302F"></span><span style="background:#BB0000"></span></span><span aria-hidden="true" class="b">Añadir al carrito →</span></li><li class="rp r-ca"><span class="nom">canallita®</span><span aria-hidden="true" class="dots"><span style="background:#111720"></span><span style="background:#202D3E"></span><span style="background:#FFFFFF"></span></span><span aria-hidden="true" class="b">Ver colección</span></li><li class="rp r-be"><span class="nom">Beer Republic</span><span aria-hidden="true" class="dots"><span style="background:#003835"></span><span style="background:#CCBF96"></span><span style="background:#FFFDF8"></span></span><span aria-hidden="true" class="b">Usar mi descuento →</span></li></ul></div><p class="hero-cap">Los siete sistemas: el nombre de cada marca en su tipografía, sus colores y su botón.</p></div>
+</header>
+<section aria-labelledby="t-01" class="sec revela" id="s01"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">01</span>de 03</p>
+<h2 class="bloque__titulo" id="t-01">Cómo trabajo: dos tiempos</h2>
+<div class="bloque__cuerpo">
+<p>
+          Lo que sostiene el volumen no es una forma de trabajar, son dos. Una
+          ocurre una sola vez por marca y es donde se toman las decisiones
+          difíciles. La otra se repite cada semana y tiene que poder resolverse
+          sin volver a abrir ninguna de ellas.
+        </p>
+<div class="fases">
+<div class="fase">
+<div class="fase__cabeza">
+<span class="fase__num">01</span>
+<h3 class="fase__nombre">Alta de marca</h3>
+<span class="fase__ritmo">una vez, al entrar un cliente</span>
+</div>
+<ol>
+<li><div><b>Entender la marca.</b> Qué identidad existe ya, qué tono usa y a quién habla. Algunos clientes llegan con un sistema definido y otros no tienen nada.</div></li>
+<li><div><b>Definir el sistema.</b> Tipografías, color, botones, bloques de producto y tratamiento de imagen. Si venía dado, lo traduzco al formato; si no, lo defino.</div></li>
+<li><div><b>Construir los componentes.</b> Cada pieza del sistema se monta en Figma como componente reutilizable, no como un diseño suelto.</div></li>
+<li><div><b>Validar con el cliente.</b> Se aprueba el sistema entero, no cada campaña. A partir de ahí, lo que se discute es el contenido.</div></li>
+</ol>
+</div>
+<div class="fase">
+<div class="fase__cabeza">
+<span class="fase__num">02</span>
+<h3 class="fase__nombre">Producción</h3>
+<span class="fase__ritmo">semanal, de 10 a 20 envíos al mes</span>
+</div>
+<ol>
+<li><div><b>Llega el contenido.</b> El cliente manda los textos y el material de la campaña, sin estructura.</div></li>
+<li><div><b>Propongo la arquitectura.</b> Qué se cuenta y en qué orden. Es lo único que se decide de verdad en cada envío.</div></li>
+<li><div><b>Ajusto los textos.</b> Para que suenen a la marca y para que quepan donde tienen que caber.</div></li>
+<li><div><b>Armo la pieza.</b> Combinando componentes ya resueltos, no maquetando de cero.</div></li>
+<li><div><b>Entrego troceada.</b> Con las zonas clicables definidas y listas para montar.</div></li>
+</ol>
+</div>
+</div>
+<p>
+          La fase semanal se apoya en inteligencia artificial para lo que se
+          repite: adaptar los textos al tono de cada marca, generar recursos
+          visuales de apoyo y plantear variantes de estructura antes de elegir
+          una. Cada tarea va a la herramienta que mejor la resuelve y las
+          llevo en paralelo, no encadenadas.
+        </p>
+<p>
+          Lo que no se delega es el criterio. Qué entra en el envío, en qué
+          orden y qué se queda fuera lo decido yo, porque es lo único que el
+          sistema no puede resolver solo.
+        </p>
+<p class="destacado">
+          Cuando el sistema está bien montado, una campaña se decide en minutos
+          y se produce en una tarde. Cuando no lo está, cada envío vuelve a ser
+          un proyecto.
+        </p>
+</div>
+</div></section>
+<section aria-labelledby="t-02" class="sec revela white" id="s02"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">02</span>de 03</p>
+<h2 class="bloque__titulo" id="t-02">Siete marcas, siete sistemas</h2>
+<div class="bloque__cuerpo">
+<p>Cada marca tiene su sistema de diseño completo en Figma: tipografías,
+      color, botones, bloques de producto y tratamiento de imagen. Algunos
+      venían dados por el cliente y otros los definí yo. Una campaña se arma
+      combinando esos componentes, no maquetando de cero.</p>
+<p class="destacado">El riesgo de este trabajo es acabar haciendo la misma
+      interfaz siete veces con distintos colores.</p>
+<p>De cada marca se ve aquí qué resuelve su sistema, sus colores y sus
+      piezas principales, reproducidas en código, junto con algunos de los
+      envíos que salen cada semana con ellas.</p>
+<ul class="marcas-indice"><li><a href="#marca-9mas5">9más5</a><span>Moda</span></li><li><a href="#marca-akon">Akon</a><span>Material de entrenamiento</span></li><li><a href="#marca-cosmetic">International Cosmetic</a><span>Cosmética</span></li><li><a href="#marca-bichobola">Bichobola</a><span>Productos personalizables</span></li><li><a href="#marca-vinnalia">Vinnalia</a><span>Vinos y destilados</span></li><li><a href="#marca-canallita">Canallita</a><span>Moda</span></li><li><a href="#marca-beer">Beer Republic</a><span>Cerveza</span></li></ul>
+</div>
+<div class="marcas">
+<article class="marca" id="marca-9mas5">
+<div class="marca__texto">
+<h3 class="marca__nombre">9más5</h3>
+<p class="marca__sector">Moda</p>
+<p class="marca__criterio">Todo es cálido y redondo, y el negro se reserva para una sola cosa: el botón. Por eso la acción se encuentra sin buscarla.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#FBF3EA"></span>#FBF3EA</li><li><span class="muestra" style="background:#F9C1B5"></span>#F9C1B5</li><li><span class="muestra" style="background:#DA988A"></span>#DA988A</li><li><span class="muestra" style="background:#202123"></span>#202123</li></ul>
+<p class="marca__imagen"><b>Imagen</b>Modelo recortada que se funde con el fondo crema.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Testimonios de clientas</li><li>Lista de espera de Black Friday</li><li>Promoción del 11 del 11</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-9"><div class="rp r-9"><p class="t1">Algo grande se está preparando…</p><p class="t2">¿Te lo vas a perder?</p><p class="cuerpo">Sabemos que te gusta estar al día de todo lo que hacemos.</p></div></div>
+<figcaption><b>Tipografía</b>Titulares en serif de alto contraste, en cursiva y versales, en rosa. Texto en sans geométrica.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-9"><div class="rp r-9"><span class="b">Apuntarme a la waitlist</span></div></div>
+<figcaption><b>Botón</b>Pastilla negra con texto blanco en versales. Uno principal por envío.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-9"><div class="rp r-9"><p class="capsula">Por eso hemos creado una<b>waitlist exclusiva</b>para nuestras clientas más fieles.</p></div></div>
+<figcaption><b>Cápsula</b>Borde fino entre dos estrellas, para la frase que no se puede perder.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-9"><div class="rp r-9"><p class="tarjeta"><i>01</i><b>Descuentos exclusivos antes que nadie</b><span>Condiciones de reserva pensadas únicamente para las suscriptoras.</span></p></div></div>
+<figcaption><b>Tarjeta</b>Rosa, de esquina redonda y con número: sirve igual para ventajas, testimonios o producto.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-akon">
+<div class="marca__texto">
+<h3 class="marca__nombre">Akon</h3>
+<p class="marca__sector">Material de entrenamiento</p>
+<p class="marca__criterio">Negro y rojo, sin medias tintas. El rojo nunca decora: marca el descuento o la acción, y por eso funciona como señal.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#0E0E0E"></span>#0E0E0E</li><li><span class="muestra" style="background:#1A1C1E"></span>#1A1C1E</li><li><span class="muestra" style="background:#E3241B"></span>#E3241B</li><li><span class="muestra" style="background:#FFFFFF"></span>#FFFFFF</li></ul>
+<p class="marca__imagen"><b>Imagen</b>Producto sobre negro, con luz roja.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Artículo del blog con línea de producto</li><li>Black Friday, semana de mancuernas</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-ak"><div class="rp r-ak"><p class="t1">Semana 2 · Mancuernas hasta −25%</p><p class="t2">Black<br/>Friday</p><p class="t3">Del 4 al 29 de noviembre</p></div></div>
+<figcaption><b>Tipografía</b>Titulares en sans ancha y versales, blanco sobre negro.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ak"><div class="rp r-ak"><span class="b">Ver todas las mancuernas</span></div></div>
+<figcaption><b>Botón</b>Pastilla gris en versales muy espaciadas; el contorno rojo se guarda para lo urgente.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ak"><div class="rp r-ak"><div class="tarjeta"><div class="foto"></div><p class="nombre">Redondas <span class="dto">25%</span></p><p class="desc">Las de toda la vida. Agarre cómodo y aspecto de gimnasio profesional.</p><p class="aviso"><b>Para ti si…</b> entrenas en casa y quieres un set fijo.</p><span class="b">Ver redondas</span></div></div></div>
+<figcaption><b>Tarjeta de producto</b>Foto, nombre con su etiqueta de descuento, descripción, aviso con filete rojo y botón.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ak"><div class="rp r-ak"><p class="etiquetas"><span>−25%<small>OLAF</small></span><span>−10%<small>RAGNAR</small></span><span>−10%<small>MÁQUINAS</small></span></p></div></div>
+<figcaption><b>Etiquetas</b>El descuento va siempre en rojo y dentro de su caja.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-cosmetic">
+<div class="marca__texto">
+<h3 class="marca__nombre">International Cosmetic</h3>
+<p class="marca__sector">Cosmética</p>
+<p class="marca__criterio">La tienda vende marcas de terceros, cada una con su color. El sistema fija la estructura (barra, logotipo, listas y botón) y deja que el color lo ponga el producto.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#0D0E12"></span>#0D0E12</li><li><span class="muestra" style="background:#F1F2F6"></span>#F1F2F6</li><li><span class="muestra" style="background:#710412"></span>#710412</li><li><span class="muestra" style="background:#835A5C"></span>#835A5C</li></ul>
+<p class="marca__imagen"><b>Imagen</b>La paleta la pone la marca de producto que se anuncia.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Promoción de Halloween</li><li>Lanzamiento de un tratamiento</li><li>Presentación de un dispositivo</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-ic sin-margen"><div class="rp r-ic"><p class="ventajas">Regalos en todos los pedidos · Envíos 24 h · Devoluciones 14 días</p><p class="logo">International<small>Cosmetic</small></p><p style="height:14px"></p></div></div>
+<figcaption><b>Cabecera</b>Barra con las ventajas de compra y el logotipo dentro de una pastilla blanca.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ic"><div class="rp r-ic"><p class="t2">¿Truco o tratamiento?</p><p class="pastilla">25% OFF</p><p class="cuerpo">Una de nuestras marcas favoritas por sus fórmulas inteligentes.</p></div></div>
+<figcaption><b>Tipografía</b>Titulares en versales; la cifra del descuento, en su propia pastilla.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ic"><div class="rp r-ic"><span class="b">Descubrir con −25% →</span></div></div>
+<figcaption><b>Botón</b>Pastilla ancha con flecha. Cambia de color con la campaña; la forma, no.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ic"><div class="rp r-ic"><p class="fila"><i>01</i><b>Visible Improvement · Péptidos + niacinamida</b><span>Ayuda a mejorar firmeza, textura y apariencia de los poros.</span></p><p class="fila"><i>02</i><b>Liquid Dew · Vitamina C 17%</b><span>Tratamiento antioxidante para combatir el tono apagado.</span></p></div></div>
+<figcaption><b>Lista</b>Los activos, numerados y en tarjetas, uno por línea.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-bichobola">
+<div class="marca__texto">
+<h3 class="marca__nombre">Bichobola</h3>
+<p class="marca__sector">Productos personalizables</p>
+<p class="marca__criterio">Tonos de papel y esquinas redondas para una tienda de regalos personalizados. El sistema es blando a propósito: nada compite con el producto ilustrado.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#F0EFEE"></span>#F0EFEE</li><li><span class="muestra" style="background:#EAE1D9"></span>#EAE1D9</li><li><span class="muestra" style="background:#948571"></span>#948571</li><li><span class="muestra" style="background:#6B5D50"></span>#6B5D50</li></ul>
+<p class="marca__imagen"><b>Imagen</b>Foto de ambiente en tonos cálidos.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Bienvenida con código</li><li>Recordatorio tras visitar la tienda</li><li>Recuperación de clientes</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-bi"><div class="rp r-bi"><p class="t2">¡Ya eres parte de la familia!</p><p class="cuerpo">Qué ilusión tenerte por aquí.</p></div></div>
+<figcaption><b>Tipografía</b>Titulares en una display fina y redondeada, en color topo. Texto en sans ligera.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-bi"><div class="rp r-bi"><div class="caja"><p class="t3">Lo prometido es deuda</p><p class="cupon">BIENVENIDA10</p><span class="b">Usar mi descuento ahora</span></div></div></div>
+<figcaption><b>Cupón y botón</b>Código con borde discontinuo y, debajo, la pastilla topo que lo usa.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-bi"><div class="rp r-bi"><div class="mosaico"><div><span>Ropa para toda la familia</span></div><div><span>Detalles únicos</span></div><div><span>Para casa</span></div></div></div></div>
+<figcaption><b>Mosaico</b>Una foto grande y dos pequeñas, cada una con su etiqueta.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-bi banda"><div class="rp r-bi banda"><p class="logo">Bichobola</p><p class="nota">©2026 Bichobola · www.bichobola.com</p></div></div>
+<figcaption><b>Pie</b>Banda beige con el logotipo en tipografía de máquina de escribir.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-vinnalia">
+<div class="marca__texto">
+<h3 class="marca__nombre">Vinnalia</h3>
+<p class="marca__sector">Vinos y destilados</p>
+<p class="marca__criterio">Serif con aire y fotografía a sangre, como una carta de vinos. La ficha de producto es siempre la misma, cambie el vino que cambie.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#181818"></span>#181818</li><li><span class="muestra" style="background:#EFEFE9"></span>#EFEFE9</li><li><span class="muestra" style="background:#68302F"></span>#68302F</li><li><span class="muestra" style="background:#BB0000"></span>#BB0000</li></ul>
+<p class="marca__imagen"><b>Imagen</b>La botella en escena; el color de acento sale del producto.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Edición limitada</li><li>Oferta ligada a un evento</li><li>Nueva añada</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-vi"><div class="rp r-vi"><p class="t2">Hay bodegas que no necesitan grandes campañas.</p><p class="raya"></p><p class="cuerpo">Mauro es una de ellas.</p></div></div>
+<figcaption><b>Tipografía</b>Titulares en serif y versales con espaciado amplio.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-vi rasgado sin-margen"><div class="rp r-vi rasgado"><div class="rasgado__arriba"></div><div class="rasgado__abajo"></div></div></div>
+<figcaption><b>Papel rasgado</b>El borde que cose una sección con la siguiente.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-vi"><div class="rp r-vi"><div class="ficha"><div><p class="n">Mauro 2024</p><span class="do">D.O. Tierra de Castilla y León</span><p class="chips"><span>Nueva añada</span><span>95 Parker</span></p><p class="antes">Antes: 37,75€</p><p class="ahora">Ahora: 35,75€ <em>(−5%)</em></p><span class="b">Añadir al carrito →</span></div><div class="botella"></div></div></div></div>
+<figcaption><b>Ficha de producto</b>Nombre, denominación en pastilla, precio anterior y actual, descripción y botón.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-vi"><div class="rp r-vi"><p class="datos"><span>85% Tempranillo · 15% Syrah</span><span>Suelos arcilloso-calcáreos</span><span>Viñas ecológicas</span><span>15-16 meses roble</span></p></div></div>
+<figcaption><b>Chips</b>Los datos del vino, en cajas de borde fino.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-canallita">
+<div class="marca__texto">
+<h3 class="marca__nombre">Canallita</h3>
+<p class="marca__sector">Moda</p>
+<p class="marca__criterio">Marino, blanco y una grotesca en negrita. La frase resaltada es el recurso propio: convierte una línea del texto en titular sin cambiar de tipografía.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#111720"></span>#111720</li><li><span class="muestra" style="background:#202D3E"></span>#202D3E</li><li><span class="muestra" style="background:#FFFFFF"></span>#FFFFFF</li></ul>
+<p class="marca__imagen"><b>Imagen</b>Foto de campaña a sangre que abre y cierra el envío.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Cierre de temporada</li><li>Lanzamiento de camisas</li><li>Lanzamiento de pantalones</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-ca oscuro"><div class="rp r-ca oscuro"><p class="t2">Nuevas camisas<br/>lino-algodón</p></div></div>
+<figcaption><b>Tipografía</b>Grotesca en negrita y versales, sobre la foto.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ca"><div class="rp r-ca"><p class="cuerpo">En canallita pensamos que el verano pide dos cosas:<br/><mark>menos prisas y mejores camisas.</mark></p></div></div>
+<figcaption><b>Resaltado</b>Fondo marino para la frase que importa.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ca"><div class="rp r-ca"><span class="b">Ver colección</span><br/><span class="b contorno">Ver colección</span></div></div>
+<figcaption><b>Botones</b>Pastilla rellena para la acción principal; la misma de contorno, para la secundaria.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-ca sin-margen"><div class="rp r-ca"><div class="mosaico"><div></div><div></div><div></div></div></div></div>
+<figcaption><b>Mosaico</b>Tres detalles de la prenda, sin márgenes.</figcaption>
+</figure>
+</div>
+</article>
+<article class="marca" id="marca-beer">
+<div class="marca__texto">
+<h3 class="marca__nombre">Beer Republic</h3>
+<p class="marca__sector">Cerveza</p>
+<p class="marca__criterio">Verde botella y dorado, con una condensada que recuerda a una etiqueta de cerveza. Las cajas de borde fino ordenan código, producto y ventajas con un mismo gesto.</p>
+<ul aria-label="Colores del sistema" class="marca__colores"><li><span class="muestra" style="background:#003835"></span>#003835</li><li><span class="muestra" style="background:#CCBF96"></span>#CCBF96</li><li><span class="muestra" style="background:#FFFDF8"></span>#FFFDF8</li></ul>
+<p class="marca__imagen"><b>Imagen</b>Producto en la mano o en primer plano, sobre verde botella.</p>
+<div class="marca__envios"><b>Envíos hechos con este sistema</b><ul><li>Recuperación con un detalle</li><li>Recuperación con novedades</li><li>Recuperación con descuento</li></ul></div>
+</div>
+<div class="ds">
+<figure class="ds__item">
+<div class="ds__muestra r-be"><div class="rp r-be"><p class="t1">Un descuento para tu próximo pedido</p><p class="t2">Tu próximo pedido tiene:</p><p class="t3">10% DTO</p></div></div>
+<figcaption><b>Tipografía</b>Condensada en versales, alternando blanco y dorado, con sobretítulo.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-be"><div class="rp r-be"><span class="b">Usar mi descuento →</span></div></div>
+<figcaption><b>Botón</b>Pastilla dorada con texto verde y flecha.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-be"><div class="rp r-be"><div class="caja"><p class="t">Tu código</p><p class="codigo">BACKBEER10</p><p class="l">10% dto en tu próximo pedido</p><small>VÁLIDO HASTA EL [FECHA]</small></div></div></div>
+<figcaption><b>Caja de código</b>Borde dorado fino; dentro, el código en su propia caja.</figcaption>
+</figure>
+<figure class="ds__item">
+<div class="ds__muestra r-be"><div class="rp r-be"><div class="prod"><div class="foto"></div><p class="n">Deya Steady Rolling Motueka</p><p class="p">4,98€/Ud.</p><span class="b">Descubrir →</span></div></div></div>
+<figcaption><b>Tarjeta de producto</b>Foto, nombre, precio por unidad y botón de contorno.</figcaption>
+</figure>
+</div>
+</article>
+</div>
+</div></section>
+<section aria-labelledby="t-03" class="sec revela" id="s03"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">03</span>de 03</p>
+<h2 class="bloque__titulo" id="t-03">Lo que comparten todos</h2>
+<div class="bloque__cuerpo">
+<p>Los siete sistemas son distintos, pero el medio es el mismo y pone
+      cuatro condiciones que no se negocian.</p>
+<div class="limites">
+<div class="limite-item"><b>Se lee en móvil</b><span>Diseño pensando en esa pantalla, no en una versión reducida de la de escritorio.</span></div>
+<div class="limite-item"><b>Se decide en segundos</b><span>Lo esencial tiene que caber en lo primero que se ve, sin hacer scroll.</span></div>
+<div class="limite-item"><b>Sin estados</b><span>No hay hover fiable ni interacción: solo zonas que se tocan o no se tocan.</span></div>
+<div class="limite-item"><b>Una sola acción</b><span>Todo el envío existe para que ocurra una cosa. El resto compite con ella.</span></div>
+</div>
+<p>De ahí sale la secuencia que uso como punto de partida en cualquier
+      marca. El cliente manda el contenido, no su estructura: el orden lo
+      propongo yo y se aprueba antes de maquetar.</p>
+<ol class="secuencia">
+<li><div><b>Cabecera.</b> Quién escribe. Se resuelve en un vistazo o el resto no se lee.</div></li>
+<li><div><b>Gancho.</b> Qué ofrece este envío y por qué ahora.</div></li>
+<li><div><b>Acción principal.</b> Visible sin scroll, repetida después para quien sí baja.</div></li>
+<li><div><b>Bloques de producto.</b> El argumento, en el orden en que se sostiene.</div></li>
+<li><div><b>Prueba social.</b> Lo que convence a quien duda.</div></li>
+<li><div><b>Cierre.</b> Última salida hacia la misma acción.</div></li>
+</ol>
+<p>La pieza se entrega troceada, con las zonas clicables definidas. Eso
+      obliga a decidir en el diseño qué es interactivo: la acción principal
+      siempre con más peso que las secundarias, áreas de toque suficientes
+      para el pulgar y nunca dos zonas clicables pegadas.</p>
+<p>Y el texto es parte de la interfaz. Los textos que manda el cliente
+      los ajusto para que suenen a la marca y para que quepan: un titular que
+      no entra en dos líneas en móvil es un problema de diseño, no de
+      redacción.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-final" class="sec dark final">
+<div class="wrap final-grid">
+<div class="final-text">
+<p class="eyebrow">siguiente proyecto</p>
+<h2 class="final-title" id="t-final"><a href="haerentia.html">Haerentia</a></h2>
+<div class="actions">
+<a class="btn-primary" href="haerentia.html">Ver el caso <svg aria-hidden="true" class="arrow" viewbox="0 0 24 24"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a class="btn-ghost" href="../index.html#trabajo">Volver a proyectos</a>
+</div>
+<p class="final-firma">Claudia Erustes Barba · Diseñadora gráfica y de producto</p>
+</div>
+<div class="final-visual"><a aria-hidden="true" href="haerentia.html" tabindex="-1"><img alt="" decoding="async" loading="lazy" src="../imagenes/haerentia-portada.jpg"/></a></div>
+</div>
+</section>
+</main><dialog aria-label="Imagen ampliada" class="viewer">
+<div class="viewer-bar">
+<p class="viewer-cap"></p>
+<button aria-pressed="false" class="size" type="button">Tamaño real</button>
+<button class="close" type="button">Cerrar</button>
+</div>
+<div class="viewer-stage fit" tabindex="0"></div>
+</dialog>
+<script>
+(function () {
+  var elementos = document.querySelectorAll('.revela');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  elementos.forEach(function (e) { obs.observe(e); });
+
+  setTimeout(function () {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+  }, 3000);
+})();
+
+</script>
+<script>
+/* Maquetación de caso, igual que UXFlow AI: índice que marca la sección
+   en pantalla y visor para ampliar las imágenes. Idéntico en los ocho casos. */
+(function () {
+  'use strict';
+
+  // Índice: sección actual
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var box = document.querySelector('.toc');
+  function mark() {
+    var y = window.scrollY + 120, cur = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) {
+        if (a.getAttribute('aria-current') !== 'true') {
+          a.setAttribute('aria-current', 'true');
+          if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = a.offsetLeft - box.offsetLeft - 16;
+        }
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () {
+    if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; mark(); }); }
+  }, { passive: true });
+  mark();
+
+  // Visor de imágenes
+  var dlg = document.querySelector('dialog.viewer');
+  if (!dlg) return;
+  var stage = dlg.querySelector('.viewer-stage');
+  // La imagen del visor se crea al usarlo: así la página no lleva una
+  // imagen vacía esperando.
+  var big = null;
+  var cap = dlg.querySelector('.viewer-cap');
+  var sizeBtn = dlg.querySelector('.size');
+  var opener = null;
+  function setFit(fit) {
+    stage.classList.toggle('fit', fit);
+    sizeBtn.setAttribute('aria-pressed', fit ? 'false' : 'true');
+    sizeBtn.textContent = fit ? 'Tamaño real' : 'Ajustar a la ventana';
+  }
+  function open(btn) {
+    var im = btn.querySelector('img');
+    opener = btn;
+    if (!big) big = stage.appendChild(document.createElement('img'));
+    big.src = btn.getAttribute('data-full');
+    big.alt = im.alt;
+    cap.textContent = im.alt;
+    setFit(true);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.close').focus();
+  }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.zoom') : null;
+    if (b) open(b);
+  });
+  dlg.querySelector('.close').addEventListener('click', close);
+  sizeBtn.addEventListener('click', function () { setFit(!stage.classList.contains('fit')); });
+  stage.addEventListener('click', function (e) { if (big && e.target === big) setFit(!stage.classList.contains('fit')); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === stage) close(); });
+  dlg.addEventListener('close', function () { if (big) big.removeAttribute('src'); if (opener) { opener.focus(); opener = null; } });
+})();
+</script></body>
+</html>

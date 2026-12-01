@@ -1,0 +1,126 @@
+:root {
+  /* Espaciado: escala de 4 px */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  /* Texto: cuerpo de 16 px, escala 1,25 y dos tamaños de cartel */
+  --text-xs: 0.8125rem; --text-app-tab: 0.6875rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-lead: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.25rem, 3.2vw + 1rem, 4.25rem);
+  --text-hero: clamp(3rem, 6.4vw + 0.5rem, 7.25rem);
+  --text-hero-2: clamp(1.75rem, 2.6vw + 0.6rem, 3.25rem);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  /* Retícula */
+  /* Medidas de lectura: em calibrados para Plus Jakarta Sans (unos 62 caracteres por línea en el texto y 45 en las entradillas) */
+  /* Tamaño de las capturas de la app: cerca de su tamaño real en un móvil */
+  --captura-movil: 230px; --captura-detalle: 400px;
+  --measure: 38em; --measure-lead: 27em; --measure-short: 24em;
+  --container: 1440px; --gutter: 64px; --gap-columns: 40px; --rail: 56px;
+  --section-gap-s: 120px; --section-gap: 160px; --section-gap-l: 200px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Paleta de marca, en OKLCH (valores originales entre paréntesis) */
+  --color-granate: oklch(44.5% 0.115 28);   /* #8A3A32 */
+  --color-terracota: oklch(62.6% 0.135 39); /* #C46A4A */
+  --color-crema: oklch(92.6% 0.027 78);     /* #F3E6D3 */
+  --color-piedra: oklch(31.5% 0.004 60);    /* #323232 */
+  --color-verde: oklch(46.5% 0.03 112);     /* #5E6049 */
+  --color-azul: oklch(33% 0.022 245);       /* #2F3A45 */
+
+  /* Superficie por defecto: piedra oscura, texto crema */
+  --color-paper: oklch(21.5% 0.009 58);
+  --color-paper-2: oklch(26% 0.01 58);
+  --color-paper-3: oklch(31.5% 0.011 58);
+  --color-ink: var(--color-crema);
+  --color-ink-2: oklch(85% 0.024 74);
+  --color-muted: oklch(74% 0.02 68);
+  --color-rule: oklch(37% 0.013 60);
+  --color-accent: oklch(70% 0.13 42);
+  --color-accent-ink: oklch(20% 0.01 50);
+  --color-focus: oklch(72% 0.17 42);
+  --color-scrim: oklch(21.5% 0.009 58);
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+
+  /* Tipografía: la familia del producto, en todo */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --weight-light: 300; --weight-regular: 400; --weight-bold: 700;
+
+  --radius-card: 2px; --radius-device: 46px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --shadow-device: 0 24px 48px oklch(12% 0.01 58 / 0.45);
+  --tracking-display: -0.035em;
+
+  /* Paleta interna de la app (réplica del prototipo de Figma) */
+  --p-fondo: #F3E6D3;
+  --p-chip: #F9ECD9;
+  --p-claro: #FFF4E6;
+  --p-txt: #211B0F;
+  --p-txt2: #554240;
+  --p-txt3: #88726F;
+  --p-oliva: #3C3E29;
+  --p-oliva-pill: #4E503A;
+  --p-granate: #8A3A32;
+  --p-granate-osc: #6C241D;
+  --p-oxido: #97472A;
+  --p-tostado: #EBDAC2;
+  --app-c9b9a6: #C9B9A6;
+  --app-fbe3d6: #FBE3D6;
+  --app-texto-08: rgb(85 66 64 / .8);
+  --app-linea-granate: rgb(138 58 50 / .12);
+  --color-azul-fondo: oklch(21% 0.012 250);
+  --app-35-43-51-22: rgb(35 43 51 / .22);
+  --app-35-43-51-12: rgb(35 43 51 / .12);
+  --app-243-230-211-9: rgb(243 230 211 / .9);
+  --app-0-0-0-04: oklch(15% 0.01 58 / .04);
+  --app-2f3a45: #2F3A45;
+  --app-d8bd9c: #D8BD9C;
+  --app-b98e6c: #B98E6C;
+  --app-blanco: oklch(99.2% 0.006 80);
+  --app-0-0-0-05: oklch(15% 0.01 58 / .05);
+  --app-254-153-117-9: rgb(254 153 117 / .9);
+  --app-772f14: #772F14;
+  --app-83-85-63-15: rgb(83 85 63 / .15);
+  --app-255-255-255-88: oklch(99.2% 0.006 80 / .88);
+  --app-138-58-50-28: rgb(138 58 50 / .28);
+  --app-243-230-211-94: rgb(243 230 211 / .94);
+  --app-255-255-255-85: oklch(99.2% 0.006 80 / .85);
+  --app-e28c66: #E28C66;
+  --app-5e6049: #5E6049;
+  --app-243-230-211-0: rgb(243 230 211 / 0);
+  --app-243-230-211-96: rgb(243 230 211 / .96);
+  --app-0-0-0-5: oklch(15% 0.01 58 / .5);
+  --app-0-0-0-55: oklch(15% 0.01 58 / .55);
+  --app-d8c6ae: #D8C6AE;
+  --app-f7eee2: #F7EEE2;
+
+  /* Colores de la app usados en las muestras de componentes */
+  --color-app-fondo: var(--color-crema);
+  --color-app-texto: var(--p-txt);
+  --color-app-texto-2: var(--p-txt2);
+  --color-app-blanco: var(--app-blanco);
+  --color-app-oliva: var(--p-oliva-pill);
+  --color-app-chip: var(--p-chip);
+  --color-app-linea: oklch(84% 0.03 72);
+
+  /* Embudo de crecimiento: de terracota a granate y azul sombra (texto crema con contraste AA) */
+  --embudo-1: #A34E3A; --embudo-2: #96463A; --embudo-3: #8E4136; --embudo-4: #8A3A32; --embudo-5: #74332F; --embudo-6: #2F3A45;
+  --color-etapa-num: oklch(92.6% 0.027 78 / 0.22);
+}
+
+/* Capítulo claro: para la lectura de datos (crecimiento) y el cierre */
+.claro {
+  --color-paper: oklch(93% 0.024 78);
+  --color-paper-2: oklch(89.5% 0.03 75);
+  --color-paper-3: oklch(86% 0.034 72);
+  --color-ink: oklch(24% 0.012 55);
+  --color-ink-2: oklch(34% 0.012 55);
+  --color-muted: oklch(44% 0.014 55);
+  --color-rule: oklch(80% 0.026 70);
+  --color-accent: var(--color-granate);
+  --color-accent-ink: var(--color-crema);
+  --color-focus: oklch(48% 0.15 30);
+}

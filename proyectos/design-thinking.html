@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>El Mediterráneo se muere · Proyecto de Design Thinking · Claudia Erustes Barba</title>
+<meta content="Campaña de concienciación sobre contaminación marina que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking." name="description"/>
+<script>
+document.documentElement.className += " js";
+
+/* Un caso empieza por su título. Al volver a él, el navegador recupera por su
+   cuenta dónde te quedaste y, como estas páginas son largas, lo normal era
+   abrirlas por el final. Aquí se desactiva esa recuperación; el índice sí la
+   conserva, porque al volver de un proyecto conviene caer en la ficha desde la
+   que saliste. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* Y si la página vuelve de la caché del navegador, que tampoco recuerde. */
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) window.scrollTo(0, 0);
+});
+
+/* Caso aparte: los visores que meten la web dentro de un iframe (la vista
+   previa de Claude, por ejemplo). Ahí el que se desplaza es el marco de fuera,
+   la página de dentro siempre está en y=0 y no puede mover al de fuera: son
+   orígenes distintos. Lo único que sí lo arrastra es el foco, porque el
+   navegador trae a la vista lo que se enfoca aunque esté dentro de un marco.
+   En la web publicada esto no se ejecuta: la condición no se cumple. */
+if (window.parent !== window) {
+  var alPrincipio = function () {
+    var t = document.querySelector('h1');
+    if (!t) return;
+    t.setAttribute('tabindex', '-1');
+    t.focus();
+  };
+  window.addEventListener('load', function () {
+    alPrincipio();
+    setTimeout(alPrincipio, 350);
+  });
+}
+</script>
+<link href="../imagenes/icono-32.png" rel="icon" sizes="32x32"/>
+<link href="../imagenes/icono-180.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Claudia Erustes Barba" property="og:site_name"/>
+<meta content="El Mediterráneo se muere · Proyecto de Design Thinking · Claudia Erustes Barba" property="og:title"/>
+<meta content="Campaña de concienciación sobre contaminación marina que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking." property="og:description"/>
+<meta content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/og-claudia-erustes.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Claudia Erustes Barba · Diseño de producto digital UX/UI" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<style>
+
+:root {
+  --papel:      #FAFAFA;
+  --papel-hond: #EDF1F7;
+  --tinta:      #101C2B;
+  --gris:       #586A80;
+  --gris-claro: #5E6F88;
+  --linea:      #D6DEE9;
+  --acento:     #163E6F;
+  --acento-luz: #B4C7E6;
+  --tinta-rotulo: #93A3B8;
+  --rayado: rgba(88, 106, 128, 0.07);
+  --sombra-tarjeta-1: rgba(16, 28, 43, 0.04);
+  --sombra-tarjeta-2: rgba(16, 28, 43, 0.10);
+
+  --display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --texto:   "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --t-nota: 0.6875rem;
+  --t-xs:   0.8125rem;
+  --t-s:    0.875rem;
+  --t-m:    1rem;
+  --t-l:    1.25rem;
+  --t-xl:   clamp(1.5rem, 1rem + 2vw, 2.25rem);
+
+  /* Margen lateral: 24 px en móvil, 56 en pantalla grande. */
+  --margen: clamp(1.5rem, 3.5vw, 3.5rem);
+
+  /* Tope de anchura. A partir de 1600 px la página deja de estirarse y lo que
+     sobra se reparte como margen. Sin esto, en un monitor de 27 pulgadas el
+     nombre se quedaba en una esquina y las dos columnas de cada sección se
+     separaban tanto que dejaban de leerse juntas. */
+  --ancho-max: 100rem;
+  --hueco:  clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: var(--t-s);
+  line-height: 1.55;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--tinta); color: var(--papel); }
+
+:focus-visible {
+  outline: 1px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* Lo que lleva tabindex="-1" no se alcanza con el tabulador: solo recibe el
+   foco por código. En los casos, el título lo recibe al cargar dentro de un
+   visor, para arrastrar el marco de fuera hasta arriba, y el navegador le
+   dibujaba su recuadro alrededor. Ahí no informa de nada y se ve. Lo que sí se
+   recorre con teclado conserva el suyo. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.75rem 1.25rem;
+  font-size: var(--t-s);
+  text-decoration: none;
+}
+
+.saltar:focus { left: 0; }
+
+/* ============================================================
+   Rejilla editorial: 12 columnas, con los filetes a la vista
+   ============================================================ */
+
+.marco {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hueco);
+}
+
+.filete { border-top: 1px solid var(--linea); }
+
+/* Etiquetas de dato, en minúscula como en la referencia editorial */
+.dato {
+  font-size: var(--t-nota);
+  line-height: 1.45;
+  color: var(--gris-claro);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.valor {
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+/* ---------- Encabezado de sección ---------- */
+
+.seccion { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+.seccion__cabeza {
+  padding-top: 0.9rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: baseline;
+}
+
+.seccion__rotulo {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.seccion__titulo {
+  grid-column: 5 / 11;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-s);
+  margin: 0;
+}
+
+.seccion__cuenta {
+  grid-column: 11 / -1;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  text-align: right;
+  margin: 0;
+}
+
+/* ---------- Contacto ---------- */
+
+.contacto {
+  background: var(--tinta);
+  color: var(--papel);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.contacto .dato { color: var(--tinta-rotulo); }
+
+.contacto__titular {
+  grid-column: 1 / -1;
+  /* El correo es una cadena larga sin sitios por donde partir: en una pantalla
+     de 320 px no cabía y sacaba 2 px de barra horizontal. Así parte si hace
+     falta, y solo hace falta por debajo de 360 px. */
+  overflow-wrap: anywhere;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 4.4vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.contacto__titular a { text-decoration: none; }
+.contacto__titular a:hover { color: var(--acento-luz); }
+
+.contacto__col { display: grid; gap: 0.3rem; align-content: start; }
+.contacto__col:nth-of-type(1) { grid-column: 1 / 4; }
+.contacto__col:nth-of-type(2) { grid-column: 4 / 7; }
+.contacto__col:nth-of-type(3) { grid-column: 7 / 10; }
+.contacto__col:nth-of-type(4) { grid-column: 10 / -1; }
+
+.contacto__col a { color: var(--acento-luz); text-decoration: none; }
+.contacto__col a:hover { color: var(--papel); }
+
+.contacto .valor { color: var(--papel); }
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: 1rem;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  border-top: 1px solid var(--linea);
+}
+
+.pie span:nth-of-type(1) { grid-column: 1 / 5; }
+.pie span:nth-of-type(2) { grid-column: 5 / 10; }
+.pie span:nth-of-type(3) { grid-column: 10 / -1; text-align: right; }
+
+.pie a { color: var(--gris); }
+
+/* ---------- Marca de posición mientras falta una imagen ---------- */
+
+.hueco-img {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  text-align: center;
+  padding: 1rem;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, var(--rayado) 12px 24px);
+}
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 62rem) {
+  .portada__frase { grid-column: 1 / 9; }
+  .portada__ficha { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+  .proyecto__titulo { grid-column: 2 / -1; margin-bottom: 1.25rem;
+}
+  .proyecto__meta { grid-column: 2 / 7; }
+  .proyecto__texto { grid-column: 7 / -1; }
+  .sobre__texto { grid-column: 1 / 8; }
+  .sobre__retrato { grid-column: 9 / -1; }
+  .otro { grid-column: span 6; }
+  .contacto__titular { grid-column: 1 / -1; }
+  .contacto__col:nth-of-type(1) { grid-column: 1 / 7; }
+  .contacto__col:nth-of-type(2) { grid-column: 7 / -1; }
+  .contacto__col:nth-of-type(3) { grid-column: 1 / 7; margin-top: 1.5rem; }
+  .contacto__col:nth-of-type(4) { grid-column: 7 / -1; margin-top: 1.5rem; }
+}
+
+@media (max-width: 44rem) {
+
+  .seccion__rotulo { grid-column: 1 / 7; }
+  .seccion__titulo { grid-column: 1 / -1; margin-top: 0.4rem; }
+  .seccion__cuenta { grid-column: 7 / -1; grid-row: 1; }
+
+  .portada__frase,
+  .proyecto__medio,
+  .proyecto__titulo,
+  .proyecto__meta,
+  .proyecto__texto,
+  .sobre__texto,
+  .sobre__retrato,
+  .otro,
+  .tabla__clave,
+  .tabla__valor { grid-column: 1 / -1; }
+
+  .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+  .proyecto__meta { grid-template-columns: repeat(2, 1fr); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+  .sobre__retrato { max-width: 18rem; margin-top: 2rem; }
+  .tabla__valor { margin-top: 0.6rem; }
+  .pie span:nth-of-type(1),
+  .pie span:nth-of-type(2),
+  .pie span:nth-of-type(3) { grid-column: 1 / -1; text-align: left; }
+  .pie span:nth-of-type(2) { margin-block: 0.3rem; }
+}
+
+/* ---------- Entrada al hacer scroll ---------- */
+
+.js .revela {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.revela.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .revela { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Estilos propios de las páginas de caso.
+   Se añaden al sistema base compartido con el inicio.
+   ============================================================ */
+
+/* ---------- Cabecera del caso ---------- */
+
+.caso { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem); }
+
+.caso__titulo {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 9vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.caso__entrada {
+  grid-column: 1 / 7;
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.caso__ficha {
+  grid-column: 8 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+  align-content: start;
+}
+
+.caso__enlaces {
+  grid-column: 1 / -1;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.caso__portada {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--papel-hond);
+  overflow: hidden;
+}
+
+.caso__portada img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Bloques de contenido ---------- */
+
+.bloque {
+  padding-top: 0.9rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.bloque__indice {
+  grid-column: 1 / 2;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.bloque__titulo {
+  grid-column: 2 / 5;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-s);
+  margin: 0;
+}
+
+.bloque__cuerpo { grid-column: 6 / -1; }
+
+.bloque__cuerpo > * { max-width: 60ch; }
+.bloque__cuerpo > :first-child { margin-top: 0; }
+.bloque__cuerpo > :last-child { margin-bottom: 0; }
+
+.bloque__cuerpo p {
+  margin: 0 0 1.1rem;
+  font-size: var(--t-m);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.bloque__cuerpo h3 {
+  font-size: var(--t-s);
+  font-weight: 500;
+  margin: 2rem 0 0.6rem;
+}
+
+.bloque__cuerpo ul { padding-left: 1.1rem; margin: 0 0 1.1rem; }
+.bloque__cuerpo li { margin-bottom: 0.5rem; font-size: var(--t-m); line-height: 1.5; }
+
+.destacado {
+  font-size: var(--t-l);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  border-left: 1px solid var(--tinta);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  max-width: 38ch;
+}
+
+/* ---------- Figuras ---------- */
+
+.figura { margin: 2rem 0 0; max-width: none; }
+
+.figura__marco {
+  aspect-ratio: 3 / 2;
+  background: var(--papel-hond);
+  overflow: hidden;
+}
+
+.figura__marco img { width: 100%; height: 100%; object-fit: cover; }
+.figura__marco--panoramica { aspect-ratio: 3 / 1; }
+.figura__marco--alta { aspect-ratio: 4 / 5; max-width: 20rem; }
+
+.figura figcaption,
+.pie-figura {
+  font-size: var(--t-nota);
+  color: var(--gris);
+  margin-top: 0.7rem;
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+  max-width: none;
+}
+
+.galeria .figura { margin: 0; }
+.galeria .figura__marco { aspect-ratio: 4 / 5; }
+
+/* ---------- Paleta de color ---------- */
+
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.muestra { font-size: var(--t-nota); }
+
+.muestra span {
+  display: block;
+  height: 4rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--linea);
+}
+
+.muestra b { font-weight: 400; display: block; }
+.muestra i { font-style: normal; color: var(--gris); }
+
+/* ---------- Secuencias numeradas ---------- */
+
+.pasos,
+.secuencia {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  counter-reset: paso;
+  max-width: 60ch;
+}
+
+.pasos li,
+.secuencia li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--linea);
+  font-size: var(--t-m);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pasos li::before,
+.secuencia li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  line-height: 1.7;
+}
+
+.secuencia b { font-weight: 500; }
+
+/* ---------- Fichas de persona ---------- */
+
+.perfiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.perfil img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+}
+
+.perfil h3 { font-size: var(--t-xs); font-weight: 500; margin: 0 0 0.2rem; }
+.perfil p { font-size: var(--t-nota); color: var(--gris); margin: 0; line-height: 1.5; }
+
+/* ---------- Cifras destacadas ---------- */
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.cifra b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.cifra span {
+  display: block;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Listas de datos en dos columnas ---------- */
+
+.clientes,
+.limites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 1.25rem 1.5rem;
+  margin: 2rem 0 0;
+  max-width: none;
+  font-size: var(--t-xs);
+}
+
+.clientes b,
+.limite-item b { font-weight: 500; display: block; margin-bottom: 0.2rem; }
+.clientes span,
+.limite-item span { color: var(--gris); line-height: 1.5; }
+
+.mujeres {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 60ch;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: var(--t-xs);
+}
+
+.mujeres li { break-inside: avoid; margin-bottom: 0.8rem; }
+.mujeres span { display: block; color: var(--gris); font-size: var(--t-nota); }
+
+/* ---------- Embudo ---------- */
+
+.embudo { margin: 1.75rem 0 0; max-width: none; }
+
+.embudo__paso {
+  width: var(--w);
+  min-width: 14rem;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.7rem 1rem;
+  margin-bottom: 4px;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.embudo__num { font-size: var(--t-nota); opacity: 0.55; }
+.embudo__paso b { font-weight: 500; font-size: var(--t-xs); }
+.embudo__paso span { display: block; font-size: var(--t-nota); opacity: 0.75; }
+
+/* ---------- Priorización ICE ---------- */
+
+.ice { margin: 1.75rem 0 0; max-width: none; font-size: var(--t-xs); }
+
+.ice__grupo {
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.ice__grupo:first-child { margin-top: 0; }
+.ice__fila { margin-bottom: 0.7rem; }
+.ice__fila b { font-weight: 400; }
+.ice__fila i { font-style: normal; color: var(--gris); }
+
+.ice__pista { height: 1.25rem; background: var(--papel-hond); margin-top: 0.3rem; }
+
+.ice__barra {
+  height: 100%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: var(--t-nota);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+}
+
+.ice__fila--despues .ice__barra { background: var(--gris); }
+
+/* ---------- Piezas de mailing ---------- */
+
+.piezas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 2rem 0 0;
+  max-width: none;
+}
+
+.pieza { margin: 0; }
+
+.pieza img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--linea);
+}
+
+.pieza figcaption { margin-top: 0.6rem; font-size: var(--t-nota); }
+.pieza b { font-weight: 500; display: block; }
+.pieza span { color: var(--gris); }
+
+.pieza-larga { max-width: 20rem; margin: 2rem 0 0; }
+.pieza-larga img { width: 100%; border: 1px solid var(--linea); }
+
+/* ---------- Enlace destacado ---------- */
+
+.visitar {
+  font-size: var(--t-xs);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.visitar:hover { border-color: var(--tinta); }
+
+/* ---------- Siguiente proyecto ---------- */
+
+.siguiente {
+  padding-top: 0.9rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: baseline;
+}
+
+.siguiente__aviso {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.siguiente__titulo {
+  grid-column: 5 / -1;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1rem + 4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.siguiente__titulo a { text-decoration: none; transition: color 0.15s ease; }
+.siguiente__titulo a:hover { color: var(--acento); }
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 62rem) {
+  .caso__entrada { grid-column: 1 / 9; }
+  .caso__ficha { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+  .bloque__titulo { grid-column: 2 / 6; }
+  .bloque__cuerpo { grid-column: 6 / -1; }
+}
+
+@media (max-width: 44rem) {
+  .caso__entrada,
+  .caso__ficha,
+  .bloque__titulo,
+  .bloque__cuerpo,
+  .siguiente__titulo { grid-column: 1 / -1; }
+
+  .caso__ficha { grid-template-columns: repeat(2, 1fr); }
+  .bloque__indice { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+  .bloque__titulo { margin-bottom: 1rem; }
+  .siguiente__aviso { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+  .mujeres { columns: 1; }
+}
+
+
+/* ---------- Ajustes propios de esta página ---------- */
+
+/* Aquí todo lo que se enseña es una pieza impresa, así que se ve entera:
+   sin proporción forzada y sin recorte. En una página sobre carteles,
+   recortar un cartel es justamente lo que no se puede hacer. */
+.figura__marco,
+.galeria .figura__marco {
+  aspect-ratio: auto;
+  background: none;
+  overflow: visible;
+}
+
+.figura__marco img { height: auto; }
+.figura__marco--alta { max-width: 24rem; }
+
+/* Dos columnas, no cuatro: cada cartel lleva un dato distinto y a cuatro
+   por fila el dato no se lee, que es justamente lo que hay que enseñar. */
+.galeria {
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.galeria + .pie-figura { margin-top: 1rem; }
+.bloque__cuerpo .cifras + p { margin-top: 2rem; }
+.bloque__cuerpo .secuencia + p { margin-top: 1.75rem; }
+.frente + .pie-figura { margin-top: 1rem; }
+
+/* Los dos recorridos enfrentados. En la presentación eran dos tablas sueltas;
+   aquí van alineados momento a momento, que es donde está el argumento. */
+.frente {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--tinta);
+}
+
+.frente__fila {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--linea);
+  align-items: start;
+}
+
+.frente__fila p { margin: 0; font-size: var(--t-xs); line-height: 1.5; }
+.frente__momento { font-size: var(--t-nota); color: var(--gris-claro); line-height: 1.5; }
+.frente__quien { display: none; }
+
+.frente__cabeza { padding-block: 0.5rem; }
+.frente__cabeza span {
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+}
+
+@media (max-width: 62rem) {
+  .frente__fila { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .frente__cabeza { display: none; }
+  .frente__momento { }
+  .frente__quien {
+    display: block;
+    font-size: var(--t-nota);
+    color: var(--gris-claro);
+  }
+}
+
+
+/* Aquí el texto y las imágenes se alternan, cosa que no pasa en los casos:
+   sin esto, un pie de foto queda pegado al párrafo que viene detrás. */
+.bloque__cuerpo .figura + p,
+.bloque__cuerpo .pie-figura + .figura { margin-top: 2rem; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MAQUETACIÓN DE CASO · la misma retícula que UXFlow AI
+   Barra oscura con tu nombre y el índice del caso, portada partida en
+   dos (texto a la izquierda, imagen sobre fondo oscuro a la derecha),
+   secciones a todo el ancho que alternan papel y blanco, títulos
+   grandes, imágenes que se amplían y un cierre oscuro. Los colores y la
+   letra son los del porfolio; la estructura es la de UXFlow. Este bloque
+   es idéntico en los ocho casos: si lo cambias, cámbialo en todos.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --c-wrap: 1280px;
+  --c-pad: clamp(20px, 5vw, 72px);
+  --c-sec: clamp(56px, 7.5vw, 112px);
+  --c-hueco: clamp(32px, 5vw, 80px);
+
+  /* Colores de esta capa. Todos salen del azul de marca: ni un blanco ni
+     un negro puros. */
+  --blanco:          #FDFEFF;
+  --c-oscuro:        var(--tinta);
+  --c-oscuro-velo:   rgba(16, 28, 43, 0.97);
+  --c-oscuro-linea:  #2A3B52;
+  --c-oscuro-borde:  #4A5D78;
+  --c-oscuro-num:    #8597B0;
+  --c-sobre-oscuro:  var(--blanco);
+  --c-sobre-oscuro-2: var(--acento-luz);
+  --c-visor:         rgba(10, 18, 30, 0.96);
+  --c-visor-fondo:   rgba(10, 18, 30, 0.9);
+  --c-visor-barra:   rgba(10, 18, 30, 0.92);
+  --c-pastilla:      rgba(16, 28, 43, 0.88);
+  --c-sombra:        rgba(5, 10, 18, 0.45);
+  --c-filo-claro:    rgba(253, 254, 255, 0.1);
+}
+
+/* Nada se sale por los lados, y sin crear una caja con scroll propio:
+   con clip, la barra fija sigue funcionando. */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 72px; }
+body { font-size: 1rem; }
+
+/* ---- Barra superior: tu nombre, la vuelta y el índice ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--c-oscuro-velo);
+  color: var(--c-sobre-oscuro);
+  border-bottom: 1px solid var(--c-oscuro-linea);
+}
+.topbar-in {
+  max-width: calc(var(--c-wrap) + 2 * var(--c-pad));
+  margin: 0 auto; padding: 0 var(--c-pad);
+  display: flex; align-items: center; gap: 16px; min-height: 56px;
+}
+.firma {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--c-sobre-oscuro); text-decoration: none;
+  font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em;
+}
+.firma:hover { color: var(--acento-luz); }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding-left: 16px; border-left: 1px solid var(--c-oscuro-linea);
+  color: var(--c-sobre-oscuro-2); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+.back:hover { color: var(--c-sobre-oscuro); }
+.back svg, .arrow {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.toc { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc ol { display: flex; gap: 4px; justify-content: center; width: max-content; margin: 0 auto; padding: 0; list-style: none; }
+.toc a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  color: var(--c-sobre-oscuro-2); text-decoration: none; font-size: 14px; font-weight: 500;
+  white-space: nowrap; border-bottom: 2px solid transparent;
+}
+.toc a .n { font-size: 12px; color: var(--c-oscuro-num); }
+.toc a:hover { color: var(--c-sobre-oscuro); }
+.toc a[aria-current="true"] { color: var(--c-sobre-oscuro); border-bottom-color: var(--acento-luz); }
+.cta {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px;
+  border-radius: 8px; background: var(--blanco); color: var(--tinta);
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.cta:hover { background: var(--acento-luz); }
+.topbar :focus-visible { outline-color: var(--acento-luz); }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 112px; }
+  .topbar-in { flex-wrap: wrap; gap: 0 16px; padding-top: 4px; }
+  .toc { order: 3; flex: 1 0 100%; }
+  .toc ol { margin: 0; justify-content: flex-start; }
+  .back { margin-right: auto; }
+}
+/* En un móvil estrecho la vuelta se queda en la flecha (el texto sigue
+   ahí para los lectores de pantalla) y el botón de la derecha se va: el
+   contacto está al final de cada caso y el prototipo, nada más empezar. */
+@media (max-width: 520px) {
+  .back { padding-left: 12px; }
+  .back span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@media (max-width: 359px) { .cta { display: none; } }
+
+/* ---- Retícula ---- */
+.wrap { max-width: calc(var(--c-wrap) + 2 * var(--c-pad)); margin: 0 auto; padding: 0 var(--c-pad); }
+.sec { padding: var(--c-sec) 0; }
+.sec.white { background: var(--blanco); border-block: 1px solid var(--linea); }
+.sec.dark { background: var(--c-oscuro); color: var(--c-sobre-oscuro); }
+
+/* Rótulos: la letra del texto, un paso más pequeña, en minúscula y sin
+   espaciar. Los mismos que los del inicio. */
+.eyebrow {
+  margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gris-claro);
+}
+.eyebrow-n { font-family: var(--display); font-weight: 600; color: var(--tinta); margin-right: 8px; }
+.dark .eyebrow { color: var(--acento-luz); }
+.dark .eyebrow-n { color: var(--c-sobre-oscuro); }
+
+/* ---- Portada partida ---- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: min(calc(100dvh - 57px), 960px);
+}
+.hero-text {
+  padding: clamp(40px, 6vw, 88px) var(--c-pad);
+  display: flex; flex-direction: column; gap: 24px; justify-content: center;
+}
+.meta-row {
+  margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: 14px; color: var(--gris-claro);
+}
+.hero-title {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(38px, 4.3vw, 76px); line-height: 0.98; letter-spacing: -0.04em;
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.hero-lead {
+  margin: 0; max-width: 34ch; font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 25px); line-height: 1.3; font-weight: 500;
+  letter-spacing: -0.012em; color: var(--tinta); text-wrap: pretty;
+}
+.facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px;
+  margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--linea);
+}
+.facts dt { font-size: 14px; color: var(--gris-claro); }
+.facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.facts a { color: inherit; }
+.hero-text .caso__enlaces { margin: 0; }
+.hero-visual {
+  background: var(--c-oscuro); color: var(--c-sobre-oscuro);
+  padding: clamp(28px, 4.5vw, 72px) clamp(20px, 4vw, 64px);
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2vw, 28px);
+}
+.hero-main .zoom img { width: 100%; height: auto; }
+.hero-cap { margin: 0; font-size: 14px; line-height: 1.45; color: var(--c-sobre-oscuro-2); }
+
+/* En móvil la portada se lee en este orden: título, entradilla, imagen y
+   ficha. Así lo primero que se ve es de qué va el caso y la imagen, y los
+   datos esperan debajo. */
+@media (max-width: 1040px) {
+  .hero {
+    display: flex; flex-direction: column; min-height: 0;
+    padding-top: clamp(32px, 6vw, 56px); gap: 20px;
+  }
+  .hero-text { display: contents; }
+  .hero-text > * { order: 1; margin-inline: var(--c-pad); }
+  .hero-visual { order: 2; margin-block: 8px; }
+  .hero-text > .facts,
+  .hero-text > .facts ~ * { order: 3; }
+  .hero-text > .facts { margin-top: 0; }
+  .hero > :last-child { margin-bottom: clamp(32px, 6vw, 56px); }
+  .hero-title { font-size: clamp(32px, 8.4vw, 76px); }
+}
+@media (max-width: 520px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Secciones del caso ---- */
+.sec .bloque__titulo {
+  grid-column: auto; margin: 20px 0 0; max-width: 20ch;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -0.03em;
+  text-transform: none; text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.sec .bloque__cuerpo { grid-column: auto; margin-top: clamp(28px, 3.5vw, 48px); max-width: none; }
+.sec .bloque__cuerpo > * { max-width: 64ch; }
+.sec .bloque__cuerpo > p,
+.sec .bloque__cuerpo > ul > li,
+.sec .bloque__cuerpo > ol:not([class]) > li {
+  font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: var(--gris);
+}
+.sec .bloque__cuerpo > p b,
+.sec .bloque__cuerpo > p strong { color: var(--tinta); }
+.sec .bloque__cuerpo > .destacado { font-size: clamp(20px, 1.9vw, 26px); color: var(--tinta); max-width: 34ch; }
+
+/* Lo que no es texto corrido usa el ancho de la retícula. */
+.sec .bloque__cuerpo > .galeria,
+.sec .bloque__cuerpo > .cifras,
+.sec .bloque__cuerpo > .limites,
+.sec .bloque__cuerpo > .fases,
+.sec .bloque__cuerpo > .secuencia,
+.sec .bloque__cuerpo > .marcas-indice,
+.sec .bloque__cuerpo > .frente,
+.sec .bloque__cuerpo > .paleta,
+.sec .bloque__cuerpo > .pareja,
+.sec .bloque__cuerpo > .lamina { max-width: none; }
+.sec .bloque__cuerpo > .secuencia { max-width: 80ch; }
+.sec > .wrap > .lamina { margin: clamp(32px, 4vw, 56px) 0 0; }
+
+/* ---- Figuras según la pieza ----
+   Apaisada (ancha al menos 1,3 veces su alto): a todo el ancho de la
+   retícula. Casi cuadrada: a una anchura que se lee de un vistazo.
+   Vertical (carteles, páginas, pantallas de móvil): al lado del texto,
+   en su propia columna, y se queda a la vista mientras se lee. Dos
+   verticales seguidas van en pareja, a todo el ancho. En móvil, todo
+   se apila. */
+.sec .bloque__cuerpo > .figura { max-width: 880px; }
+.sec .bloque__cuerpo > .figura--ancha { max-width: none; }
+
+.pareja {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px); margin-top: 32px; align-items: start;
+}
+.pareja > .figura { margin: 0; }
+.pareja .figura__marco--alta { max-width: none; }
+
+.lado {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+  gap: var(--c-hueco); align-items: start;
+}
+.lado__texto { min-width: 0; }
+.lado > .figura { margin: 0; position: sticky; top: 88px; }
+.lado > .figura .figura__marco { max-width: none; }
+.lado > .figura .figura__marco--movil { max-width: 19rem; margin-inline: auto; }
+.lado > .figura .zoom img { max-height: calc(100dvh - 160px); width: auto; max-width: 100%; margin-inline: auto; }
+.sec .wrap > .bloque__cuerpo--resto { margin-top: 0; }
+@media (max-width: 900px) {
+  .lado { grid-template-columns: minmax(0, 1fr); }
+  .lado > .figura { position: static; max-width: 30rem; margin-top: 32px; }
+}
+@media (max-width: 520px) { .pareja { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Imágenes ampliables ---- */
+.zoom {
+  position: relative; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: zoom-in;
+  font: inherit; color: inherit; text-align: left; border-radius: 10px;
+}
+.zoom img { border-radius: 10px; }
+.figura__marco, .producto__marco, .galeria .figura__marco { border-radius: 10px; }
+.hero-visual .zoom img { box-shadow: 0 24px 60px var(--c-sombra); outline: 1px solid var(--c-filo-claro); }
+.zoom-hint {
+  position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 99px;
+  background: var(--c-pastilla); color: var(--c-sobre-oscuro); font-size: 12px; font-weight: 600;
+  opacity: 0; transition: opacity 0.15s;
+}
+.zoom:hover .zoom-hint, .zoom:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) { .zoom-hint { opacity: 1; } }
+
+/* ---- Cierre ---- */
+.final-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--c-hueco); align-items: center;
+}
+.final-grid.solo { grid-template-columns: minmax(0, 1fr); }
+.final-text { display: flex; flex-direction: column; gap: 24px; }
+.final-title {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(38px, 5vw, 80px); line-height: 0.98; letter-spacing: -0.04em;
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.final-title a { color: var(--c-sobre-oscuro); text-decoration: none; transition: color 0.15s ease; }
+.final-title a:hover { color: var(--acento-luz); }
+/* La imagen no se mueve: al pasar por encima se enciende el filo del
+   marco. El foco del teclado sigue siendo el contorno de siempre. */
+.final-visual a {
+  display: block; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 24px 60px var(--c-sombra), 0 0 0 2px transparent;
+  transition: box-shadow 0.15s ease;
+}
+.final-visual a:hover { box-shadow: 0 24px 60px var(--c-sombra), 0 0 0 2px var(--acento-luz); }
+.final-visual img { display: block; width: 100%; height: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.btn-primary, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px;
+  border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary { background: var(--blanco); color: var(--tinta); }
+.btn-primary:hover { background: var(--acento-luz); }
+.btn-ghost { border: 1px solid var(--c-oscuro-borde); color: var(--c-sobre-oscuro); }
+.btn-ghost:hover { border-color: var(--acento-luz); }
+.final-firma { margin: 8px 0 0; font-size: 14px; color: var(--c-sobre-oscuro-2); }
+.dark :focus-visible { outline-color: var(--acento-luz); }
+@media (max-width: 900px) { .final-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Al pulsar: una respuesta breve, la misma en enlaces y botones. */
+.topbar a:active, .zoom:active, .actions a:active, .final-title a:active,
+.viewer button:active, .caso__enlaces a:active { opacity: 0.72; }
+
+/* ---- Visor de imágenes ---- */
+dialog.viewer {
+  width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0; background: var(--c-visor); color: var(--c-sobre-oscuro);
+}
+dialog.viewer::backdrop { background: var(--c-visor-fondo); }
+.viewer-bar {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; background: var(--c-visor-barra);
+}
+.viewer-cap { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.4; color: var(--c-sobre-oscuro-2); }
+.viewer button {
+  min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--c-oscuro-borde);
+  background: transparent; color: var(--c-sobre-oscuro); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.viewer button.close { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+.viewer-stage { height: calc(100dvh - 68px); overflow: auto; display: flex; padding: 16px; }
+.viewer-stage img { margin: auto; border-radius: 8px; max-width: none; }
+.viewer-stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación del caso" class="topbar">
+<div class="topbar-in">
+<a class="firma" href="../index.html">Claudia Erustes Barba</a><a class="back" href="../index.html#otros"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg><span>Proyectos</span></a>
+<div class="toc"><ol><li><a href="#inicio">Inicio</a></li><li><a href="#s01"><span class="n">01</span>El reto</a></li><li><a href="#s02"><span class="n">02</span>Quién tiene el problema</a></li><li><a href="#s03"><span class="n">03</span>La pregunta</a></li><li><a href="#s04"><span class="n">04</span>La idea</a></li><li><a href="#s05"><span class="n">05</span>La campaña</a></li><li><a href="#s06"><span class="n">06</span>Qué dijo la gente</a></li></ol></div>
+<a class="cta" href="../index.html#contacto">Contacto</a>
+</div>
+</nav>
+<main id="contenido">
+<header class="hero" id="inicio">
+<div class="hero-text">
+<p class="meta-row"><span>Claudia Erustes Barba</span><span></span></p>
+<p class="eyebrow"></p>
+<h1 class="hero-title">El Mediterráneo se muere</h1>
+<p class="hero-lead">La contaminación del mar se queda en las noticias y no entra
+      en la rutina. Esta campaña la mete donde nadie puede esquivarla: el vagón de metro
+      de cada mañana.</p>
+<dl class="facts"><div><dt>tipo</dt><dd>Proyecto de Design Thinking</dd></div><div><dt>reto</dt><dd>Transformar la relación de los madrileños con el Mediterráneo</dd></div><div><dt>método</dt><dd>Empatizar, definir, idear, prototipar y validar</dd></div><div><dt>mi papel</dt><dd>Proyecto completo, de la investigación de partida a la encuesta final</dd></div><div><dt>resultado</dt><dd>Concepto de campaña, intervención en transporte público y cartelería</dd></div><div><dt>herramientas</dt><dd>Photoshop, Illustrator y Seedream</dd></div></dl>
+</div>
+<div class="hero-visual"><div class="hero-main"><button aria-label="Ampliar imagen: Cartel de la campaña en un andén de metro: «Madrileño, el Mediterráneo se muere», sobre un fondo marino lleno de plásticos" class="zoom" data-full="../imagenes/dt-portada.jpg" type="button"><img alt="Cartel de la campaña en un andén de metro: «Madrileño, el Mediterráneo se muere», sobre un fondo marino lleno de plásticos" decoding="async" fetchpriority="high" height="682" src="../imagenes/dt-portada.jpg" width="1212"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><p class="hero-cap">Cartel de la campaña en un andén de metro: «Madrileño, el Mediterráneo se muere», sobre un fondo marino lleno de plásticos</p></div>
+</header>
+<section aria-labelledby="t-01" class="sec revela" id="s01"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">01</span>de 06</p>
+<h2 class="bloque__titulo" id="t-01">El reto</h2>
+<div class="bloque__cuerpo">
+<p>Transformar la relación de los habitantes de Madrid con el océano y hacerles
+      ver cómo sus comportamientos cotidianos afectan a ese ecosistema. El problema de
+      partida: una ciudad a trescientos kilómetros del mar no se siente responsable de
+      lo que le pasa al mar.</p>
+<p>La investigación de escritorio dio la medida del asunto, y el dato que mejor
+      la resume no es un volumen sino una comparación.</p>
+<div class="cifras">
+<div class="cifra"><b>4×</b><span>más concentración de microplásticos en el Mediterráneo que en la «isla de plástico» del Pacífico norte</span></div>
+<div class="cifra"><b>95%</b><span>de los residuos en mar abierto son plásticos</span></div>
+</div>
+<p>La primera cifra es la que vuelve local un problema global: el mar que los
+      madrileños tienen más cerca está peor que el vertedero oceánico más famoso del
+      planeta. Por debajo hay entre 150.000 y 500.000 toneladas de macroplásticos al
+      año (los que hieren, asfixian y matan) y entre 70.000 y 130.000 de
+      microplásticos, que son los que no se ven.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-02" class="sec revela white" id="s02"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">02</span>de 06</p>
+<h2 class="bloque__titulo" id="t-02">Quién tiene el problema</h2>
+<div class="bloque__cuerpo">
+<p>Las entrevistas a madrileños dieron siempre la misma forma de respuesta. Saben
+      que el plástico daña el mar, pero nunca lo habían conectado con lo que hacen cada
+      día: «no lo había pensado mucho», contestaban, antes de enumerar ellos solos la
+      botella, la bolsa y la luz encendida. El conocimiento estaba; la conexión, no.</p>
+<p>Eso descarta la campaña informativa. No hacía falta contarle a nadie que el mar
+      se muere: hacía falta que alguien se viera dentro.</p>
+<p>La herramienta que lo resolvió fue levantar dos días en paralelo con la misma
+      estructura, el de un ciudadano de Madrid y el de una tortuga del Mediterráneo.
+      Puestos uno frente al otro, la comparación deja de necesitar argumento.</p>
+<div class="frente">
+<div class="frente__fila frente__cabeza">
+<span></span><span>El madrileño</span><span>La tortuga</span>
+</div>
+<div class="frente__fila">
+<span class="frente__momento">al despertar</span>
+<p><span class="frente__quien">El madrileño</span>Toallitas de higiene tiradas al váter.</p>
+<p><span class="frente__quien">La tortuga</span>Un hábitat cada vez más degradado por la contaminación.</p>
+</div>
+<div class="frente__fila">
+<span class="frente__momento">de camino</span>
+<p><span class="frente__quien">El madrileño</span>El coche.</p>
+<p><span class="frente__quien">La tortuga</span>Redes de pesca abandonadas en mitad de la ruta.</p>
+</div>
+<div class="frente__fila">
+<span class="frente__momento">al comer</span>
+<p><span class="frente__quien">El madrileño</span>Café en vaso desechable y comida en envase de usar y tirar.</p>
+<p><span class="frente__quien">La tortuga</span>Plásticos que confunde con comida.</p>
+</div>
+<div class="frente__fila">
+<span class="frente__momento">al descansar</span>
+<p><span class="frente__quien">El madrileño</span>Uso excesivo de dispositivos electrónicos.</p>
+<p><span class="frente__quien">La tortuga</span>Sustancias químicas tóxicas disueltas en el agua.</p>
+</div>
+</div>
+<p class="pie-figura">Los dos recorridos del proyecto, alineados momento a momento.</p>
+<p>Cada fila es la misma hora del día contada dos veces. El vaso de café de una
+      columna es la red de pesca de la otra, y eso es exactamente lo que la persona
+      entrevistada no había conectado nunca.</p>
+<p>El mapa de actores cerró la fase con un hallazgo incómodo: no hubo manera de
+      colocar a nadie en el grado bajo de afección. Gobiernos, medios, comunidad
+      educativa, flora, fauna y ciudadanía, costera o no, aparecían todos afectados,
+      directa o indirectamente. Si no hay nadie fuera del problema, el público de la
+      campaña es cualquiera.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-03" class="sec revela" id="s03"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">03</span>de 06</p>
+<h2 class="bloque__titulo" id="t-03">La pregunta</h2>
+<div class="bloque__cuerpo">
+<p>Con eso el reto se pudo reescribir en una sola frase, que es el pivote del
+      proyecto: <b>los madrileños no son conscientes del impacto que tienen sus acciones
+      en los mares mientras desarrollan su vida cotidiana en la ciudad, y resolverlo
+      importa porque el Mediterráneo se muere</b>.</p>
+<p>La frase trae la restricción puesta. Dice <i>mientras desarrollan su vida
+      cotidiana</i>, así que la campaña no puede pedir que nadie se detenga a mirarla:
+      tiene que ocurrir dentro de la rutina, sin permiso. De ahí salieron las preguntas
+      de ideación, todas con la misma forma: cómo usar la tecnología, el arte o los
+      espacios urbanos de Madrid para que esa conciencia aparezca sola, y cómo conseguir
+      que alguien que vive tierra adentro se sienta conectado con un mar que no ve.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-04" class="sec revela white" id="s04"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">04</span>de 06</p>
+<h2 class="bloque__titulo" id="t-04">La idea</h2>
+<div class="bloque__cuerpo">
+<p>Tres rondas con técnicas distintas, a propósito, para no quedarse en lo primero
+      que sale.</p>
+<ol class="secuencia">
+<li><div><b>Pomodoro, veinticinco minutos.</b> Cantidad sin filtro: mini talleres por el centro, proyecciones del nivel del mar en edificios, concursos de micro-relatos, instalaciones con el sonido del mar.</div></li>
+<li><div><b>Relaciones forzadas.</b> Cruzar «mar» con palabras que no pintan nada: tecnología, realidad aumentada, escape room, cine, moda… y metro.</div></li>
+<li><div><b>Sin freno.</b> Carreras de drones limpiando playas, retos de baile en TikTok, experiencias sensoriales inmersivas.</div></li>
+</ol>
+<p>Ganó una de las relaciones forzadas, y era la más simple de las tres listas:
+      <b>mar + metro</b>. Decorar los vagones por dentro, unos con el fondo marino bien
+      conservado y otros con la flora y la fauna muertas.</p>
+<p>Pero la idea no se sostiene por la decoración. Se sostiene por la pregunta que
+      la justifica, que es donde el proyecto gira:</p>
+<p class="destacado">¿Qué ocurriría si los madrileños no pudieran desempeñar su
+      vida cotidiana con normalidad a causa de la contaminación de los océanos?</p>
+<p>En lugar de contar lo que le pasa al mar, la campaña se lo hace pasar al
+      viajero: que no pueda sentarse tranquilo camino del trabajo, igual que las especies
+      marinas tampoco pueden hacer su vida con normalidad. Es la tabla de los dos
+      recorridos convertida en experiencia, con el madrileño puesto por una mañana en la
+      columna de la derecha.</p>
+<p>Y el soporte no es casual. Miles de personas dependen del transporte público
+      cada día, con una rutina tan arraigada que interrumpirla resulta impensable: la
+      misma clase de interrupción que la contaminación provoca en el mar, solo que esta
+      sí se nota.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-05" class="sec revela" id="s05"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">05</span>de 06</p>
+<h2 class="bloque__titulo" id="t-05">La campaña</h2>
+<div class="bloque__cuerpo">
+<p>Vagones y autobuses convertidos en fondo marino degradado: redes de pesca
+      enredadas en las barras, plásticos acumulados en el suelo, colillas entre los
+      asientos. La incomodidad no es un efecto secundario, es el mensaje.</p>
+<figure class="figura figura--ancha">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Interior de un vagón de metro cubierto de redes y plásticos" class="zoom" data-full="../imagenes/dt-metro.jpg" type="button"><img alt="Interior de un vagón de metro cubierto de redes y plásticos" decoding="async" height="833" loading="lazy" src="../imagenes/dt-metro.jpg" width="1278"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+<figure class="figura figura--ancha">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Autobús urbano cubierto de redes de pesca y residuos plásticos" class="zoom" data-full="../imagenes/dt-autobus.jpg" type="button"><img alt="Autobús urbano cubierto de redes de pesca y residuos plásticos" decoding="async" height="885" loading="lazy" src="../imagenes/dt-autobus.jpg" width="1182"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+<p>La cartelería acompaña con el mismo titular y cambia solo el dato: cada soporte
+      lleva una de las cifras de la investigación, de modo que la campaña se puede leer
+      entera recorriendo la ciudad y nunca repite el mismo argumento dos veces.</p>
+<div class="galeria">
+<figure class="figura">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Cartel en un andén de metro con el dato de microplásticos" class="zoom" data-full="../imagenes/dt-cartel-anden.jpg" type="button"><img alt="Cartel en un andén de metro con el dato de microplásticos" decoding="async" height="735" loading="lazy" src="../imagenes/dt-cartel-anden.jpg" width="1100"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+<figure class="figura">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Cartel en un pasillo de metro con el dato del 95% de residuos" class="zoom" data-full="../imagenes/dt-cartel-tunel.jpg" type="button"><img alt="Cartel en un pasillo de metro con el dato del 95% de residuos" decoding="async" height="735" loading="lazy" src="../imagenes/dt-cartel-tunel.jpg" width="1100"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+<figure class="figura">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Valla en la calle con el dato de macroplásticos" class="zoom" data-full="../imagenes/dt-valla-calle.jpg" type="button"><img alt="Valla en la calle con el dato de macroplásticos" decoding="async" height="735" loading="lazy" src="../imagenes/dt-valla-calle.jpg" width="1100"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+<figure class="figura">
+<div class="figura__marco"><button aria-label="Ampliar imagen: Valla de gran formato entre edificios de oficinas" class="zoom" data-full="../imagenes/dt-valla-ciudad.jpg" type="button"><img alt="Valla de gran formato entre edificios de oficinas" decoding="async" height="735" loading="lazy" src="../imagenes/dt-valla-ciudad.jpg" width="1100"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</figure>
+</div>
+<p class="pie-figura">Andén, pasillo, calle y gran formato: un dato por soporte.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-06" class="sec revela white" id="s06"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">06</span>de 06</p>
+<h2 class="bloque__titulo" id="t-06">Qué dijo la gente</h2>
+<div class="bloque__cuerpo">
+<p>La validación fue una encuesta corta de doce respuestas. Es una muestra
+      pequeña, así que lo que sigue son indicios y no resultados: sirve para saber si la
+      idea se sostiene, no para medir su efecto.</p>
+<div class="cifras">
+<div class="cifra"><b>0%</b><span>se declara indiferente ante el vagón contaminado</span></div>
+<div class="cifra"><b>83%</b><span>ve el transporte público como buen medio para concienciar</span></div>
+<div class="cifra"><b>67%</b><span>cree que la campaña tendría un impacto muy positivo</span></div>
+<div class="cifra"><b>58%</b><span>cambiaría sus hábitos con seguridad; nadie dijo que no</span></div>
+</div>
+<p>El dato que más me interesa es el primero. Ante la pregunta de cómo se sentirían
+      al entrar en un vagón así, las respuestas se partieron exactamente por la mitad
+      entre curiosidad e incomodidad, y <b>nadie eligió indiferente</b>. Para una campaña
+      cuyo objetivo declarado es incomodar, dividir a la gente sin perderla es
+      justamente el resultado que se busca.</p>
+</div>
+</div></section>
+<section aria-labelledby="t-final" class="sec dark final">
+<div class="wrap final-grid solo">
+<div class="final-text">
+<p class="eyebrow">volver a</p>
+<h2 class="final-title" id="t-final"><a href="../index.html#otros">Otras piezas</a></h2>
+<div class="actions"><a class="btn-primary" href="../index.html#otros">Volver a proyectos <svg aria-hidden="true" class="arrow" viewbox="0 0 24 24"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></div>
+<p class="final-firma">Claudia Erustes Barba · Diseñadora gráfica y de producto</p>
+</div>
+</div>
+</section>
+</main><dialog aria-label="Imagen ampliada" class="viewer">
+<div class="viewer-bar">
+<p class="viewer-cap"></p>
+<button aria-pressed="false" class="size" type="button">Tamaño real</button>
+<button class="close" type="button">Cerrar</button>
+</div>
+<div class="viewer-stage fit" tabindex="0"></div>
+</dialog>
+<script>
+(function () {
+  var elementos = document.querySelectorAll('.revela');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  elementos.forEach(function (e) { obs.observe(e); });
+
+  setTimeout(function () {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+  }, 3000);
+})();
+
+</script>
+<script>
+/* Maquetación de caso, igual que UXFlow AI: índice que marca la sección
+   en pantalla y visor para ampliar las imágenes. Idéntico en los ocho casos. */
+(function () {
+  'use strict';
+
+  // Índice: sección actual
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var box = document.querySelector('.toc');
+  function mark() {
+    var y = window.scrollY + 120, cur = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) {
+        if (a.getAttribute('aria-current') !== 'true') {
+          a.setAttribute('aria-current', 'true');
+          if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = a.offsetLeft - box.offsetLeft - 16;
+        }
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () {
+    if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; mark(); }); }
+  }, { passive: true });
+  mark();
+
+  // Visor de imágenes
+  var dlg = document.querySelector('dialog.viewer');
+  if (!dlg) return;
+  var stage = dlg.querySelector('.viewer-stage');
+  // La imagen del visor se crea al usarlo: así la página no lleva una
+  // imagen vacía esperando.
+  var big = null;
+  var cap = dlg.querySelector('.viewer-cap');
+  var sizeBtn = dlg.querySelector('.size');
+  var opener = null;
+  function setFit(fit) {
+    stage.classList.toggle('fit', fit);
+    sizeBtn.setAttribute('aria-pressed', fit ? 'false' : 'true');
+    sizeBtn.textContent = fit ? 'Tamaño real' : 'Ajustar a la ventana';
+  }
+  function open(btn) {
+    var im = btn.querySelector('img');
+    opener = btn;
+    if (!big) big = stage.appendChild(document.createElement('img'));
+    big.src = btn.getAttribute('data-full');
+    big.alt = im.alt;
+    cap.textContent = im.alt;
+    setFit(true);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.close').focus();
+  }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.zoom') : null;
+    if (b) open(b);
+  });
+  dlg.querySelector('.close').addEventListener('click', close);
+  sizeBtn.addEventListener('click', function () { setFit(!stage.classList.contains('fit')); });
+  stage.addEventListener('click', function (e) { if (big && e.target === big) setFit(!stage.classList.contains('fit')); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === stage) close(); });
+  dlg.addEventListener('close', function () { if (big) big.removeAttribute('src'); if (opener) { opener.focus(); opener = null; } });
+})();
+</script></body>
+</html>

@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UXFlow AI · Caso de estudio de Product Design · Claudia Erustes Barba</title>
+<meta name="description" content="UXFlow AI: caso de estudio de un prototipo conceptual de plataforma B2B para equipos UX, donde las personas revisan, rastrean y deciden la automatización. Claudia Erustes Barba.">
+<!-- Al compartir el enlace. -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="UXFlow AI · Caso de estudio de Product Design">
+<meta property="og:description" content="Plataforma B2B conceptual donde las personas revisan, rastrean y deciden la automatización UX. Claudia Erustes Barba.">
+<meta property="og:url" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/uxflow-ai/">
+<meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/uxflow-ai/img/og-uxflow-ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Workspace UX del prototipo UXFlow AI con el resultado INS-01 y su panel de trazabilidad">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · shape: expediente, a documented case file with a margin rail · genre: editorial · theme: custom · redesign: full · job: hire · idea: "la página documenta sus decisiones como el producto documenta sus resultados" · vibe: "técnica, editorial, precisa, humana, contenida"
+ * paper: oklch(97.6% 0.004 285) · accent: oklch(47.7% 0.195 278) · display: Rethink Sans · body: IBM Plex Sans · hero: the wordmark with the authorship credits beside it, the Workspace cropped near true scale on nine columns carrying three numbered references, the sentence, the action and the reference notes in the margin; on phones the INS-01 card · nav: running bar on paper, author left, chapter index, prototype link right · footer: a colophon of author, project and year with a link back to the top · imagery: the product (real captures of the prototype) · signature: the Workspace with each result's provenance and review state readable on the first screen
+ * axes: light/grotesk-sans/chromatic-indigo · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, the hero states the idea in one sentence but the argument (approving is not verifying) only lands once the reader reads the INS-01 card; chapter 03 carries it in full */
+/* Hallmark · answered F19 · weights 400, 500 and 600 only; 500 is the lede alone */
+/* Hallmark · answered F4 · the second filled button is Cerrar inside the image viewer dialog, a page of its own */
+/* Hallmark · waive 22 · --proto-surface and the black inside --proto-accent-ink · chapter 04 documents the prototype's own #FFFFFF surface and its 80 % mix with black, values read from its code */
+/* Hallmark · waive 37 · Inter appears only in --font-proto inside the chapter 04 type specimen · the specimen must show the prototype's real face, not the case study's */
+/* Hallmark · reworded the hero lede and paragraph to one sentence, "Plataforma B2B conceptual donde las personas revisan, rastrean y deciden la automatización UX." · 58 names a hero of three text blocks; both originals now open chapter 02, approved by the owner */
+/* Hallmark · dropped the eyebrows and middle-dot labels (Case study · Proyecto conceptual, Sistema original · prompt maestro, Antes y después · A and the rest) · 54, 63 and 67; each fact moved into a heading, a caption, a ficha or a column label */
+/* Hallmark · dropped the two credit boxes of chapter 02, «Qué muestra / Qué no muestra» of chapter 03 and the limits column of chapter 02 · 69 names the echo; authorship stays in the hero and the close, every limit lives once in Alcance */
+/* Hallmark · moved dashboard.jpg from the hero and the close into the result of chapter 06, beside Entregables; dropped the duplicate review.jpg from the hero · the hero now crops workspace.jpg near true scale */
+/* Hallmark · waive 39b · the tall controls are capture plates that open the image viewer · a whole screenshot is the hit target, and every text control stands at 44 to 48px */
+
+/* ---------- Fuentes (alojadas junto a la página) ---------- */
+@font-face { font-family: "Rethink Sans"; src: url("fonts/rethink-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Rethink Sans"; src: url("fonts/rethink-sans-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* ---------- Tokens ---------- */
+:root {
+  --color-paper: oklch(97.6% 0.004 285);
+  --color-paper-2: oklch(99.4% 0.003 285);
+  --color-paper-3: oklch(94.6% 0.006 280);
+  --color-ink: oklch(20.5% 0.010 268);
+  --color-ink-2: oklch(46.7% 0.017 264);
+  --color-muted: oklch(53.0% 0.017 264);
+  --color-rule: oklch(91.3% 0.007 277);
+  --color-rule-strong: oklch(63.9% 0.019 264);
+  --color-accent: oklch(47.7% 0.195 278);
+  --color-accent-hover: oklch(41.5% 0.185 278);
+  --color-accent-ink: oklch(99.4% 0.003 285);
+  --color-focus: oklch(47.7% 0.195 278);
+  --color-dark: oklch(20.2% 0.045 284);
+  --color-dark-rule: oklch(31.7% 0.072 284);
+  --color-dark-ink: oklch(97.0% 0.006 285);
+  --color-dark-ink-2: oklch(79.4% 0.046 287);
+  --color-lilac: oklch(74.4% 0.116 285);
+  --color-scrim: oklch(16% 0.035 284 / 0.96);
+
+  --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  --text-wordmark: clamp(4rem, 9vw, 8.25rem);
+  --text-lede: clamp(1.375rem, 0.5vw + 1rem, 1.5rem);
+  --text-section: clamp(2.25rem, 3.2vw + 0.625rem, 3.5rem);
+  --text-title: clamp(1.5rem, 1vw + 1rem, 1.875rem);
+  --text-body: 1.0625rem;
+  --text-note: 0.90625rem;
+  --text-label: 0.875rem;
+  --text-data: 0.8125rem;
+
+  --container: 1360px;
+  --gutter: 72px;
+  --gap-columns: 32px;
+  --bar-height: 56px;
+  --radius-plate: 6px;
+  --radius-control: 6px;
+  --rule-hair: 1px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --z-sticky-nav: 300; --z-modal: 400;
+}
+@media (max-width: 80rem) { :root { --gutter: 40px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); scrollbar-color: var(--color-rule-strong) var(--color-paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); font-synthesis: none; }
+::selection { background: color-mix(in oklab, var(--color-accent) 20%, transparent); color: var(--color-ink); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+p { text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip { position: absolute; left: var(--space-sm); top: calc(-1 * var(--space-3xl)); z-index: calc(var(--z-sticky-nav) + 1); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper-2); border-radius: var(--radius-control); text-decoration: none; }
+.skip:focus { top: var(--space-sm); }
+
+/* ---------- Barra superior ---------- */
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar-in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--bar-height); }
+.bar-id { display: flex; align-items: center; gap: var(--space-md); flex: none; font-size: var(--text-label); white-space: nowrap; }
+.bar-id .author { font-weight: 600; }
+.back { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; text-decoration: none; color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }
+.back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.back:hover { color: var(--color-ink); }
+.back:active { color: var(--color-accent); }
+.toc { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc ol { display: flex; justify-content: center; width: max-content; margin-inline: auto; }
+.toc a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--bar-height); padding-inline: var(--space-sm); font-size: var(--text-label); color: var(--color-ink-2); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.toc a .n { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.toc a:hover { color: var(--color-ink); }
+.toc a:active { color: var(--color-accent); }
+.toc a[aria-current="true"] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.toc a[aria-current="true"] .n { color: var(--color-accent); }
+.toc a:focus-visible { outline-offset: -4px; }
+.bar-proto { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding-inline: var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-control); font-size: var(--text-label); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.bar-proto:hover { background: var(--color-ink); color: var(--color-paper-2); }
+.bar-proto:active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-ink); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 60rem) {
+  .bar-in { flex-wrap: wrap; column-gap: var(--space-md); row-gap: 0; padding-top: var(--space-2xs); }
+  .bar-id { margin-right: auto; }
+  .toc { order: 3; flex: 1 0 100%; margin-inline: calc(-1 * var(--space-sm)); }
+  .toc ol { margin-inline: 0; }
+  .toc a { min-height: 44px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-top: var(--space-xl); padding-bottom: var(--space-3xl); }
+.hero .grid { row-gap: 0; align-items: start; }
+.wordmark { grid-column: 1 / 9; font-size: var(--text-wordmark); line-height: 0.92; letter-spacing: -0.035em; margin-bottom: var(--space-xl); }
+.hero-side { grid-column: 1 / 4; grid-row: 2; display: flex; flex-direction: column; gap: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.hero-lede { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lede); line-height: 1.3; letter-spacing: -0.012em; text-wrap: balance; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding-inline: var(--space-lg); border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { background: var(--color-ink); }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.hero-side .btn { align-self: flex-start; }
+.credits { grid-column: 9 / -1; grid-row: 1; align-self: end; display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-note); line-height: 1.45; }
+.credits dt { font-weight: 600; }
+.credits dd { color: var(--color-ink-2); }
+.hero-plate { grid-column: 4 / -1; grid-row: 2; }
+.refs { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); }
+.refs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--space-sm); align-items: start; }
+.refs li.human { color: var(--color-ink); }
+.ref, .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper-2); font-size: 0.75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.refs .human .ref, .mark.human { background: var(--color-accent); color: var(--color-accent-ink); }
+.ref { margin-top: 1px; }
+.mark { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--color-paper-2); }
+
+/* ---------- Lámina (captura ampliable) ---------- */
+.plate { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.zoom { position: relative; display: block; width: 100%; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-plate); background: var(--color-paper-2); overflow: hidden; cursor: zoom-in; text-align: left; transition: border-color var(--dur-micro) var(--ease-out); }
+.zoom img, .zoom picture { display: block; width: 100%; }
+.zoom:hover { border-color: var(--color-rule-strong); }
+.zoom:active { border-color: var(--color-ink); }
+.zoom:focus-visible { outline-offset: 3px; }
+.zoom-hint { position: absolute; left: var(--space-sm); bottom: var(--space-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper-2); font-size: var(--text-data); font-weight: 600; opacity: 0; transition: opacity var(--dur-micro) var(--ease-out); }
+.zoom:hover .zoom-hint, .zoom:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) { .zoom-hint { position: static; display: block; opacity: 1; border-radius: 0; padding: var(--space-xs) var(--space-sm); background: var(--color-paper-3); color: var(--color-ink); text-align: right; } }
+.id { font-family: var(--font-mono); font-size: 0.92em; white-space: nowrap; }
+.plate figcaption { font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); max-width: 70ch; }
+.plate figcaption b { color: var(--color-ink); font-weight: 600; }
+
+@media (max-width: 60rem) {
+  .hero { padding-top: var(--space-lg); padding-bottom: var(--space-2xl); }
+  .wordmark { grid-column: 1 / -1; margin-bottom: var(--space-lg); }
+  .hero-side, .credits, .hero-plate { grid-column: 1 / -1; grid-row: auto; }
+  .credits { order: 4; margin-top: var(--space-xl); margin-bottom: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .hero .refs { flex: 1 0 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .hero-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-xl); }
+  .hero-lede { flex: 1 1 28ch; }
+  .hero-plate { margin-top: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .hero-side { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .hero-lede { flex: none; }
+  .hero-side .btn { align-self: stretch; }
+  .credits { grid-template-columns: minmax(0, 1fr); }
+  .hero .mark, .hero .refs { display: none; }
+}
+
+/* ---------- Tokens del sistema del prototipo (solo para documentarlo en el capítulo 04) ---------- */
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+:root {
+  --font-proto: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --proto-bg: oklch(97.2% 0.001 286);
+  --proto-surface: oklch(100% 0 0);
+  --proto-surface-2: oklch(98.6% 0.001 286);
+  --proto-border: oklch(92.5% 0.005 275);
+  --proto-field: oklch(63.9% 0.019 264);
+  --proto-text: oklch(20.5% 0.010 268);
+  --proto-text-2: oklch(46.7% 0.017 264);
+  --proto-text-3: oklch(53.0% 0.017 264);
+  --proto-accent: oklch(47.7% 0.195 278);
+  --proto-accent-soft: color-mix(in oklab, var(--proto-accent) 9%, var(--proto-surface));
+  --proto-accent-ink: color-mix(in oklab, var(--proto-accent) 80%, oklch(0% 0 0));
+  --proto-ok: oklch(46.5% 0.110 152);
+  --proto-ok-bg: oklch(95.3% 0.019 154);
+  --proto-warn: oklch(48.5% 0.125 55);
+  --proto-warn-bg: oklch(96.2% 0.027 75);
+  --proto-err: oklch(51.5% 0.190 28);
+  --proto-err-bg: oklch(97.1% 0.013 17);
+  --proto-sim: oklch(49.0% 0.020 264);
+  --proto-sim-edge: oklch(65.4% 0.019 264);
+}
+
+/* ---------- Capítulos ---------- */
+.ch { padding-top: var(--space-4xl); }
+.ch + .ch { border-top: var(--rule-hair) solid var(--color-rule); }
+.ch-head { row-gap: var(--space-xl); align-items: start; margin-bottom: var(--space-3xl); }
+.ch-title { grid-column: 4 / -1; grid-row: 1; }
+.ch-title h2 { font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.025em; max-width: 20ch; }
+.ch-lede { margin-top: var(--space-lg); max-width: 34ch; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lede); line-height: 1.3; letter-spacing: -0.012em; color: var(--color-ink-2); text-wrap: balance; }
+.ficha { grid-column: 1 / 4; grid-row: 1; display: grid; gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-note); line-height: 1.5; }
+.ficha dt { font-weight: 600; }
+.ficha dd { color: var(--color-ink-2); }
+.ficha dd.num { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.sim { display: block; padding: var(--space-sm); border: var(--rule-hair) dashed var(--color-rule-strong); border-radius: var(--radius-control); color: var(--color-ink); }
+
+.prose { grid-column: 4 / span 7; display: grid; gap: var(--space-md); font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
+.prose p { max-width: 66ch; }
+.ch-intro { margin-bottom: var(--space-3xl); }
+
+/* bloque genérico: título al margen, contenido a la derecha */
+.blk { margin-top: var(--space-3xl); row-gap: var(--space-xl); align-items: start; }
+.blk-side { grid-column: 1 / 4; display: grid; gap: var(--space-md); align-content: start; }
+.blk-side h3, .tr-side h3, .stage-rail h3, .archive-side h3, .trace-side h3 { font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.015em; }
+.blk-side > p, .archive-side > p, .trace-side > p { font-size: var(--text-note); line-height: 1.55; color: var(--color-ink-2); }
+.blk-k, .tr-n { display: block; margin-bottom: var(--space-xs); font-size: var(--text-label); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.blk-main { grid-column: 4 / -1; display: grid; gap: var(--space-xl); min-width: 0; }
+.blk-h { grid-column: 4 / -1; font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.025em; max-width: 22ch; }
+.scope-note { font-size: var(--text-note); line-height: 1.55; color: var(--color-muted); }
+
+/* referencias numeradas y marcadores sobre capturas */
+.dark-mark { --mark-ring: var(--color-dark); }
+
+/* ---------- 02 · archivo del sistema original (momento oscuro 1) ---------- */
+.archive { background: var(--color-dark); color: var(--color-dark-ink); padding-block: var(--space-3xl); margin-bottom: var(--space-3xl); }
+.archive .grid { row-gap: var(--space-xl); align-items: start; }
+.archive-side { grid-column: 1 / 4; display: grid; gap: var(--space-md); }
+.archive-side > p { color: var(--color-dark-ink-2); }
+.archive-main { grid-column: 4 / -1; display: grid; gap: var(--space-xl); min-width: 0; }
+.ledger { display: grid; border-top: var(--rule-hair) solid var(--color-dark-rule); }
+.ledger li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-dark-rule); font-size: var(--text-note); line-height: 1.45; color: var(--color-dark-ink); }
+.ledger-n { color: var(--color-lilac); font-variant-numeric: tabular-nums; font-weight: 600; }
+.archive .plate figcaption { color: var(--color-dark-ink-2); }
+.archive .plate figcaption b { color: var(--color-dark-ink); }
+.archive .zoom { border-color: var(--color-dark-rule); }
+.archive :focus-visible, .trace :focus-visible { outline-color: var(--color-lilac); }
+.prompt { max-width: 760px; }
+.prompt pre { margin: 0; padding: var(--space-lg); border: var(--rule-hair) solid var(--color-dark-rule); border-radius: var(--radius-plate); font-family: var(--font-mono); font-size: var(--text-data); line-height: 1.7; color: var(--color-dark-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt pre b { font-weight: 400; color: var(--color-lilac); }
+.prompt figcaption { margin-top: var(--space-sm); font-size: var(--text-note); color: var(--color-dark-ink-2); }
+
+/* ---------- 02 · transformaciones ---------- */
+.tr-intro { margin-bottom: var(--space-xl); }
+.tr { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.tr .grid { row-gap: var(--space-xl); align-items: start; }
+.tr-side { grid-column: 1 / 4; display: grid; gap: var(--space-lg); position: sticky; top: calc(var(--bar-height) + var(--space-lg)); }
+.tr-dl { display: grid; gap: var(--space-md); font-size: var(--text-note); line-height: 1.5; }
+.tr-dl dt { font-weight: 600; }
+.tr-dl dd { color: var(--color-ink-2); }
+.tr-dl div:nth-child(2) dt { color: var(--color-accent); }
+.tr-main { grid-column: 4 / -1; min-width: 0; }
+.t1 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; }
+.t1-o { grid-row: 1 / 3; }
+.t1-d { grid-column: 2; max-width: 360px; }
+.t2 { display: grid; gap: var(--space-lg); }
+.t2-covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.t2-join { font-size: var(--text-note); color: var(--color-ink-2); padding-left: var(--space-md); border-left: 2px solid var(--color-ink); max-width: 56ch; }
+.t3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.t3-o { max-width: 560px; }
+.t4 { display: grid; gap: var(--space-lg); }
+.t4-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.keep-change { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); row-gap: var(--space-xl); }
+.kc { grid-column: span 4; }
+.kc:first-child { grid-column: 4 / span 4; }
+.kc h3 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.015em; margin-bottom: var(--space-sm); }
+.kc li { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); }
+
+/* ---------- 03 · recorrido ---------- */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-bottom: var(--space-2xl); }
+.route a { display: grid; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); text-decoration: none; transition: border-color var(--dur-micro) var(--ease-out); }
+.route a:hover { border-top-color: var(--color-accent); }
+.route a:active .route-k { color: var(--color-accent); }
+.route-n { font-size: var(--text-label); font-weight: 600; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.route-k { font-family: var(--font-display); font-weight: 600; font-size: var(--text-section); line-height: 1; letter-spacing: -0.03em; }
+.route-d { font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); max-width: 24ch; }
+.stage { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.stage .grid { row-gap: var(--space-xl); align-items: start; }
+.stage-rail { grid-column: 1 / 4; display: grid; gap: var(--space-lg); position: sticky; top: calc(var(--bar-height) + var(--space-lg)); }
+.stage-rail h3 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.03em; }
+.stage-n { display: block; margin-bottom: var(--space-xs); font-family: var(--font-body); font-size: var(--text-label); font-weight: 600; letter-spacing: 0; color: var(--color-muted); }
+.stage-sum { font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); max-width: 32ch; }
+.shift { display: grid; gap: var(--space-md); font-size: var(--text-note); line-height: 1.45; }
+.shift dt { font-weight: 600; margin-bottom: var(--space-2xs); }
+.shift dd { display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
+.shift .from { color: var(--color-muted); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--color-rule-strong); }
+.shift .to { color: var(--color-ink); padding-left: var(--space-sm); border-left: 2px solid var(--color-accent); }
+.stage-main { grid-column: 4 / -1; display: grid; gap: var(--space-3xl); min-width: 0; }
+.moment { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); }
+.moment-text { grid-column: 1 / span 6; display: grid; gap: var(--space-xs); }
+.moment-text h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.015em; }
+.moment-text p { color: var(--color-ink-2); max-width: 60ch; }
+.moment > .plate { grid-column: 1 / -1; }
+.details { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.plate.narrow { max-width: 360px; }
+
+/* ---------- 03 · trazabilidad (momento oscuro 2) ---------- */
+.trace { background: var(--color-dark); color: var(--color-dark-ink); padding-block: var(--space-3xl); margin-block: var(--space-2xl); }
+.trace .grid { row-gap: var(--space-2xl); align-items: start; }
+.trace-side { grid-column: 1 / 4; display: grid; gap: var(--space-md); }
+.trace-side h3 { font-size: clamp(1.75rem, 1.4vw + 1rem, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+.trace-side > p { color: var(--color-dark-ink-2); }
+.trace-list { display: grid; border-top: var(--rule-hair) solid var(--color-dark-rule); }
+.trace-list li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-dark-rule); font-size: var(--text-note); line-height: 1.45; color: var(--color-dark-ink-2); }
+.trace-list b { color: var(--color-dark-ink); font-weight: 600; }
+.trace-main { grid-column: 4 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: start; min-width: 0; }
+.trace-right { display: grid; gap: var(--space-xl); }
+.trace .zoom { border-color: var(--color-dark-rule); }
+.trace .plate figcaption { color: var(--color-dark-ink-2); }
+.trace .plate figcaption b { color: var(--color-dark-ink); }
+.chain-wrap { grid-column: 1 / -1; display: grid; gap: var(--space-md); }
+.chain-cap { font-size: var(--text-note); color: var(--color-dark-ink-2); }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-dark-ink-2); }
+.chain li { position: relative; display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-md) var(--space-lg) 0 0; }
+.chain li + li { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-dark-rule); }
+.chain-k { font-size: var(--text-label); color: var(--color-dark-ink-2); }
+.chain .id, .chain-s { font-size: 1.25rem; font-family: var(--font-display); font-weight: 600; line-height: 1.15; color: var(--color-dark-ink); }
+.chain .id { font-family: var(--font-mono); font-weight: 400; font-size: 1.25rem; }
+.chain-v { font-size: var(--text-note); color: var(--color-dark-ink-2); }
+.chain li.human { box-shadow: inset 0 2px 0 var(--color-lilac); }
+.chain li.human .chain-s { color: var(--color-lilac); }
+
+/* ---------- 04 · tablas del sistema ---------- */
+.tokens, .matrix { width: 100%; border-collapse: collapse; font-size: var(--text-note); line-height: 1.45; }
+.tokens caption, .matrix caption { text-align: left; padding-bottom: var(--space-sm); font-size: var(--text-label); font-weight: 600; color: var(--color-ink); }
+.tokens thead th, .matrix thead th { text-align: left; font-weight: 600; font-size: var(--text-label); color: var(--color-muted); padding: var(--space-xs) var(--space-md) var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-ink); }
+.tokens th[scope="rowgroup"] { text-align: left; padding: var(--space-lg) 0 var(--space-xs); font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tokens tbody th[scope="row"], .matrix tbody th { text-align: left; font-weight: 600; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; white-space: nowrap; }
+.tokens td, .matrix td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); vertical-align: middle; }
+.tokens tbody th[scope="row"] { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tokens .val { font-family: var(--font-mono); font-size: var(--text-data); color: var(--color-ink); white-space: nowrap; }
+.sw { display: inline-grid; place-items: center; width: 64px; height: 36px; border-radius: 4px; background: var(--sw); box-shadow: inset 0 0 0 1px var(--color-rule-strong); font-family: var(--font-proto); font-weight: 600; font-size: 0.8125rem; color: var(--sw-ink, var(--proto-text)); }
+.sw.dashed { box-shadow: none; border: 1px dashed var(--proto-sim-edge); color: var(--proto-sim); }
+.doc { border-top: var(--rule-hair) solid var(--color-ink); }
+.doc summary { display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; cursor: pointer; font-weight: 600; list-style: none; }
+.doc summary::-webkit-details-marker { display: none; }
+.doc summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: var(--rule-hair) solid var(--color-ink); border-radius: 50%; font-weight: 400; line-height: 1; flex: none; }
+.doc[open] summary::before { content: "−"; }
+.doc summary:hover { color: var(--color-accent); }
+.doc summary:active { color: var(--color-ink); }
+.doc-body { display: grid; gap: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-3); border-radius: var(--radius-plate); }
+.doc-note { font-size: var(--text-note); color: var(--color-ink-2); }
+.spec { display: grid; }
+.spec li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.spec-s { font-family: var(--font-proto); font-size: var(--s); font-weight: var(--w); letter-spacing: var(--t); line-height: 1.3; color: var(--proto-text); }
+.spec-s.soft { color: var(--proto-text-2); }
+.spec-m { font-family: var(--font-mono); font-size: var(--text-data); color: var(--color-muted); }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); font-size: var(--text-note); line-height: 1.5; }
+.rules div { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.rules dt { font-weight: 600; margin-bottom: var(--space-2xs); }
+.rules dd { color: var(--color-ink-2); }
+.rules.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rules.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rules.stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+
+.comp { gap: var(--space-xl); }
+.comp-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr); gap: var(--gap-columns); align-items: start; }
+.comp-a { display: grid; gap: var(--space-xl); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+
+.axes { display: grid; gap: var(--space-lg); }
+.axis { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); gap: var(--gap-columns); padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+.axis-state { border-top-color: var(--color-accent); }
+.axis-h h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.015em; }
+.axis-h p { margin-top: var(--space-xs); font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); }
+.axis-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.sem { display: grid; gap: var(--space-sm); align-content: start; }
+.sem img { height: 30px; width: auto; max-width: 100%; object-fit: contain; object-position: left; }
+.sem p { font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); }
+.matrix td:last-child { color: var(--color-ink); }
+.ins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+
+.resp { grid-template-columns: minmax(0, 7fr) minmax(0, 2fr); align-items: end; }
+
+/* ---------- 05 · evaluación ---------- */
+.methods { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.methods li { padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); }
+.methods h3 { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.01em; }
+.methods p { margin-top: var(--space-xs); font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); }
+.problems { gap: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.pb { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); gap: var(--space-md) var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pb-h { font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.01em; }
+.pb-n { display: block; font-family: var(--font-body); font-size: var(--text-label); color: var(--color-muted); margin-bottom: var(--space-2xs); }
+.pb-dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); font-size: var(--text-note); line-height: 1.45; }
+.pb-dl dt { font-weight: 600; margin-bottom: var(--space-2xs); }
+.pb-dl dd { color: var(--color-ink-2); }
+.pb-dl .human dt { color: var(--color-accent); }
+.pb-dl a { display: inline-block; margin-top: var(--space-2xs); color: var(--color-ink); font-weight: 600; transition: color var(--dur-micro) var(--ease-out); }
+.pb-dl a:hover { color: var(--color-accent); }
+.pb-dl a:active { color: var(--color-accent-hover); }
+
+
+.ba-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.ba-col { display: grid; gap: var(--space-lg); min-width: 0; }
+.ba-tag { padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-strong); font-weight: 600; font-size: var(--text-label); color: var(--color-ink-2); }
+.ba-col.after .ba-tag { border-bottom: 2px solid var(--color-accent); color: var(--color-ink); }
+.ba-det { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
+.ba-det .plate:first-child { grid-column: 1 / -1; max-width: 360px; }
+
+.checks4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.ck { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.ck-fig { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 2.6vw + 0.5rem, 2.75rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ck-fig + .ck-k + .ck-fig { margin-top: var(--space-lg); }
+.ck-from { color: var(--color-muted); }
+.ck-k { font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
+.ck-k.small { color: var(--color-muted); }
+.ck-img { gap: var(--space-lg); }
+.ck > *, .mini, .mini > * { min-width: 0; }
+.still { width: 100%; }
+.mini { display: grid; gap: var(--space-xs); }
+.mini figcaption { font-size: var(--text-label); color: var(--color-ink-2); }
+.still { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-plate); }
+.still.dlg { max-width: 482px; }
+.vp { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: flex-start; }
+.vp-b { flex: 0 1 240px; min-width: 0; }
+.vp-a { flex: 0 1 120px; min-width: 0; }
+.vp-frame { position: relative; }
+.vp-mark { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border: 2px dashed var(--color-accent); border-radius: var(--radius-plate); }
+
+/* ---------- 06 · resultado ---------- */
+.outcomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-note); line-height: 1.5; }
+.outcomes div { padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); }
+.outcomes dt { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.25; margin-bottom: var(--space-xs); }
+.outcomes dd { color: var(--color-ink-2); }
+.learnings { margin-top: var(--space-4xl); padding-block: var(--space-2xl); border-block: var(--rule-hair) solid var(--color-ink); }
+.learn-h { grid-column: 1 / 4; font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.015em; }
+.learn { grid-column: 4 / -1; display: grid; }
+.learn li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); padding-block: var(--space-xl); }
+.learn li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+.learn-n { font-size: var(--text-label); font-weight: 600; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.learn h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; max-width: 22ch; }
+.learn p { font-size: 1.1875rem; line-height: 1.55; color: var(--color-ink-2); max-width: 58ch; }
+.ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.tally div { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.tally dt { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tally dd { margin-top: var(--space-xs); font-size: var(--text-note); line-height: 1.45; color: var(--color-ink-2); }
+.scope-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scope-cols h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.25; margin-bottom: var(--space-sm); }
+.ruled { border-top: var(--rule-hair) solid var(--color-ink); }
+.ruled li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); }
+
+.close { margin-top: var(--space-4xl); padding-block: var(--space-3xl) var(--space-4xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.close .grid { row-gap: var(--space-2xl); align-items: start; }
+.close-s { grid-column: 1 / span 9; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 4vw + 0.5rem, 4.5rem); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; max-width: 22ch; }
+.close-dl { grid-column: 1 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-note); line-height: 1.5; }
+.close-dl div { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-ink); }
+.close-dl dt { font-weight: 600; margin-bottom: var(--space-2xs); }
+.close-dl dd { color: var(--color-ink-2); }
+.close-actions { grid-column: 8 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-lg); align-self: end; }
+.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; transition: color var(--dur-micro) var(--ease-out); }
+.link:hover { color: var(--color-accent); }
+.link:active { color: var(--color-accent-hover); }
+
+.foot { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); font-size: var(--text-note); line-height: 1.5; color: var(--color-ink-2); }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+.foot b { color: var(--color-ink); font-weight: 600; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); transition: color var(--dur-micro) var(--ease-out); }
+.foot a:hover { color: var(--color-accent); }
+.foot a:active { color: var(--color-accent-hover); }
+
+/* ---------- Responsive de los capítulos ---------- */
+@media (max-width: 80rem) {
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb { grid-template-columns: minmax(0, 1fr); }
+  .pb-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .axis { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 60rem) {
+  .ch { padding-top: var(--space-3xl); }
+  .ch-head { margin-bottom: var(--space-2xl); }
+  .ch-title, .ficha, .prose, .blk-side, .blk-main, .blk-h, .tr-side, .tr-main, .stage-rail, .stage-main, .archive-side, .archive-main, .trace-side, .trace-main, .methods, .learn-h, .learn, .close-s, .close-dl, .close-actions { grid-column: 1 / -1; grid-row: auto; }
+  .ficha { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-xl); }
+  .tr-side, .stage-rail { position: static; }
+  .blk { margin-top: var(--space-2xl); }
+  .t1 { grid-template-columns: minmax(0, 1fr); }
+  .t1-o { grid-row: auto; max-width: 360px; }
+  .t1-d { grid-column: auto; }
+  .route { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .moment { grid-template-columns: minmax(0, 1fr); }
+  .moment-text { grid-column: 1 / -1; }
+  .trace-main { grid-template-columns: minmax(0, 1fr); }
+  .trace-panel { max-width: 420px; }
+  .chain { grid-template-columns: minmax(0, 1fr); }
+  .chain li, .chain li + li { padding: var(--space-sm) 0; border-left: 0; border-bottom: var(--rule-hair) solid var(--color-dark-rule); }
+  .chain li.human { box-shadow: inset 2px 0 0 var(--color-lilac); padding-left: var(--space-md); }
+  .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .comp-grid { grid-template-columns: minmax(0, 1fr); }
+  .comp-b { max-width: 420px; }
+  .resp { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .kc, .kc:first-child { grid-column: 1 / -1; }
+  .close-dl { grid-template-columns: minmax(0, 1fr); }
+  .close-actions { justify-content: flex-start; }
+}
+@media (max-width: 40rem) {
+  .mark { width: 18px; height: 18px; font-size: 0.6875rem; box-shadow: 0 0 0 2px var(--color-paper-2); }
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .route-k { font-size: 1.75rem; }
+  .ends, .details, .t4-docs, .pair, .ins, .ba-cols, .checks4, .scope-cols, .rules, .rules.three, .rules.five, .pb-dl, .methods, .axis-row { grid-template-columns: minmax(0, 1fr); }
+  .axis-row { gap: var(--space-md); }
+  .t2-covers { gap: var(--space-xs); }
+  .ba-cols { row-gap: var(--space-2xl); }
+  .tokens thead { display: none; }
+  .tokens, .tokens tbody, .tokens tr, .tokens td, .tokens th { display: block; }
+  .tokens tr { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .tokens tr:has(th[scope="rowgroup"]) { display: block; border: 0; padding: 0; }
+  .tokens tbody th[scope="row"] { grid-column: 2; grid-row: 1; border: 0; padding: 0; white-space: normal; }
+  .tokens td { border: 0; padding: 0; }
+  .tokens td:nth-child(2) { grid-column: 1; grid-row: 1 / 4; }
+  .tokens td.val { grid-column: 2; white-space: normal; }
+  .tokens td:last-child { grid-column: 2; }
+  .matrix th, .matrix td { padding-right: var(--space-sm); }
+  .resp { grid-template-columns: minmax(0, 1fr); }
+  .resp-m { max-width: 240px; }
+  .vp-b { flex-basis: 100%; }
+  .vp-a { flex-basis: 50%; }
+}
+
+/* ---------- Visor de imágenes ---------- */
+dialog.viewer { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--color-scrim); color: var(--color-dark-ink); }
+dialog.viewer::backdrop { background: var(--color-scrim); }
+.viewer-bar { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-dark-rule); }
+.viewer-cap { flex: 1; min-width: 0; font-size: var(--text-label); line-height: 1.4; color: var(--color-dark-ink-2); }
+.viewer-bar button { min-height: 44px; padding-inline: var(--space-md); border-radius: var(--radius-control); border: var(--rule-hair) solid var(--color-dark-rule); background: transparent; color: var(--color-dark-ink); font-size: var(--text-label); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out); }
+.viewer-bar button:hover { background: var(--color-dark-rule); }
+.viewer-bar button:active { background: var(--color-dark); }
+.viewer-bar button.close { background: var(--color-dark-ink); color: var(--color-dark); border-color: var(--color-dark-ink); }
+.viewer-bar button.close:hover { background: var(--color-dark-ink-2); }
+.viewer-bar button:focus-visible, .viewer-stage:focus-visible { outline-color: var(--color-lilac); }
+.viewer-stage { height: calc(100dvh - 61px); overflow: auto; display: flex; padding: var(--space-md); }
+.viewer-stage img { margin: auto; max-width: none; border-radius: var(--radius-plate); }
+.viewer-stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+@media (max-width: 40rem) { .viewer-cap { font-size: var(--text-data); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .viewer-bar button { padding-inline: var(--space-sm); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+</style>
+</head>
+<!-- Configuración: data-portfolio-url = destino de «Proyectos» (vacío = pendiente; el enlace no se muestra). data-prototype-url = prototipo conceptual. -->
+<body data-portfolio-url="../../index.html#trabajo" data-prototype-url="https://claude.ai/artifact/U9XvAcULPhAT1hbi4KkYKG#page-03174c151310">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="bar" aria-label="Caso de estudio UXFlow AI">
+  <div class="container bar-in">
+    <div class="bar-id">
+      <a class="back" data-back hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Proyectos</a>
+      <span class="author">Claudia Erustes Barba</span>
+    </div>
+    <div class="toc">
+      <ol>
+        <li><a href="#inicio"><span class="n">01</span>Inicio</a></li>
+        <li><a href="#origen"><span class="n">02</span>Del agente al producto</a></li>
+        <li><a href="#experiencia"><span class="n">03</span>Experiencia</a></li>
+        <li><a href="#sistema"><span class="n">04</span>Sistema visual</a></li>
+        <li><a href="#evaluacion"><span class="n">05</span>Evaluación</a></li>
+        <li><a href="#resultado"><span class="n">06</span>Resultado</a></li>
+      </ol>
+    </div>
+    <a class="bar-proto" data-proto href="https://claude.ai/artifact/U9XvAcULPhAT1hbi4KkYKG#page-03174c151310">Prototipo</a>
+  </div>
+  <div class="progress" aria-hidden="true" hidden></div>
+</nav>
+
+<main id="contenido">
+<header class="hero" id="inicio">
+  <div class="container grid">
+    <h1 class="wordmark">UXFlow AI</h1>
+    <dl class="credits">
+      <div><dt>Mi papel</dt><dd>Sistema original del máster: proyecto individual, con apoyo de herramientas de IA. En UXFlow AI, dirección, requisitos y revisión de diseño.</dd></div>
+      <div><dt>Con apoyo de IA</dt><dd>ChatGPT en estrategia y arquitectura. Claude en la maquetación del prototipo.</dd></div>
+    </dl>
+
+    <div class="hero-side">
+      <p class="hero-lede">Plataforma B2B conceptual donde las personas revisan, rastrean y deciden la automatización UX.</p>
+      <a class="btn" data-proto href="https://claude.ai/artifact/U9XvAcULPhAT1hbi4KkYKG#page-03174c151310">Abrir el prototipo</a>
+      <ol class="refs" aria-label="Qué muestra la captura">
+        <li><span class="ref" aria-hidden="true">1</span><span>Fase en revisión; las siguientes, bloqueadas.</span></li>
+        <li class="human"><span class="ref" aria-hidden="true">2</span><span>Aprobado para el proyecto, validación externa pendiente.</span></li>
+        <li><span class="ref" aria-hidden="true">3</span><span>Fuentes del resultado: <span class="id">FUE-01</span> y <span class="id">DIA-02</span>.</span></li>
+      </ol>
+    </div>
+
+    <figure class="plate hero-plate">
+      <button type="button" class="zoom" data-full="img/workspace.webp" aria-label="Ampliar imagen: Workspace UX del prototipo con el resultado INS-01 y su panel de trazabilidad">
+        <picture>
+          <source media="(max-width: 40rem)" type="image/webp" srcset="img/hero-ins01-m.webp" width="1224" height="444">
+          <source media="(max-width: 40rem)" srcset="img/hero-ins01-m.jpg" width="1224" height="444">
+          <source type="image/webp" srcset="img/hero-ws-1200.webp 1200w, img/hero-ws-1808.webp 1808w" sizes="(max-width: 60rem) 100vw, 904px">
+          <img src="img/hero-ws-1808.jpg" srcset="img/hero-ws-1200.jpg 1200w, img/hero-ws-1808.jpg 1808w" sizes="(max-width: 60rem) 100vw, 904px" width="1808" height="1205" fetchpriority="high" decoding="async" alt="Workspace UX del prototipo: el proyecto Portal de citas en Strategy, la sección Insights y oportunidades con el resultado INS-01 aprobado para el proyecto y con la validación externa pendiente, y el panel de trazabilidad con sus fuentes">
+        </picture>
+        <span class="mark" style="--x: 20.2%; --y: 23.3%;" aria-hidden="true">1</span>
+        <span class="mark human" style="--x: 42.3%; --y: 59.2%;" aria-hidden="true">2</span>
+        <span class="mark" style="--x: 88.1%; --y: 38.9%;" aria-hidden="true">3</span>
+        <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+      </button>
+      <figcaption><b>Workspace UX del prototipo.</b> Datos ficticios, generación simulada.</figcaption>
+    </figure>
+
+  </div>
+</header>
+
+<section class="ch" id="origen" aria-labelledby="t-origen">
+  
+  <div class="container grid ch-head">
+    <div class="ch-title"><h2 id="t-origen">De prompts y plantillas a un producto que el equipo revisa.</h2><p class="ch-lede">Del sistema de agentes que creé en el máster al concepto de una plataforma B2B para equipos UX.</p></div>
+    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">02</dd></div><div><dt>Procedencia</dt><dd>Documentación del sistema del máster (diagrama, prompts y plantillas) y capturas del prototipo.</dd></div></dl>
+  </div>
+  <div class="container grid ch-intro">
+    <div class="prose">
+      <p>En el máster diseñé un sistema de agentes de IA que automatiza los tres primeros planos del modelo de Jesse James Garrett. Cada fase se ejecuta con un prompt, una plantilla HTML y el informe de la fase anterior, y devuelve un documento listo para imprimir.</p>
+      <p>UXFlow AI conserva esa lógica y la convierte en producto: una experiencia que explora cómo integrar la automatización UX en un entorno de trabajo estructurado, donde las personas revisan los resultados, consultan su origen y controlan las decisiones. Lo que antes se editaba en un prompt se configura en la interfaz, y cada resultado pasa por una revisión humana antes de llegar al entregable.</p>
+    </div>
+  </div>
+
+  <div class="archive" aria-labelledby="t-antes">
+    <div class="container grid">
+      <div class="archive-side">
+        <h3 id="t-antes">Cada fase era un prompt, una plantilla y un agente.</h3>
+        <p>Lo que el sistema original dejaba fuera de cualquier interfaz:</p>
+        <ol class="ledger">
+          <li><span class="ledger-n">01</span>Parámetros escritos a mano en el prompt maestro.</li>
+          <li><span class="ledger-n">02</span>Agentes e informes sueltos, encadenados fase a fase.</li>
+          <li><span class="ledger-n">03</span>La revisión, en manos del equipo y fuera del sistema.</li>
+          <li><span class="ledger-n">04</span>Plantillas HTML que el agente rellenaba para imprimir.</li>
+        </ol>
+      </div>
+      <div class="archive-main">
+        <figure class="plate on-paper"><button type="button" class="zoom" data-full="img/agents.webp" aria-label="Ampliar imagen: Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"><picture><source type="image/webp" srcset="img/agents-1200.webp 1200w, img/agents.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/agents.jpg" srcset="img/agents-1200.jpg 1200w, img/agents.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="828" loading="lazy" decoding="async" alt="Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Diagrama del sistema de agentes.</b> Documentación del máster UX/UI.</figcaption></figure>
+        <figure class="prompt">
+          <pre tabindex="0"><b>CÓMO USAR ESTE PROMPT</b>
+1. Edita SOLO el bloque PARÁMETROS DEL PROYECTO.
+2. Adjunta el fichero de plantilla HTML de Fase 2 (ux-templates-fase2.html).
+3. Adjunta el informe previo generado en Fase 1.
+4. Envía el prompt.
+5. El agente devolverá un único HTML final, completo y listo para abrir, revisar e imprimir como PDF.</pre>
+          <figcaption>Extracto del prompt de la Fase 2.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="container grid tr-intro">
+    <h3 class="blk-h">Cuatro transformaciones del sistema original.</h3>
+  </div>
+  
+    <article class="tr t-a" aria-labelledby="tr01">
+      <div class="container grid">
+        <div class="tr-side">
+          <h3 id="tr01"><span class="tr-n">01</span>Parámetros manuales → Crear proyecto</h3>
+          <dl class="tr-dl">
+            <div><dt>Antes</dt><dd>Los valores del proyecto se escribían a mano en el bloque PARÁMETROS DEL PROYECTO del prompt maestro.</dd></div>
+            <div><dt>Decisión de producto</dt><dd>Convertir los parámetros en un asistente de tres pasos.</dd></div>
+            <div><dt>En la interfaz</dt><dd>N_PERSONAS, N_JOURNEYS, N_EPICS y N_BRANDS pasan a ser configuración visible en el resumen.</dd></div>
+          </dl>
+        </div>
+        <div class="tr-main"><div class="t1">
+        <figure class="plate t1-o"><button type="button" class="zoom" data-full="img/o-params.webp" aria-label="Ampliar imagen: Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"><picture><source type="image/webp" srcset="img/o-params.webp"><img src="img/o-params.jpg" width="704" height="930" loading="lazy" decoding="async" alt="Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Parámetros que se editaban a mano.</figcaption></figure>
+        <figure class="plate t1-p"><button type="button" class="zoom" data-full="img/create.webp" aria-label="Ampliar imagen: Asistente Crear proyecto, paso 1 de 3"><picture><source type="image/webp" srcset="img/create-1200.webp 1200w, img/create.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/create.jpg" srcset="img/create-1200.jpg 1200w, img/create.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Asistente Crear proyecto, paso 1 de 3"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>UXFlow AI.</b> Crear proyecto, paso 1 de 3.</figcaption></figure>
+        <figure class="plate t1-d"><button type="button" class="zoom" data-full="img/z-create-summary.webp" aria-label="Ampliar imagen: Resumen de configuración: hasta 3 personas, 3 journeys, 4 épicas y 6 referentes"><picture><source type="image/webp" srcset="img/z-create-summary.webp"><img src="img/z-create-summary.jpg" width="616" height="420" loading="lazy" decoding="async" alt="Resumen de configuración: hasta 3 personas, 3 journeys, 4 épicas y 6 referentes"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Resumen de configuración.</b> Los antiguos parámetros, ahora visibles.</figcaption></figure>
+      </div></div>
+      </div>
+    </article>
+  
+    <article class="tr t-b" aria-labelledby="tr02">
+      <div class="container grid">
+        <div class="tr-side">
+          <h3 id="tr02"><span class="tr-n">02</span>Agentes encadenados → Workspace UX</h3>
+          <dl class="tr-dl">
+            <div><dt>Antes</dt><dd>Cada fase tenía su agente y su plantilla, y cada agente partía del informe anterior.</dd></div>
+            <div><dt>Decisión de producto</dt><dd>Reunir las fases en un único espacio de trabajo.</dd></div>
+            <div><dt>En la interfaz</dt><dd>Las cuatro fases muestran su estado y se desbloquean en orden.</dd></div>
+          </dl>
+        </div>
+        <div class="tr-main"><div class="t2">
+        <div class="t2-covers">
+          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f1-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 1"><picture><source type="image/webp" srcset="img/tpl-f1-cover-1200.webp 1200w, img/tpl-f1-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f1-cover.jpg" srcset="img/tpl-f1-cover-1200.jpg 1200w, img/tpl-f1-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1419" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 1"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 1</figcaption></figure>
+          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f2-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 2"><picture><source type="image/webp" srcset="img/tpl-f2-cover-1200.webp 1200w, img/tpl-f2-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f2-cover.jpg" srcset="img/tpl-f2-cover-1200.jpg 1200w, img/tpl-f2-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1414" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 2"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 2</figcaption></figure>
+          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f3-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 3"><picture><source type="image/webp" srcset="img/tpl-f3-cover-1200.webp 1200w, img/tpl-f3-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f3-cover.jpg" srcset="img/tpl-f3-cover-1200.jpg 1200w, img/tpl-f3-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1414" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 3"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 3</figcaption></figure>
+        </div>
+        <p class="t2-join">Tres plantillas e informes separados se convierten en un indicador de fases dentro del Workspace.</p>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/c-rail.webp" aria-label="Ampliar imagen: Las cuatro fases del Workspace: Strategy en revisión; Scope y las dos partes de Structure bloqueadas"><picture><source type="image/webp" srcset="img/c-rail-1200.webp 1200w, img/c-rail.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/c-rail.jpg" srcset="img/c-rail-1200.jpg 1200w, img/c-rail.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="174" loading="lazy" decoding="async" alt="Las cuatro fases del Workspace: Strategy en revisión; Scope y las dos partes de Structure bloqueadas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Indicador de fases.</b> Estado y desbloqueo secuencial.</figcaption></figure>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/c-sections.webp" aria-label="Ampliar imagen: Secciones de Strategy y un resultado con identificador, origen, confianza y validación externa"><picture><source type="image/webp" srcset="img/c-sections-1200.webp 1200w, img/c-sections.webp 1652w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/c-sections.jpg" srcset="img/c-sections-1200.jpg 1200w, img/c-sections.jpg 1652w" sizes="(max-width: 60rem) 100vw, 900px" width="1652" height="766" loading="lazy" decoding="async" alt="Secciones de Strategy y un resultado con identificador, origen, confianza y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Secciones de Strategy</b> y sus resultados.</figcaption></figure>
+      </div></div>
+      </div>
+    </article>
+  
+    <article class="tr t-c" aria-labelledby="tr03">
+      <div class="container grid">
+        <div class="tr-side">
+          <h3 id="tr03"><span class="tr-n">03</span>Revisión manual → Revisión IA y trazabilidad</h3>
+          <dl class="tr-dl">
+            <div><dt>Antes</dt><dd>El documento maestro dejaba la revisión al equipo, fuera del sistema.</dd></div>
+            <div><dt>Decisión de producto</dt><dd>Revisar resultado a resultado, dentro del producto y con su origen a la vista.</dd></div>
+            <div><dt>En la interfaz</dt><dd>Revisión IA reúne la cola, la decisión humana y el panel de evidencias y trazabilidad.</dd></div>
+          </dl>
+        </div>
+        <div class="tr-main"><div class="t3">
+        <figure class="plate t3-o"><button type="button" class="zoom" data-full="img/o-maestro-revision.webp" aria-label="Ampliar imagen: Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"><picture><source type="image/webp" srcset="img/o-maestro-revision-1200.webp 1200w, img/o-maestro-revision.webp 1431w" sizes="(max-width: 60rem) 100vw, 560px"><img src="img/o-maestro-revision.jpg" srcset="img/o-maestro-revision-1200.jpg 1200w, img/o-maestro-revision.jpg 1431w" sizes="(max-width: 60rem) 100vw, 560px" width="1431" height="705" loading="lazy" decoding="async" alt="Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Documento maestro: la revisión quedaba en manos del equipo.</figcaption></figure>
+        <figure class="plate t3-p"><button type="button" class="zoom" data-full="img/review.webp" aria-label="Ampliar imagen: Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"><picture><source type="image/webp" srcset="img/review-1200.webp 1200w, img/review.webp 2000w" sizes="(max-width: 60rem) 100vw, 1216px"><img src="img/review.jpg" srcset="img/review-1200.jpg 1200w, img/review.jpg 2000w" sizes="(max-width: 60rem) 100vw, 1216px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>UXFlow AI.</b> Revisión IA: cola, decisión y trazabilidad en una sola vista.</figcaption></figure>
+      </div></div>
+      </div>
+    </article>
+  
+    <article class="tr t-d" aria-labelledby="tr04">
+      <div class="container grid">
+        <div class="tr-side">
+          <h3 id="tr04"><span class="tr-n">04</span>Plantillas HTML → Entregables</h3>
+          <dl class="tr-dl">
+            <div><dt>Antes</dt><dd>El agente sustituía los marcadores de una plantilla HTML y devolvía el documento.</dd></div>
+            <div><dt>Decisión de producto</dt><dd>Comprobar el informe antes de que salga del producto.</dd></div>
+            <div><dt>En la interfaz</dt><dd>Entregables revisa la fase y exporta a PDF o HTML.</dd></div>
+          </dl>
+        </div>
+        <div class="tr-main"><div class="t4">
+        <div class="t4-docs">
+          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f1-s0.webp" aria-label="Ampliar imagen: Página Radiografía del cliente de la plantilla HTML de Fase 1"><picture><source type="image/webp" srcset="img/tpl-f1-s0-1200.webp 1200w, img/tpl-f1-s0.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/tpl-f1-s0.jpg" srcset="img/tpl-f1-s0-1200.jpg 1200w, img/tpl-f1-s0.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1415" loading="lazy" decoding="async" alt="Página Radiografía del cliente de la plantilla HTML de Fase 1"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Antes.</b> Plantilla de Fase 1 con sus marcadores.</figcaption></figure>
+          <figure class="plate "><button type="button" class="zoom" data-full="img/pdf-page.webp" aria-label="Ampliar imagen: Página del informe Strategy exportado a PDF desde el prototipo"><picture><source type="image/webp" srcset="img/pdf-page.webp"><img src="img/pdf-page.jpg" width="1287" height="909" loading="lazy" decoding="async" alt="Página del informe Strategy exportado a PDF desde el prototipo"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Después.</b> Página del informe exportado a PDF.</figcaption></figure>
+        </div>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/deliverable-doc.webp" aria-label="Ampliar imagen: Entregables: Informe Strategy con índice, resumen y comprobaciones antes de exportar"><picture><source type="image/webp" srcset="img/deliverable-doc-1200.webp 1200w, img/deliverable-doc.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/deliverable-doc.jpg" srcset="img/deliverable-doc-1200.jpg 1200w, img/deliverable-doc.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Entregables: Informe Strategy con índice, resumen y comprobaciones antes de exportar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Entregables.</b> El informe Strategy con índice, resumen y comprobaciones.</figcaption></figure>
+      </div></div>
+      </div>
+    </article>
+
+  <div class="container grid keep-change">
+    <div class="kc"><h3>Se mantiene</h3><ul><li>Las fases de Garrett y su orden.</li><li>Los entregables de cada fase.</li><li>La distinción entre información aportada, hipótesis, recomendación y simulación.</li></ul></div>
+    <div class="kc"><h3>Cambia</h3><ul><li>Los parámetros del prompt pasan a un asistente.</li><li>Las fases conviven en un Workspace con estados visibles.</li><li>La revisión se hace por resultado, con su origen a la vista.</li><li>Los informes se comprueban antes de exportar.</li></ul></div>
+  </div>
+</section>
+
+<section class="ch" id="experiencia" aria-labelledby="t-exp">
+  
+  <div class="container grid ch-head">
+    <div class="ch-title"><h2 id="t-exp">Ningún resultado avanza sin una decisión humana.</h2><p class="ch-lede">De la generación de resultados a la toma de decisiones supervisada.</p></div>
+    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">03</dd></div><div><dt>Procedencia</dt><dd><span class="sim">Recorrido real del prototipo con un proyecto creado en la demo. La generación usa resultados precargados y no se conecta con ningún modelo de IA. No es un recorrido validado con usuarios.</span></dd></div></dl>
+  </div>
+  <div class="container">
+    <ol class="route" aria-label="Recorrido principal">
+      <li><a href="#paso-generar"><span class="route-n">01</span><span class="route-k">Generar</span><span class="route-d">Simulación con resultados precargados.</span></a></li>
+      <li><a href="#paso-revisar"><span class="route-n">02</span><span class="route-k">Revisar</span><span class="route-d">Cada resultado espera una decisión humana.</span></a></li>
+      <li><a href="#paso-cerrar"><span class="route-n">03</span><span class="route-k">Cerrar fase</span><span class="route-d">Solo cuando no quedan pendientes de revisión.</span></a></li>
+      <li><a href="#paso-exportar"><span class="route-n">04</span><span class="route-k">Exportar</span><span class="route-d">Con comprobaciones antes de generar el informe.</span></a></li>
+    </ol>
+  </div>
+  
+  <article class="stage" id="paso-generar" aria-labelledby="paso-generar-h">
+    <div class="container grid">
+      <div class="stage-rail">
+        <h3 id="paso-generar-h"><span class="stage-n">01</span>Generar</h3>
+        <p class="stage-sum">La generación es una simulación con resultados precargados, y la interfaz lo indica en cada paso.</p>
+        <dl class="shift">
+          <div><dt>Estado</dt><dd><span class="from">Strategy sin resultados.</span><span class="to">34 resultados pendientes de revisión.</span></dd></div>
+          <div><dt>Acción principal</dt><dd><span class="from">«Generar fase completa»</span><span class="to">«Revisar resultados»</span></dd></div>
+        </dl>
+      </div>
+      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>Se inicia una generación simulada</h4><p>La acción principal genera las ocho secciones de Strategy. La nota bajo el botón aclara que no se conecta con ningún modelo de IA.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-01.webp" aria-label="Ampliar imagen: Workspace UX de un proyecto recién creado, con la acción Generar fase completa"><picture><source type="image/webp" srcset="img/px-01-1200.webp 1200w, img/px-01.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-01.jpg" srcset="img/px-01-1200.jpg 1200w, img/px-01.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX de un proyecto recién creado, con la acción Generar fase completa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-01-cta.webp" aria-label="Ampliar imagen: Botón Generar fase completa, indicador de pasos y nota de simulación"><picture><source type="image/webp" srcset="img/z-01-cta.webp"><img src="img/z-01-cta.jpg" width="936" height="266" loading="lazy" decoding="async" alt="Botón Generar fase completa, indicador de pasos y nota de simulación"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Acción principal y nota de simulación.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-02-gen.webp" aria-label="Ampliar imagen: Aviso Generación simulada en curso mientras se cargan las secciones"><picture><source type="image/webp" srcset="img/z-02-gen-1200.webp 1200w, img/z-02-gen.webp 1844w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/z-02-gen.jpg" srcset="img/z-02-gen-1200.jpg 1200w, img/z-02-gen.jpg 1844w" sizes="(max-width: 60rem) 100vw, 440px" width="1844" height="496" loading="lazy" decoding="async" alt="Aviso Generación simulada en curso mientras se cargan las secciones"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Progreso: «Generación simulada en curso».</figcaption></figure></div></div><div class="moment"><div class="moment-text"><h4>Los resultados llegan pendientes de revisión</h4><p>Cada resultado aparece con su origen, su confianza y el estado «Pendiente de revisión». La acción principal pasa a ser «Revisar resultados».</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-03.webp" aria-label="Ampliar imagen: Workspace UX con 34 resultados pendientes y la acción Revisar resultados"><picture><source type="image/webp" srcset="img/px-03-1200.webp 1200w, img/px-03.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-03.jpg" srcset="img/px-03-1200.jpg 1200w, img/px-03.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX con 34 resultados pendientes y la acción Revisar resultados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-03-card.webp" aria-label="Ampliar imagen: Resultado INS-01 pendiente de revisión con origen, confianza y validación externa"><picture><source type="image/webp" srcset="img/z-03-card.webp"><img src="img/z-03-card.jpg" width="1256" height="474" loading="lazy" decoding="async" alt="Resultado INS-01 pendiente de revisión con origen, confianza y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Un resultado: origen, confianza y validación externa por separado.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-03-toast.webp" aria-label="Ampliar imagen: Aviso Generación simulada completada: 34 resultados precargados quedan pendientes de revisión"><picture><source type="image/webp" srcset="img/z-03-toast.webp"><img src="img/z-03-toast.jpg" width="804" height="180" loading="lazy" decoding="async" alt="Aviso Generación simulada completada: 34 resultados precargados quedan pendientes de revisión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>El aviso final vuelve a identificar la simulación.</figcaption></figure></div></div></div>
+    </div>
+  </article>
+  
+  <article class="stage" id="paso-revisar" aria-labelledby="paso-revisar-h">
+    <div class="container grid">
+      <div class="stage-rail">
+        <h3 id="paso-revisar-h"><span class="stage-n">02</span>Revisar</h3>
+        <p class="stage-sum">Una persona decide sobre cada resultado, con su procedencia a la vista.</p>
+        <dl class="shift">
+          <div><dt>Estado</dt><dd><span class="from">Pendiente de revisión.</span><span class="to">Aprobado para el proyecto; validación externa pendiente.</span></dd></div>
+          <div><dt>Acción principal</dt><dd><span class="from">«Aprobar para el proyecto»</span><span class="to">«Volver al Workspace y cerrar la fase»</span></dd></div>
+        </dl>
+      </div>
+      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>Una persona revisa y aprueba</h4><p>En Revisión IA, cada resultado se aprueba, se edita, se devuelve con cambios o se descarta. La aprobación se puede deshacer, y aprobar no equivale a verificar.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-05.webp" aria-label="Ampliar imagen: Revisión IA con el resultado DIA-01 recién aprobado para el proyecto"><picture><source type="image/webp" srcset="img/px-05-1200.webp 1200w, img/px-05.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-05.jpg" srcset="img/px-05-1200.jpg 1200w, img/px-05.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA con el resultado DIA-01 recién aprobado para el proyecto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure></div></div>
+    </div>
+  </article>
+
+  <div class="trace" aria-labelledby="t-traza">
+    <div class="container grid">
+      <div class="trace-side">
+        <h3 id="t-traza">El origen de cada resultado, junto a la decisión.</h3>
+        <p>El panel «Evidencias y trazabilidad» acompaña a cada resultado mientras se revisa. Aprobar un resultado no lo convierte en un hecho verificado.</p>
+        <ul class="trace-list">
+          <li><b>Evidencia.</b> Indica si hay una fuente verificada.</li>
+          <li><b>Fuentes de procedencia.</b> El dato del que parte.</li>
+          <li><b>Relacionado con.</b> Objetivo o necesidad vinculados; si no existen, «Pendiente de definir».</li>
+          <li><b>Dependen de este resultado.</b> Lo que se apoya en él.</li>
+        </ul>
+      </div>
+      <div class="trace-main">
+        <figure class="plate trace-panel"><button type="button" class="zoom" data-full="img/p-trace.webp" aria-label="Ampliar imagen: Panel Evidencias y trazabilidad de DIA-01: sin evidencia verificada, fuente de procedencia, relacionado con y dependen de este resultado"><picture><source type="image/webp" srcset="img/p-trace.webp"><img src="img/p-trace.jpg" width="593" height="1194" loading="lazy" decoding="async" alt="Panel Evidencias y trazabilidad de DIA-01: sin evidencia verificada, fuente de procedencia, relacionado con y dependen de este resultado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Panel de trazabilidad</b> de DIA-01 en Revisión IA.</figcaption></figure>
+        <div class="trace-right">
+          <figure class="plate "><button type="button" class="zoom" data-full="img/z-05-decision.webp" aria-label="Ampliar imagen: Revisión humana: aprobado para el proyecto; validación externa pendiente; botones Deshacer aprobación, Editar y aprobar, Solicitar cambios y Descartar"><picture><source type="image/webp" srcset="img/z-05-decision.webp"><img src="img/z-05-decision.jpg" width="856" height="580" loading="lazy" decoding="async" alt="Revisión humana: aprobado para el proyecto; validación externa pendiente; botones Deshacer aprobación, Editar y aprobar, Solicitar cambios y Descartar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Decisión humana y validación externa, separadas.</b> La persona que aprueba es ficticia en la demo.</figcaption></figure>
+          <figure class="plate narrow"><button type="button" class="zoom" data-full="img/z-06-done.webp" aria-label="Ampliar imagen: Estado No quedan resultados pendientes de revisión, con el botón Volver al Workspace y cerrar la fase"><picture><source type="image/webp" srcset="img/z-06-done.webp"><img src="img/z-06-done.jpg" width="600" height="364" loading="lazy" decoding="async" alt="Estado No quedan resultados pendientes de revisión, con el botón Volver al Workspace y cerrar la fase"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Cuando no queda nada pendiente, la interfaz indica el siguiente paso.</figcaption></figure>
+        </div>
+      </div>
+      <div class="chain-wrap">
+        <p class="chain-cap">Cadena de DIA-01 en el prototipo, de la fuente a lo que depende de él.</p>
+        <ol class="chain">
+          <li><span class="chain-k">Fuente</span><span class="id">FUE-01</span><span class="chain-v">Aportada, sin verificar</span></li>
+          <li><span class="chain-k">Resultado</span><span class="id">DIA-01</span><span class="chain-v">Información aportada, confianza alta</span></li>
+          <li class="human"><span class="chain-k">Decisión humana</span><span class="chain-s">Aprobado para el proyecto</span><span class="chain-v">Se puede deshacer</span></li>
+          <li><span class="chain-k">Validación externa</span><span class="chain-s">Pendiente</span><span class="chain-v">Sin contrastar con evidencias</span></li>
+          <li><span class="chain-k">Dependen de él</span><span class="id">INS-01</span><span class="chain-v">Pendiente</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  
+  <article class="stage" id="paso-cerrar" aria-labelledby="paso-cerrar-h">
+    <div class="container grid">
+      <div class="stage-rail">
+        <h3 id="paso-cerrar-h"><span class="stage-n">03</span>Cerrar fase</h3>
+        <p class="stage-sum">El cierre es una decisión explícita y confirmada.</p>
+        <dl class="shift">
+          <div><dt>Estado</dt><dd><span class="from">Strategy en revisión.</span><span class="to">Strategy cerrada; Scope desbloqueada.</span></dd></div>
+          <div><dt>Acción principal</dt><dd><span class="from">«Cerrar fase»</span><span class="to">«Exportar informe»</span></dd></div>
+        </dl>
+      </div>
+      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>La fase se cierra de forma explícita</h4><p>El diálogo resume qué pasará a Scope antes de confirmar. Después, la acción principal propone exportar.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-08.webp" aria-label="Ampliar imagen: Diálogo de confirmación ¿Cerrar Strategy? sobre el Workspace UX"><picture><source type="image/webp" srcset="img/px-08-1200.webp 1200w, img/px-08.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-08.jpg" srcset="img/px-08-1200.jpg 1200w, img/px-08.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Diálogo de confirmación ¿Cerrar Strategy? sobre el Workspace UX"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-09-cta.webp" aria-label="Ampliar imagen: Acción principal Exportar informe con el paso Exportar marcado"><picture><source type="image/webp" srcset="img/z-09-cta.webp"><img src="img/z-09-cta.jpg" width="936" height="266" loading="lazy" decoding="async" alt="Acción principal Exportar informe con el paso Exportar marcado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Tras el cierre, el siguiente paso es «Exportar informe».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-09-toast.webp" aria-label="Ampliar imagen: Aviso Strategy cerrada: siguiente paso, exportar su informe desde Entregables"><picture><source type="image/webp" srcset="img/z-09-toast.webp"><img src="img/z-09-toast.jpg" width="804" height="180" loading="lazy" decoding="async" alt="Aviso Strategy cerrada: siguiente paso, exportar su informe desde Entregables"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Aviso de cierre con el siguiente paso.</figcaption></figure></div></div></div>
+    </div>
+  </article>
+  
+  <article class="stage" id="paso-exportar" aria-labelledby="paso-exportar-h">
+    <div class="container grid">
+      <div class="stage-rail">
+        <h3 id="paso-exportar-h"><span class="stage-n">04</span>Exportar</h3>
+        <p class="stage-sum">El informe se comprueba antes de salir del producto.</p>
+        <dl class="shift">
+          <div><dt>Estado</dt><dd><span class="from">Fase cerrada y revisada.</span><span class="to">Informe exportado a PDF o HTML.</span></dd></div>
+          <div><dt>Acción principal</dt><dd>«Exportar» tras las comprobaciones.</dd></div>
+        </dl>
+      </div>
+      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>El entregable se prepara con comprobaciones</h4><p>Entregables comprueba que la fase esté cerrada y revisada antes de exportar a PDF o HTML, y avisa de hipótesis, huecos y validación pendiente.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-10.webp" aria-label="Ampliar imagen: Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"><picture><source type="image/webp" srcset="img/px-10-1200.webp 1200w, img/px-10.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-10.jpg" srcset="img/px-10-1200.jpg 1200w, img/px-10.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate narrow"><button type="button" class="zoom" data-full="img/p-checks.webp" aria-label="Ampliar imagen: Panel Antes de exportar: fase cerrada, revisión humana completada, contenido obligatorio, documento generado, hipótesis, secciones por completar y validación externa"><picture><source type="image/webp" srcset="img/p-checks.webp"><img src="img/p-checks.jpg" width="672" height="1030" loading="lazy" decoding="async" alt="Panel Antes de exportar: fase cerrada, revisión humana completada, contenido obligatorio, documento generado, hipótesis, secciones por completar y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Comprobaciones antes de exportar.</figcaption></figure></div></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="ch" id="sistema" aria-labelledby="t-sis">
+  
+  <div class="container grid ch-head">
+    <div class="ch-title"><h2 id="t-sis">Qué es cada contenido y quién lo ha decidido.</h2><p class="ch-lede">Un sistema visual que organiza fases, estados, evidencias y decisiones.</p></div>
+    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">04</dd></div><div><dt>Procedencia</dt><dd>Valores tomados del código del prototipo, maquetado con Claude a partir de mi dirección, mis requisitos y mis revisiones. No es una biblioteca de Figma ni un design system en producción.</dd></div></dl>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-fund">
+    <div class="blk-side"><h3 id="t-fund"><span class="blk-k">A</span>Una base neutra y un solo color de acento.</h3><p>El color se reserva para la acción principal y para los estados. Todo lo demás es gris, superficie blanca y borde fino.</p></div>
+    <div class="blk-main">
+      <table class="tokens">
+        <caption>Colores del prototipo y dónde se usan</caption>
+        <thead><tr><th scope="col">Papel</th><th scope="col"><span class="visually-hidden">Muestra</span></th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Superficies y bordes</th></tr>
+          <tr><th scope="row">Fondo</th><td><span class="sw " style="--sw: var(--proto-bg);" aria-hidden="true"></span></td><td class="val">#f6f6f7</td><td>Lienzo de todas las pantallas.</td></tr>
+          <tr><th scope="row">Superficie</th><td><span class="sw " style="--sw: var(--proto-surface);" aria-hidden="true"></span></td><td class="val">#ffffff</td><td>Paneles y tarjetas.</td></tr>
+          <tr><th scope="row">Superficie 2</th><td><span class="sw " style="--sw: var(--proto-surface-2);" aria-hidden="true"></span></td><td class="val">#fafafb</td><td>Zonas secundarias dentro de un panel.</td></tr>
+          <tr><th scope="row">Borde</th><td><span class="sw " style="--sw: var(--proto-border);" aria-hidden="true"></span></td><td class="val">#e5e6ea</td><td>Separa paneles sin sombra.</td></tr>
+          <tr><th scope="row">Borde de campo</th><td><span class="sw " style="--sw: var(--proto-field);" aria-hidden="true"></span></td><td class="val">#868c98</td><td>Campos de formulario, a 3:1 o más.</td></tr>
+        </tbody>
+        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Texto</th></tr>
+          <tr><th scope="row">Texto</th><td><span class="sw " style="--sw: var(--proto-text);" aria-hidden="true"></span></td><td class="val">#15171c</td><td>Títulos y contenido principal.</td></tr>
+          <tr><th scope="row">Texto 2</th><td><span class="sw " style="--sw: var(--proto-text-2);" aria-hidden="true"></span></td><td class="val">#555a64</td><td>Descripciones.</td></tr>
+          <tr><th scope="row">Texto 3</th><td><span class="sw " style="--sw: var(--proto-text-3);" aria-hidden="true"></span></td><td class="val">#676c76</td><td>Metadatos y ayudas.</td></tr>
+        </tbody>
+        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Acento</th></tr>
+          <tr><th scope="row">Acento</th><td><span class="sw " style="--sw: var(--proto-accent);" aria-hidden="true"></span></td><td class="val">#4b44c6</td><td>Acción principal, selección y foco.</td></tr>
+          <tr><th scope="row">Acento suave</th><td><span class="sw " style="--sw: var(--proto-accent-soft);" aria-hidden="true"></span></td><td class="val">9 % sobre blanco</td><td>Fondo de la selección.</td></tr>
+          <tr><th scope="row">Acento tinta</th><td><span class="sw " style="--sw: var(--proto-accent-ink);" aria-hidden="true"></span></td><td class="val">80 % con negro</td><td>Texto sobre el acento suave.</td></tr>
+        </tbody>
+        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Estados</th></tr>
+          <tr><th scope="row">Correcto</th><td><span class="sw sw-text" style="--sw: var(--proto-ok-bg); --sw-ink: var(--proto-ok);" aria-hidden="true">Aa</span></td><td class="val">#11703f sobre #e6f3eb</td><td>Aprobado para el proyecto.</td></tr>
+          <tr><th scope="row">Aviso</th><td><span class="sw sw-text" style="--sw: var(--proto-warn-bg); --sw-ink: var(--proto-warn);" aria-hidden="true">Aa</span></td><td class="val">#9a4a08 sobre #fdf1e1</td><td>Pendiente de revisión.</td></tr>
+          <tr><th scope="row">Error</th><td><span class="sw sw-text" style="--sw: var(--proto-err-bg); --sw-ink: var(--proto-err);" aria-hidden="true">Aa</span></td><td class="val">#b42318 sobre #fef3f2</td><td>Requiere cambios.</td></tr>
+          <tr><th scope="row">Simulación</th><td><span class="sw sw-text dashed" style="--sw: var(--proto-surface); --sw-ink: var(--proto-sim);" aria-hidden="true">Aa</span></td><td class="val">#5b6170, borde discontinuo #8c929e</td><td>La simulación no usa color: usa borde discontinuo.</td></tr>
+        </tbody>
+      </table>
+      <details class="doc">
+        <summary>Ver la tipografía, el espaciado y los radios del prototipo</summary>
+        <div class="doc-body">
+          <p class="doc-note">Inter en toda la interfaz. La jerarquía se construye con tamaño y peso 600; el cuerpo trabaja a 14 px.</p>
+          <ul class="spec">
+            <li><span class="spec-s" style="--s: 28px; --w: 600; --t: -0.7px;">Revisión IA</span><span class="spec-m">Título de vista, 28 px / 600</span></li>
+            <li><span class="spec-s" style="--s: 22px; --w: 600; --t: -0.33px;">Situación de partida descrita por el cliente</span><span class="spec-m">Título de resultado, 22 px / 600</span></li>
+            <li><span class="spec-s" style="--s: 17px; --w: 600; --t: -0.17px;">Insights y oportunidades</span><span class="spec-m">Título de sección, 17 px / 600</span></li>
+            <li><span class="spec-s" style="--s: 16px; --w: 600; --t: -0.16px;">Portal de citas</span><span class="spec-m">Título de tarjeta, 16 px / 600</span></li>
+            <li><span class="spec-s" style="--s: 14px; --w: 400; --t: 0;">Revisa cada resultado antes de usarlo en decisiones de producto.</span><span class="spec-m">Cuerpo, 14 px / 400, interlínea 1,45</span></li>
+            <li><span class="spec-s soft" style="--s: 12.5px; --w: 400; --t: 0;">Aprobar no verifica la información aportada.</span><span class="spec-m">Texto de apoyo, 12,5 px</span></li>
+            <li><span class="spec-s soft" style="--s: 11.5px; --w: 600; --t: 0;">Pendiente de revisión</span><span class="spec-m">Etiquetas, 11,5 px / 500 a 600</span></li>
+          </ul>
+          <dl class="rules">
+            <div><dt>Espaciado</dt><dd>Separaciones de 6, 8, 10, 12 y 16 px entre elementos; 20 px de margen interior en tarjetas y 28 px en diálogos.</dd></div>
+            <div><dt>Radios</dt><dd>8 a 9 px en botones y campos, 10 a 12 px en tarjetas y paneles, 16 px en diálogos y forma de píldora en las etiquetas.</dd></div>
+            <div><dt>Superficies</dt><dd>Paneles blancos con borde de 1 px sobre fondo gris. La sombra se reserva para lo que flota: diálogos y avisos.</dd></div>
+            <div><dt>Bordes con significado</dt><dd>Continuo para contenido; discontinuo para simulación y demostración; contorno de 2 px en acento para el foco de teclado.</dd></div>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-comp">
+    <div class="blk-side"><h3 id="t-comp"><span class="blk-k">B</span>Componentes que explican el sistema.</h3><p>Una selección capturada del prototipo: cómo se jerarquizan las acciones, cómo se lee el avance y dónde se consulta el origen.</p></div>
+    <div class="blk-main comp">
+      <figure class="plate comp-rail"><button type="button" class="zoom" data-full="img/ds-rail.webp" aria-label="Ampliar imagen: Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"><picture><source type="image/webp" srcset="img/ds-rail-1200.webp 1200w, img/ds-rail.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/ds-rail.jpg" srcset="img/ds-rail-1200.jpg 1200w, img/ds-rail.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="170" loading="lazy" decoding="async" alt="Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Indicador de fases.</b> Estado, avance y bloqueo de cada fase, con texto e icono de candado.</figcaption></figure>
+      <div class="comp-grid">
+        <div class="comp-a">
+          <figure class="plate "><button type="button" class="zoom" data-full="img/ds-wshead.webp" aria-label="Ampliar imagen: Cabecera del Workspace: botón secundario Información del proyecto y botón primario Revisar resultados, con el indicador de pasos"><picture><source type="image/webp" srcset="img/ds-wshead-1200.webp 1200w, img/ds-wshead.webp 1668w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/ds-wshead.jpg" srcset="img/ds-wshead-1200.jpg 1200w, img/ds-wshead.jpg 1668w" sizes="(max-width: 60rem) 100vw, 600px" width="1668" height="393" loading="lazy" decoding="async" alt="Cabecera del Workspace: botón secundario Información del proyecto y botón primario Revisar resultados, con el indicador de pasos"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Jerarquía de acciones.</b> Una acción primaria por vista, siempre el siguiente paso.</figcaption></figure>
+          <figure class="plate "><button type="button" class="zoom" data-full="img/ds-actarea.webp" aria-label="Ampliar imagen: Acciones de revisión: primaria Aprobar para el proyecto, secundarias Editar y aprobar y Solicitar cambios, y Descartar en rojo"><picture><source type="image/webp" srcset="img/ds-actarea-1200.webp 1200w, img/ds-actarea.webp 1578w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/ds-actarea.jpg" srcset="img/ds-actarea-1200.jpg 1200w, img/ds-actarea.jpg 1578w" sizes="(max-width: 60rem) 100vw, 600px" width="1578" height="522" loading="lazy" decoding="async" alt="Acciones de revisión: primaria Aprobar para el proyecto, secundarias Editar y aprobar y Solicitar cambios, y Descartar en rojo"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Primaria, secundarias y acción destructiva en texto rojo, sin relleno.</figcaption></figure>
+          <div class="pair">
+            <figure class="plate "><button type="button" class="zoom" data-full="img/ds-card.webp" aria-label="Ampliar imagen: Tarjeta de proyecto Portal de citas: fase actual, avance por fases, pendientes de revisión y botón Abrir"><picture><source type="image/webp" srcset="img/ds-card.webp"><img src="img/ds-card.jpg" width="1131" height="780" loading="lazy" decoding="async" alt="Tarjeta de proyecto Portal de citas: fase actual, avance por fases, pendientes de revisión y botón Abrir"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Tarjeta de proyecto.</b> Fase actual, avance y pendientes.</figcaption></figure>
+            <figure class="plate "><button type="button" class="zoom" data-full="img/ds-dialog.webp" aria-label="Ampliar imagen: Diálogo ¿Descartar INS-02? con motivo opcional, Cancelar y Descartar resultado"><picture><source type="image/webp" srcset="img/ds-dialog-1200.webp 1200w, img/ds-dialog.webp 1440w" sizes="(max-width: 60rem) 100vw, 300px"><img src="img/ds-dialog.jpg" srcset="img/ds-dialog-1200.jpg 1200w, img/ds-dialog.jpg 1440w" sizes="(max-width: 60rem) 100vw, 300px" width="1440" height="966" loading="lazy" decoding="async" alt="Diálogo ¿Descartar INS-02? con motivo opcional, Cancelar y Descartar resultado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Diálogo de confirmación.</b> Explica la consecuencia antes de retirar contenido.</figcaption></figure>
+          </div>
+          <figure class="plate narrow"><button type="button" class="zoom" data-full="img/ds-toast.webp" aria-label="Ampliar imagen: Aviso Resultado descartado: puedes recuperarlo mientras dure la sesión"><picture><source type="image/webp" srcset="img/ds-toast.webp"><img src="img/ds-toast.jpg" width="1200" height="264" loading="lazy" decoding="async" alt="Aviso Resultado descartado: puedes recuperarlo mientras dure la sesión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Aviso.</b> Confirma lo ocurrido y cómo deshacerlo.</figcaption></figure>
+        </div>
+        <figure class="plate comp-b"><button type="button" class="zoom" data-full="img/ds-trace.webp" aria-label="Ampliar imagen: Panel de trazabilidad de INS-01: fuentes, resultado actual con origen, confianza, revisión humana y validación externa, y relacionados"><picture><source type="image/webp" srcset="img/ds-trace.webp"><img src="img/ds-trace.jpg" width="912" height="2440" loading="lazy" decoding="async" alt="Panel de trazabilidad de INS-01: fuentes, resultado actual con origen, confianza, revisión humana y validación externa, y relacionados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Panel de trazabilidad.</b> Fuentes, resultado y relacionados, en orden de lectura.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-sem">
+    <div class="blk-side"><h3 id="t-sem"><span class="blk-k">C</span>Dos lecturas independientes en cada resultado.</h3><p>Su clasificación, que no cambia al aprobarlo, y su estado de revisión, que depende de una persona.</p></div>
+    <div class="blk-main">
+      <div class="axes">
+        <div class="axis">
+          <div class="axis-h"><h4>Qué es</h4><p>Clasificación del contenido, con icono, texto y borde. La asigna el sistema y no cambia al aprobar.</p></div>
+          <div class="axis-row">
+            <div class="sem"><img src="img/ds-tag-0.png" width="477" height="69" alt="Etiqueta Información aportada con icono de bandeja de entrada" loading="lazy" decoding="async"><p>Dato del cliente o del equipo. No es una evidencia verificada.</p></div>
+            <div class="sem"><img src="img/ds-tag-1.png" width="267" height="69" alt="Etiqueta Hipótesis con icono de interrogación" loading="lazy" decoding="async"><p>Supuesto razonado. Aprobarlo no lo convierte en un hecho.</p></div>
+            <div class="sem"><img src="img/ds-tag-2.png" width="381" height="69" alt="Etiqueta Recomendación con icono de bombilla" loading="lazy" decoding="async"><p>Criterio profesional derivado del análisis.</p></div>
+            <div class="sem"><img src="img/ds-tag-3.png" width="297" height="69" alt="Etiqueta Simulación con icono de matraz y borde discontinuo" loading="lazy" decoding="async"><p>Escenario imaginado. No procede de pruebas con usuarios; por eso lleva borde discontinuo.</p></div>
+          </div>
+        </div>
+        <div class="axis axis-state">
+          <div class="axis-h"><h4>En qué punto está</h4><p>Estado de revisión, con texto y color de fondo. Lo decide una persona y puede cambiar.</p></div>
+          <div class="axis-row">
+            <div class="sem"><img src="img/ds-pill-2.png" width="405" height="69" alt="Estado Pendiente de revisión, en ámbar" loading="lazy" decoding="async"><p>Necesita una decisión humana.</p></div>
+            <div class="sem"><img src="img/ds-pill-0.png" width="492" height="69" alt="Estado Aprobado para el proyecto, en verde" loading="lazy" decoding="async"><p>Se usará en el proyecto. No equivale a verificado.</p></div>
+            <div class="sem"><img src="img/ds-pill-3.png" width="345" height="69" alt="Estado Requiere cambios, en rojo" loading="lazy" decoding="async"><p>Devuelto con una nota que explica qué cambiar.</p></div>
+            <div class="sem"><img src="img/ds-pill-1.png" width="243" height="69" alt="Estado Descartado, en gris" loading="lazy" decoding="async"><p>No se usa. Se atenúa y puede recuperarse durante la sesión.</p></div>
+          </div>
+        </div>
+      </div>
+      <table class="matrix">
+        <caption>Los cuatro resultados del Workspace, situados en las dos dimensiones</caption>
+        <thead><tr><th scope="col">Resultado</th><th scope="col">Qué es</th><th scope="col">En qué punto está</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="id">INS-01</span></th><td>Información aportada</td><td>Aprobado para el proyecto</td></tr>
+          <tr><th scope="row"><span class="id">INS-03</span></th><td>Recomendación</td><td>Pendiente de revisión</td></tr>
+          <tr><th scope="row"><span class="id">INS-04</span></th><td>Simulación</td><td>Requiere cambios, con la nota de quien los pidió</td></tr>
+          <tr><th scope="row"><span class="id">INS-02</span></th><td>Hipótesis</td><td>Descartado, con el contenido atenuado</td></tr>
+        </tbody>
+      </table>
+      <div class="ins">
+        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-0.webp" aria-label="Ampliar imagen: INS-01: información aportada, aprobado para el proyecto"><picture><source type="image/webp" srcset="img/ds-ins-0-1200.webp 1200w, img/ds-ins-0.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-0.jpg" srcset="img/ds-ins-0-1200.jpg 1200w, img/ds-ins-0.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="666" loading="lazy" decoding="async" alt="INS-01: información aportada, aprobado para el proyecto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-2.webp" aria-label="Ampliar imagen: INS-03: recomendación, pendiente de revisión"><picture><source type="image/webp" srcset="img/ds-ins-2-1200.webp 1200w, img/ds-ins-2.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-2.jpg" srcset="img/ds-ins-2-1200.jpg 1200w, img/ds-ins-2.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="666" loading="lazy" decoding="async" alt="INS-03: recomendación, pendiente de revisión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-3.webp" aria-label="Ampliar imagen: INS-04: simulación, requiere cambios, con la nota de quien los pidió"><picture><source type="image/webp" srcset="img/ds-ins-3-1200.webp 1200w, img/ds-ins-3.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-3.jpg" srcset="img/ds-ins-3-1200.jpg 1200w, img/ds-ins-3.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="855" loading="lazy" decoding="async" alt="INS-04: simulación, requiere cambios, con la nota de quien los pidió"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-1.webp" aria-label="Ampliar imagen: INS-02: hipótesis, descartado, con el contenido atenuado"><picture><source type="image/webp" srcset="img/ds-ins-1-1200.webp 1200w, img/ds-ins-1.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-1.jpg" srcset="img/ds-ins-1-1200.jpg 1200w, img/ds-ins-1.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="801" loading="lazy" decoding="async" alt="INS-02: hipótesis, descartado, con el contenido atenuado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
+      </div>
+      <dl class="rules three">
+        <div><dt>Texto</dt><dd>Todo estado se nombra con palabras. El color nunca es la única señal.</dd></div>
+        <div><dt>Iconografía</dt><dd>Un icono por tipo de contenido, un candado para lo bloqueado y un icono de nota cuando alguien pide cambios o descarta.</dd></div>
+        <div><dt>Color</dt><dd>Refuerza el estado de revisión: ámbar, verde, rojo y gris. La clasificación se mantiene neutra.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-resp">
+    <div class="blk-side"><h3 id="t-resp"><span class="blk-k">D</span>El escritorio es la prioridad; a 320 px se conserva todo.</h3>
+      <dl class="rules stack">
+        <div><dt>Navegación</dt><dd>De lateral a la parte superior.</dd></div>
+        <div><dt>Columnas</dt><dd>Secciones, resultados y trazabilidad se apilan en una sola columna, sin perder funciones.</dd></div>
+      </dl>
+      <p class="scope-note">Comprobado en Chrome, en un navegador local: a 320 px no aparece desplazamiento horizontal en Dashboard, Workspace UX ni Revisión IA. No se ha validado con usuarios ni con lectores de pantalla.</p>
+    </div>
+    <div class="blk-main resp">
+      <figure class="plate resp-d"><button type="button" class="zoom" data-full="img/ds-d-ws.webp" aria-label="Ampliar imagen: Workspace UX a 1440 px de ancho: navegación lateral y tres columnas"><picture><source type="image/webp" srcset="img/ds-d-ws-1200.webp 1200w, img/ds-d-ws.webp 2000w" sizes="(max-width: 60rem) 100vw, 640px"><img src="img/ds-d-ws.jpg" srcset="img/ds-d-ws-1200.jpg 1200w, img/ds-d-ws.jpg 2000w" sizes="(max-width: 60rem) 100vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX a 1440 px de ancho: navegación lateral y tres columnas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Workspace UX a 1440 px.</b> Navegación lateral y tres columnas.</figcaption></figure>
+      <figure class="plate resp-m"><button type="button" class="zoom" data-full="img/ds-m-ws.webp" aria-label="Ampliar imagen: Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"><picture><source type="image/webp" srcset="img/ds-m-ws.webp"><img src="img/ds-m-ws.jpg" width="960" height="2079" loading="lazy" decoding="async" alt="Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>A 320 px.</b> Navegación arriba, una columna.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="evaluacion" aria-labelledby="t-eval">
+  
+  <div class="container grid ch-head">
+    <div class="ch-title"><h2 id="t-eval">Evaluar para mejorar, no solo para validar.</h2><p class="ch-lede">Una revisión experta permitió identificar fricciones en la navegación, la comprensión de estados y la accesibilidad del prototipo.</p></div>
+    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">05</dd></div><div><dt>Procedencia</dt><dd>Evaluación asistida por IA, hecha por inspección, lectura del código y pruebas en un navegador local. No es un estudio de usabilidad: no participaron usuarios.</dd></div></dl>
+  </div>
+  <div class="container grid">
+    <ul class="methods" aria-label="Métodos">
+      <li><h3>Revisión heurística</h3><p>Las cinco pantallas frente a las diez heurísticas de Nielsen.</p></li>
+      <li><h3>Recorrido cognitivo</h3><p>El flujo principal, transición a transición.</p></li>
+      <li><h3>WCAG 2.2 AA, parcial</h3><p>Contraste, foco, teclado, objetivos y reajuste.</p></li>
+      <li><h3>Función y consistencia</h3><p>Términos, estados, contadores y navegación.</p></li>
+    </ul>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-prob">
+    <div class="blk-side"><h3 id="t-prob">Cinco problemas prioritarios.</h3><p>Todos con severidad 3 sobre 4 en la escala de Nielsen. Las consecuencias son riesgos potenciales, no conductas observadas.</p></div>
+    <ol class="blk-main problems">
+      <li class="pb">
+        <h4 class="pb-h"><span class="pb-n">01</span>Diálogos sin gestión del foco</h4>
+        <dl class="pb-dl">
+          <div><dt>Qué se detectó</dt><dd>El foco no entraba en el diálogo y Tab salía al fondo.</dd></div>
+          <div><dt>Riesgo potencial</dt><dd>Perder el contexto al navegar con teclado.</dd></div>
+          <div class="human"><dt>Decisión</dt><dd>El foco entra al abrir, se queda dentro y vuelve a su origen. Escape cierra.</dd></div>
+          <div><dt>Comprobación</dt><dd>Cinco diálogos en navegador local: el foco no sale y Escape cierra. <a href="#ba-c">Antes y después C</a></dd></div>
+        </dl>
+      </li>
+      <li class="pb">
+        <h4 class="pb-h"><span class="pb-n">02</span>Navegación con entradas sin destino</h4>
+        <dl class="pb-dl">
+          <div><dt>Qué se detectó</dt><dd>«Proyectos» y «Actividad» no llevaban a ninguna pantalla.</dd></div>
+          <div><dt>Riesgo potencial</dt><dd>No saber dónde se está.</dd></div>
+          <div class="human"><dt>Decisión</dt><dd>Se retiran las entradas sin diseñar. Solo se marca como activa la vista real.</dd></div>
+          <div><dt>Comprobación</dt><dd>Pruebas de código: tres entradas y estado activo correcto. <a href="#ba-a">Antes y después A</a></dd></div>
+        </dl>
+      </li>
+      <li class="pb">
+        <h4 class="pb-h"><span class="pb-n">03</span>Términos y contadores inconsistentes</h4>
+        <dl class="pb-dl">
+          <div><dt>Qué se detectó</dt><dd>Dos cifras de pendientes sin explicar su diferencia.</dd></div>
+          <div><dt>Riesgo potencial</dt><dd>Desconfiar de los datos.</dd></div>
+          <div class="human"><dt>Decisión</dt><dd>Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</dd></div>
+          <div><dt>Comprobación</dt><dd>Las cifras cuadran entre pantallas: 56 = 45 + 11. <a href="#ba-b">Antes y después B</a></dd></div>
+        </dl>
+      </li>
+      <li class="pb">
+        <h4 class="pb-h"><span class="pb-n">04</span>Sin acción principal tras generar</h4>
+        <dl class="pb-dl">
+          <div><dt>Qué se detectó</dt><dd>El botón principal quedaba deshabilitado.</dd></div>
+          <div><dt>Riesgo potencial</dt><dd>No saber cómo continuar.</dd></div>
+          <div class="human"><dt>Decisión</dt><dd>La acción principal es siempre el siguiente paso del recorrido.</dd></div>
+          <div><dt>Comprobación</dt><dd>Recorrido completo probado en código, de generar a exportar. <a href="#ba-a">Antes y después A</a></dd></div>
+        </dl>
+      </li>
+      <li class="pb">
+        <h4 class="pb-h"><span class="pb-n">05</span>Contraste y reajuste</h4>
+        <dl class="pb-dl">
+          <div><dt>Qué se detectó</dt><dd>Campos poco contrastados y desbordamiento a 320 px.</dd></div>
+          <div><dt>Riesgo potencial</dt><dd>Contenido difícil de percibir o de alcanzar.</dd></div>
+          <div class="human"><dt>Decisión</dt><dd>Textos y bordes más oscuros; columnas apiladas en pantallas estrechas.</dd></div>
+          <div><dt>Comprobación</dt><dd>Mediciones en navegador local: contraste suficiente y sin desbordamiento. <a href="#ba-c">Antes y después C</a></dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+
+  
+  <div class="container grid blk ba" id="ba-a" aria-labelledby="ba-a-h">
+    <div class="blk-side"><h3 id="ba-a-h"><span class="blk-k">A</span>Workspace: la acción principal es el siguiente paso.</h3><p>Mismo proyecto y mismo estado, antes y después de la corrección.</p><ol class="refs" aria-label="Cambios marcados"><li class="human"><span class="ref" aria-hidden="true">1</span><span>Acción principal: de «Fase generada», deshabilitado, a «Revisar resultados (16 pendientes)».</span></li><li><span class="ref" aria-hidden="true">2</span><span>Navegación: sin «Proyectos» ni «Actividad», que no llevaban a ninguna pantalla.</span></li></ol></div>
+    <div class="blk-main">
+      <div class="ba-cols">
+        <div class="ba-col"><p class="ba-tag">Antes</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-b-ws.webp" aria-label="Ampliar imagen: Workspace antes: botón principal Fase generada deshabilitado y navegación con Proyectos y Actividad"><picture><source type="image/webp" srcset="img/ev-b-ws-1200.webp 1200w, img/ev-b-ws.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-b-ws.jpg" srcset="img/ev-b-ws-1200.jpg 1200w, img/ev-b-ws.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace antes: botón principal Fase generada deshabilitado y navegación con Proyectos y Actividad"></picture><span class="mark human" style="--x: 87.2%; --y: 15.5%;" aria-hidden="true">1</span><span class="mark" style="--x: 15.6%; --y: 16.2%;" aria-hidden="true">2</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-cta.webp" aria-label="Ampliar imagen: Detalle antes: botón Fase generada deshabilitado y nota Queda revisar los resultados"><picture><source type="image/webp" srcset="img/e2-b-cta.webp"><img src="img/e2-b-cta.jpg" width="984" height="330" loading="lazy" decoding="async" alt="Detalle antes: botón Fase generada deshabilitado y nota Queda revisar los resultados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>«Fase generada», deshabilitado.</b> Informa de lo ocurrido, pero no dice qué hacer después.</figcaption></figure></div>
+        <div class="ba-col after"><p class="ba-tag">Después</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-a-ws.webp" aria-label="Ampliar imagen: Workspace después: botón principal Revisar resultados (16 pendientes) e indicador de pasos"><picture><source type="image/webp" srcset="img/ev-a-ws-1200.webp 1200w, img/ev-a-ws.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-a-ws.jpg" srcset="img/ev-a-ws-1200.jpg 1200w, img/ev-a-ws.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace después: botón principal Revisar resultados (16 pendientes) e indicador de pasos"></picture><span class="mark human" style="--x: 77.6%; --y: 16.2%;" aria-hidden="true">1</span><span class="mark" style="--x: 15.6%; --y: 16.2%;" aria-hidden="true">2</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-cta.webp" aria-label="Ampliar imagen: Detalle después: Revisar resultados (16 pendientes) con el recorrido Generar, Revisar, Cerrar fase, Exportar"><picture><source type="image/webp" srcset="img/e2-a-cta.webp"><img src="img/e2-a-cta.jpg" width="984" height="405" loading="lazy" decoding="async" alt="Detalle después: Revisar resultados (16 pendientes) con el recorrido Generar, Revisar, Cerrar fase, Exportar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>«Revisar resultados (16 pendientes)».</b> El recorrido Generar → Revisar → Cerrar fase → Exportar sitúa el paso actual.</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="container grid blk ba" id="ba-b" aria-labelledby="ba-b-h">
+    <div class="blk-side"><h3 id="ba-b-h"><span class="blk-k">B</span>Revisión IA: saber dónde estás y qué cuenta cada cifra.</h3><p>El mismo resultado, BEN-03, abierto desde el Workspace en las dos versiones.</p><ol class="refs" aria-label="Cambios marcados"><li><span class="ref" aria-hidden="true">1</span><span>Cabecera: «56 ítems sin revisar en el producto» pasa a «56 pendientes de revisión en total».</span></li><li><span class="ref" aria-hidden="true">2</span><span>Cola: «45 por revisar» pasa a «16 de 45 pendientes, vista filtrada».</span></li><li><span class="ref" aria-hidden="true">3</span><span>El ítem abierto: antes no se veía en la cola; ahora aparece seleccionado.</span></li></ol></div>
+    <div class="blk-main">
+      <div class="ba-cols">
+        <div class="ba-col"><p class="ba-tag">Antes</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-b-rv.webp" aria-label="Ampliar imagen: Revisión IA antes: BEN-03 abierto, pero la cola muestra sus primeros elementos"><picture><source type="image/webp" srcset="img/ev-b-rv-1200.webp 1200w, img/ev-b-rv.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-b-rv.jpg" srcset="img/ev-b-rv-1200.jpg 1200w, img/ev-b-rv.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA antes: BEN-03 abierto, pero la cola muestra sus primeros elementos"></picture><span class="mark" style="--x: 60.2%; --y: 16.3%;" aria-hidden="true">1</span><span class="mark" style="--x: 30.8%; --y: 23.0%;" aria-hidden="true">2</span><span class="mark" style="--x: 19.4%; --y: 47.0%;" aria-hidden="true">3</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="ba-det"><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-total.webp" aria-label="Ampliar imagen: Cabecera antes: 56 ítems sin revisar en el producto"><picture><source type="image/webp" srcset="img/e2-b-total.webp"><img src="img/e2-b-total.jpg" width="735" height="138" loading="lazy" decoding="async" alt="Cabecera antes: 56 ítems sin revisar en el producto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>1.</b> «56 ítems sin revisar en el producto».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-qtop.webp" aria-label="Ampliar imagen: Cola antes: 45 por revisar"><picture><source type="image/webp" srcset="img/e2-b-qtop.webp"><img src="img/e2-b-qtop.jpg" width="864" height="648" loading="lazy" decoding="async" alt="Cola antes: 45 por revisar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>2.</b> «45 por revisar». Dos cifras sin ámbito.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-qlist.webp" aria-label="Ampliar imagen: Cola antes: empieza en INS-02; BEN-03 no aparece"><picture><source type="image/webp" srcset="img/e2-b-qlist.webp"><img src="img/e2-b-qlist.jpg" width="864" height="1300" loading="lazy" decoding="async" alt="Cola antes: empieza en INS-02; BEN-03 no aparece"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>3.</b> La cola sigue en sus primeros elementos.</figcaption></figure></div></div>
+        <div class="ba-col after"><p class="ba-tag">Después</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-a-rv.webp" aria-label="Ampliar imagen: Revisión IA después: la cola está desplazada hasta BEN-03, resaltado"><picture><source type="image/webp" srcset="img/ev-a-rv-1200.webp 1200w, img/ev-a-rv.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-a-rv.jpg" srcset="img/ev-a-rv-1200.jpg 1200w, img/ev-a-rv.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA después: la cola está desplazada hasta BEN-03, resaltado"></picture><span class="mark" style="--x: 82.6%; --y: 16.3%;" aria-hidden="true">1</span><span class="mark" style="--x: 19.4%; --y: 25.8%;" aria-hidden="true">2</span><span class="mark" style="--x: 19.4%; --y: 93.0%;" aria-hidden="true">3</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="ba-det"><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-total.webp" aria-label="Ampliar imagen: Cabecera después: 56 pendientes de revisión en total"><picture><source type="image/webp" srcset="img/e2-a-total.webp"><img src="img/e2-a-total.jpg" width="723" height="138" loading="lazy" decoding="async" alt="Cabecera después: 56 pendientes de revisión en total"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>1.</b> «56 pendientes de revisión en total».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-qtop.webp" aria-label="Ampliar imagen: Cola después: 16 de 45 pendientes, vista filtrada"><picture><source type="image/webp" srcset="img/e2-a-qtop.webp"><img src="img/e2-a-qtop.jpg" width="864" height="726" loading="lazy" decoding="async" alt="Cola después: 16 de 45 pendientes, vista filtrada"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>2.</b> Cada cifra dice qué cuenta.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-qlist.webp" aria-label="Ampliar imagen: Cola después: desplazada hasta BEN-03, seleccionado"><picture><source type="image/webp" srcset="img/e2-a-qlist.webp"><img src="img/e2-a-qlist.jpg" width="864" height="1300" loading="lazy" decoding="async" alt="Cola después: desplazada hasta BEN-03, seleccionado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>3.</b> BEN-03 aparece seleccionado.</figcaption></figure></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container grid blk" id="ba-c" aria-labelledby="ba-c-h">
+    <div class="blk-side"><h3 id="ba-c-h"><span class="blk-k">C</span>Accesibilidad: cuatro comprobaciones en navegador local.</h3><p>Mediciones técnicas hechas en Chrome, en un entorno local, sobre la versión anterior y la actual del prototipo. No son resultados de pruebas con usuarios.</p></div>
+    <div class="blk-main checks4">
+      <div class="ck">
+        <p class="ck-fig num"><span class="ck-from">3,25:1</span> a 4,76:1</p>
+        <p class="ck-k">Contraste del texto de ejemplo de los campos. El mínimo para texto es 4,5:1.</p>
+        <p class="ck-fig num"><span class="ck-from">1,47:1</span> a 3,38:1</p>
+        <p class="ck-k">Contraste del borde de los campos. El mínimo para componentes es 3:1.</p>
+      </div>
+      <div class="ck ck-img">
+        <figure class="mini"><figcaption>Antes</figcaption><picture><source type="image/webp" srcset="img/ev-b-field.webp"><img class="still " src="img/ev-b-field.jpg" width="748" height="180" loading="lazy" decoding="async" alt="Campo Cliente u organización antes: texto de ejemplo y borde claros"></picture></figure>
+        <figure class="mini"><figcaption>Después</figcaption><picture><source type="image/webp" srcset="img/ev-a-field.webp"><img class="still " src="img/ev-a-field.jpg" width="748" height="180" loading="lazy" decoding="async" alt="Campo Cliente u organización después: texto de ejemplo y borde más oscuros"></picture></figure>
+      </div>
+      <div class="ck">
+        <p class="ck-fig num"><span class="ck-from">640 px</span> a 320 px</p>
+        <p class="ck-k">Ancho que ocupa Revisión IA en una ventana de 320 px. Antes, la página medía el doble que la ventana.</p>
+        <div class="vp">
+          <figure class="mini vp-b"><figcaption>Antes: la ventana solo muestra la mitad</figcaption><div class="vp-frame"><picture><source type="image/webp" srcset="img/ev-b-m.webp"><img class="still " src="img/ev-b-m.jpg" width="1920" height="2079" loading="lazy" decoding="async" alt="Revisión IA antes en una ventana de 320 px: la página ocupa 640 px de ancho"></picture><span class="vp-mark" aria-hidden="true"></span></div></figure>
+          <figure class="mini vp-a"><figcaption>Después</figcaption><picture><source type="image/webp" srcset="img/ev-a-m.webp"><img class="still " src="img/ev-a-m.jpg" width="960" height="2079" loading="lazy" decoding="async" alt="Revisión IA después en una ventana de 320 px: el contenido cabe sin desplazamiento horizontal"></picture></figure>
+        </div>
+        <p class="ck-k small">Línea discontinua: ventana de 320 px.</p>
+      </div>
+      <div class="ck">
+        <p class="ck-fig num">5 de 5 diálogos</p>
+        <p class="ck-k">Comprobación técnica automatizada del foco con teclado en los cinco diálogos del prototipo: el foco entra al abrir, Tab y Mayús+Tab no salen, Escape cierra y el foco vuelve a su origen. No es una prueba con usuarios.</p>
+        <figure class="mini"><picture><source type="image/webp" srcset="img/z-08-dialog.webp"><img class="still dlg" src="img/z-08-dialog.jpg" width="964" height="500" loading="lazy" decoding="async" alt="Diálogo ¿Cerrar Strategy? de la versión actual"></picture><figcaption>Uno de los cinco diálogos, en la versión actual.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-transp">
+    <div class="blk-side"><h3 id="t-transp">Lo que esta evaluación demuestra y lo que no.</h3></div>
+    <div class="blk-main">
+      <dl class="rules five">
+        <div><dt>Asistida por IA</dt><dd>La evaluación experta se hizo con asistencia de IA. Yo decidí qué corregir y en qué orden.</dd></div>
+        <div><dt>Sin usuarios</dt><dd>No hubo entrevistas ni pruebas de usabilidad con participantes.</dd></div>
+        <div><dt>Entorno local</dt><dd>Las comprobaciones se hicieron en un entorno local que aproxima el del prototipo publicado.</dd></div>
+        <div><dt>WCAG, pendiente</dt><dd>No se ha demostrado la conformidad completa con WCAG 2.2 AA. Faltan lectores de pantalla, zoom y otros navegadores.</dd></div>
+        <div><dt>Correcciones, no impacto</dt><dd>Las mejoras son correcciones del prototipo, no resultados comerciales ni de uso.</dd></div>
+      </dl>
+      <p class="scope-note">Las capturas «Antes» proceden de la versión anterior del prototipo, conservada en su historial y abierta en el mismo entorno local que la actual. Datos ficticios de demostración.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="resultado" aria-labelledby="t-res">
+  
+  <div class="container grid ch-head">
+    <div class="ch-title"><h2 id="t-res">De una metodología propia a una experiencia de producto.</h2><p class="ch-lede">El resultado de transformar un sistema de automatización UX en un prototipo de plataforma digital.</p></div>
+    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">06</dd></div><div><dt>Procedencia</dt><dd>El prototipo y sus comprobaciones técnicas automatizadas, tras la última iteración.</dd></div></dl>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-out">
+    <div class="blk-side"><h3 id="t-out">Un prototipo conceptual navegable, de principio a fin.</h3></div>
+    <div class="blk-main">
+      <dl class="outcomes">
+        <div><dt>Cinco pantallas</dt><dd>Navegables y conectadas entre sí, con datos ficticios.</dd></div>
+        <div><dt>Un recorrido completo</dt><dd>Crear proyecto, generar Strategy de forma simulada, revisar, cerrar fase y exportar.</dd></div>
+        <div><dt>Control humano visible</dt><dd>Clasificación del contenido, estados de revisión y paneles de trazabilidad.</dd></div>
+        <div><dt>Salida y adaptación</dt><dd>Exportación a PDF y HTML, e interfaz reajustada hasta 320 px.</dd></div>
+      </dl>
+      <div class="ends">
+        <figure class="plate "><button type="button" class="zoom" data-full="img/dashboard.webp" aria-label="Ampliar imagen: Dashboard de UXFlow AI: proyectos con su fase actual, pendientes de revisión y actividad reciente"><picture><source type="image/webp" srcset="img/dashboard-1200.webp 1200w, img/dashboard.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/dashboard.jpg" srcset="img/dashboard-1200.jpg 1200w, img/dashboard.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Dashboard de UXFlow AI: proyectos con su fase actual, pendientes de revisión y actividad reciente"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Dashboard.</b> El punto de entrada: cada proyecto con su fase y sus pendientes.</figcaption></figure>
+        <figure class="plate "><button type="button" class="zoom" data-full="img/deliverables.webp" aria-label="Ampliar imagen: Biblioteca de Entregables: informes por proyecto y fase con su estado de exportación"><picture><source type="image/webp" srcset="img/deliverables-1200.webp 1200w, img/deliverables.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/deliverables.jpg" srcset="img/deliverables-1200.jpg 1200w, img/deliverables.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Biblioteca de Entregables: informes por proyecto y fase con su estado de exportación"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Entregables.</b> La biblioteca de informes, último paso del recorrido.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="learnings" aria-labelledby="t-learn">
+    <div class="container grid">
+      <h3 class="learn-h" id="t-learn">Tres ideas que deja el proyecto.</h3>
+      <ol class="learn">
+        <li><span class="learn-n">01</span><h4>Con IA, el trabajo de diseño pasa a ser dirigir y decidir.</h4><p>Las herramientas generativas construyeron el prototipo. Yo definí los requisitos, revisé cada resultado y decidí qué corregir y en qué orden.</p></li>
+        <li><span class="learn-n">02</span><h4>Aprobar no es verificar, y la interfaz tiene que decirlo.</h4><p>UXFlow AI separa qué es cada contenido (información aportada, hipótesis, recomendación o simulación) de su estado de revisión, para no presentar como evidencia lo que no se ha validado.</p></li>
+        <li><span class="learn-n">03</span><h4>Iterar no siempre significa rediseñar.</h4><p>Los cinco problemas prioritarios se corrigieron sin cambiar la dirección visual: con ajustes de navegación, terminología, estados, jerarquía de acciones y accesibilidad.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="container grid blk" aria-labelledby="t-checks">
+    <div class="blk-side"><h3 id="t-checks">Comprobaciones técnicas.</h3><p>Comprobaciones automatizadas del código, ejecutadas en un entorno local tras la última iteración. No son pruebas de usabilidad ni métricas de impacto.</p></div>
+    <div class="blk-main">
+      <dl class="tally">
+        <div><dt class="num">175</dt><dd>comprobaciones de código en la suite general</dd></div>
+        <div><dt class="num">47</dt><dd>comprobaciones del flujo completo</dd></div>
+        <div><dt class="num">16</dt><dd>añadidas en la última iteración</dd></div>
+        <div><dt class="num">5</dt><dd>problemas prioritarios corregidos, según la evaluación local</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="container grid blk scope" aria-labelledby="t-scope">
+    <div class="blk-side"><h3 id="t-scope">Alcance.</h3><p>Lo que el prototipo no es y lo que queda por hacer, dicho una sola vez.</p></div>
+    <div class="blk-main scope-cols">
+      <div><h4>Lo que el prototipo no es</h4>
+        <ul class="ruled">
+          <li>Sin backend ni conexión real con modelos de IA: la generación es simulada, con resultados precargados.</li>
+          <li>Todos los datos son ficticios.</li>
+          <li>Scope y Structure están representadas solo en parte, con un resumen de revisión.</li>
+          <li>Sin pruebas con participantes externos: no se han medido uso real, tiempos, comprensión ni satisfacción.</li>
+          <li>Sin métricas de adopción, eficiencia ni impacto comercial.</li>
+          <li>No se ha demostrado la conformidad completa con WCAG 2.2 AA.</li>
+          <li>La versión publicada en Claude Artifacts no se ha verificado funcionalmente en ese entorno.</li>
+        </ul></div>
+      <div><h4>Trabajo futuro, todavía sin hacer</h4>
+        <ul class="ruled">
+          <li>Investigación con profesionales de UX y Product.</li>
+          <li>Pruebas de usabilidad con participantes reales.</li>
+          <li>Integración de IA y persistencia de proyectos.</li>
+          <li>Desarrollo completo de Scope y Structure.</li>
+          <li>Evaluación ampliada de accesibilidad.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="close" aria-labelledby="t-close">
+    <div class="container grid">
+      <p class="close-s" id="t-close">La automatización propone.<br>Las decisiones siguen siendo de las personas.</p>
+      <dl class="close-dl">
+        <div><dt>Mi contribución</dt><dd>Sistema original del máster (proyecto individual, con apoyo de herramientas de IA), dirección del concepto, definición de requisitos y revisión de las decisiones de diseño.</dd></div>
+        <div><dt>Con apoyo de IA</dt><dd>ChatGPT en estrategia, arquitectura y definición de producto. Claude en la maquetación del prototipo.</dd></div>
+      </dl>
+      <div class="close-actions">
+        <a class="btn" data-proto href="https://claude.ai/artifact/U9XvAcULPhAT1hbi4KkYKG#page-03174c151310">Abrir el prototipo</a>
+        <a class="link" data-back hidden>Volver a proyectos</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <p><b>Claudia Erustes Barba</b><br>UXFlow AI, caso de estudio de Product Design. Proyecto conceptual, <time datetime="2026">2026</time>.</p>
+    <p><a href="#inicio">Volver al inicio</a></p>
+  </div>
+</footer>
+
+
+<dialog class="viewer" aria-label="Imagen ampliada">
+  <div class="viewer-bar">
+    <p class="viewer-cap"></p>
+    <button type="button" class="size" aria-pressed="false">Tamaño real</button>
+    <button type="button" class="close">Cerrar</button>
+  </div>
+  <div class="viewer-stage fit" tabindex="0"></div>
+</dialog>
+
+<script>
+(function () {
+  var body = document.body;
+  var portfolio = (body.getAttribute('data-portfolio-url') || '').trim();
+  var proto = (body.getAttribute('data-prototype-url') || '').trim();
+
+  // Retorno al portfolio: solo visible cuando el destino está configurado.
+  document.querySelectorAll('[data-back]').forEach(function (a) {
+    if (portfolio) { a.setAttribute('href', portfolio); a.hidden = false; }
+  });
+  if (proto) document.querySelectorAll('[data-proto]').forEach(function (a) { a.setAttribute('href', proto); });
+
+  // Índice: capítulo activo y progreso de lectura.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var bar = document.querySelector('.progress');
+  if (bar) bar.hidden = false;
+  function update() {
+    var y = window.scrollY + 160, cur = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) {
+        if (a.getAttribute('aria-current') !== 'true') {
+          a.setAttribute('aria-current', 'true');
+          var box = document.querySelector('.toc');
+          if (box.scrollWidth > box.clientWidth) box.scrollLeft = a.offsetLeft - box.offsetLeft - 16;
+        }
+      } else a.removeAttribute('aria-current');
+    });
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // Visor de imágenes.
+  var dlg = document.querySelector('dialog.viewer');
+  var stage = dlg.querySelector('.viewer-stage');
+  var cap = dlg.querySelector('.viewer-cap');
+  var sizeBtn = dlg.querySelector('.size');
+  var closeBtn = dlg.querySelector('.close');
+  var opener = null;
+  function setFit(fit) {
+    stage.classList.toggle('fit', fit);
+    sizeBtn.setAttribute('aria-pressed', fit ? 'false' : 'true');
+    sizeBtn.textContent = fit ? 'Tamaño real' : 'Ajustar a la ventana';
+  }
+  function open(btn) {
+    var src = btn.querySelector('img');
+    var label = (btn.getAttribute('aria-label') || '').replace(/^Ampliar imagen:\s*/, '');
+    opener = btn;
+    var big = new Image();
+    big.src = btn.getAttribute('data-full');
+    big.alt = src ? src.alt : label;
+    stage.replaceChildren(big);
+    cap.textContent = label;
+    setFit(true);
+    dlg.showModal();
+    closeBtn.focus();
+  }
+  function close() { dlg.close(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.zoom');
+    if (b) open(b);
+  });
+  closeBtn.addEventListener('click', close);
+  sizeBtn.addEventListener('click', function () { setFit(!stage.classList.contains('fit')); });
+  stage.addEventListener('click', function (e) { if (e.target === stage) close(); else setFit(!stage.classList.contains('fit')); });
+  // El foco no sale del visor.
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var items = [sizeBtn, closeBtn, stage];
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    var next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+    items[next].focus();
+  });
+  dlg.addEventListener('close', function () { stage.replaceChildren(); if (opener) { opener.focus(); opener = null; } });
+})();
+</script>
+</body>
+</html>

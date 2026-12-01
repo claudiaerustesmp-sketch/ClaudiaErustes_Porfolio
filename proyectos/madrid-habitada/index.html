@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Madrid Habitada · Caso de estudio UX/UI · Claudia Erustes Barba</title>
+  <meta name="description" content="Caso de estudio de diseño UX/UI: una app para redescubrir Madrid desde el barrio y el día a día. Investigación, diseño de la app, prototipo y plan de crecimiento. Proyecto final del Máster en UX/UI Design, Universidad Europea.">
+  <meta name="author" content="Claudia Erustes">
+  <link rel="canonical" href="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/madrid-habitada/">
+  <meta name="theme-color" content="#211e1b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Claudia Erustes · Portfolio UX/UI">
+  <meta property="og:title" content="Madrid Habitada · Caso de estudio UX/UI">
+  <meta property="og:description" content="Cómo diseñar una app que ayude a habitar Madrid en lugar de consumirla. Investigación, sistema de diseño, prototipo y plan de crecimiento.">
+  <meta property="og:url" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/madrid-habitada/">
+  <meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/madrid-habitada-portada.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Tres pantallas del prototipo de Madrid Habitada">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238A3A32'/><path d='M16 6.5c-3.4 0-6.2 2.7-6.2 6.1 0 4.6 6.2 12.4 6.2 12.4s6.2-7.8 6.2-12.4c0-3.4-2.8-6.1-6.2-6.1z' fill='%23F3E6D3'/><circle cx='16' cy='12.4' r='2.5' fill='%238A3A32'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/portada-calle.webp" media="(min-width: 60.0625rem)">
+  <link rel="stylesheet" href="estilos.css">
+<style>:root{color-scheme:dark}</style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== PORTADA ===================== -->
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <header class="cabecera">
+      <a class="cabecera__marca" href="#inicio"><img src="img/logo.png" alt="Madrid Habitada" width="714" height="263"></a>
+      <p class="cabecera__folio">Caso de estudio de Claudia Erustes.<br>Trabajo Fin de Máster, UX/UI Design, Universidad Europea, 2026.</p>
+      <nav aria-label="Accesos rápidos">
+        <ul class="cabecera__enlaces">
+          <li><a href="../../index.html#trabajo">Proyectos</a></li>
+          <li><a href="memoria-madrid-habitada.pdf" target="_blank" rel="noopener">Memoria en PDF</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <figure class="portada__foto">
+      <picture>
+        <source media="(max-width: 60rem)" srcset="img/portada-calle-movil.webp" width="900" height="1125">
+        <img src="img/portada-calle.webp" width="1500" height="1389" alt="Calle de un barrio céntrico de Madrid al atardecer: una vecina vuelve con el pan entre fruterías, un bar y un taxi al fondo" fetchpriority="high">
+      </picture>
+      <span class="portada__velo" aria-hidden="true"></span>
+    </figure>
+
+    <div class="portada__texto">
+      <h1 id="titulo">Madrid como&nbsp;lugar vivido. <span>No&nbsp;como&nbsp;decorado.</span></h1>
+      <p class="portada__frase">Una&nbsp;app que&nbsp;ordena Madrid por&nbsp;barrio y&nbsp;afinidad, no&nbsp;por&nbsp;popularidad.</p>
+      <div class="portada__acciones">
+        <a class="boton" href="#resumen">Leer el caso en dos minutos</a>
+        <a class="enlace" href="#prototipo">Probar el prototipo</a>
+      </div>
+    </div>
+
+    <figure class="portada__app">
+      <img src="img/app-ficha.webp" width="560" height="1148" alt="Pantalla de la app: ficha de Café Athenea con por qué encaja contigo y su papel en el barrio">
+      <figcaption>La&nbsp;ficha explica por&nbsp;qué un&nbsp;lugar encaja contigo.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== CAPÍTULOS ===================== -->
+  <div class="capitulos">
+    <nav class="ruta" aria-label="Capítulos del caso">
+      <div class="ruta__pegajoso">
+        <span class="ruta__progreso" aria-hidden="true"></span>
+        <ol class="ruta__lista">
+          <li><a href="#resumen" aria-current="location"><span class="ruta__num">01</span><span class="ruta__nombre">El caso en dos minutos</span></a></li>
+          <li><a href="#solucion"><span class="ruta__num">02</span><span class="ruta__nombre">La app</span></a></li>
+          <li><a href="#hallazgos"><span class="ruta__num">03</span><span class="ruta__nombre">Del hallazgo a la decisión</span></a></li>
+          <li><a href="#arquitectura"><span class="ruta__num">04</span><span class="ruta__nombre">Arquitectura y sistema</span></a></li>
+          <li><a href="#prototipo"><span class="ruta__num">05</span><span class="ruta__nombre">Prototipo</span></a></li>
+          <li><a href="#growth"><span class="ruta__num">06</span><span class="ruta__nombre">Crecimiento</span></a></li>
+          <li><a href="#aprendizajes"><span class="ruta__num">07</span><span class="ruta__nombre">Aprendizajes</span></a></li>
+          <li><a href="#contacto"><span class="ruta__num">08</span><span class="ruta__nombre">Contacto</span></a></li>
+        </ol>
+        <p class="ruta__actual" aria-hidden="true">El caso en dos minutos</p>
+      </div>
+    </nav>
+
+    <main id="contenido">
+      <!-- 01 · El caso en dos minutos -->
+      <section class="capitulo" id="resumen" aria-labelledby="caso-t">
+        <header class="capitulo__cabecera">
+          <h2 id="caso-t">El&nbsp;caso en&nbsp;dos minutos</h2>
+          <p class="capitulo__entradilla">Las&nbsp;apps con&nbsp;las&nbsp;que&nbsp;recorremos Madrid la&nbsp;ordenan por&nbsp;popularidad. Madrid&nbsp;Habitada la&nbsp;ordena por&nbsp;barrio, momento del&nbsp;día y&nbsp;afinidad.</p>
+        </header>
+        <div class="caso">
+          <div class="caso__puntos">
+            <p><strong>El reto.</strong> Los rankings llevan a todo el mundo a los mismos sitios y el comercio de barrio desaparece del mapa.</p>
+            <p><strong>La propuesta.</strong> Filtros por cercanía o tranquilidad, fichas que explican por qué un lugar encaja contigo y guardados privados.</p>
+            <p><strong>Cómo se mide.</strong> Un indicador propio que solo sube cuando alguien guarda un lugar que siente suyo.</p>
+          </div>
+          <dl class="ficha">
+            <div><dt>Contexto</dt><dd>Trabajo Fin de Máster en UX/UI Design, Universidad Europea</dd></div>
+            <div><dt>Mi papel</dt><dd>Investigación, arquitectura, identidad, interfaz, prototipo, plan de crecimiento y esta web</dd></div>
+            <div><dt>Duración</dt><dd>Un curso académico</dd></div>
+            <div><dt>Herramientas</dt><dd>Figma; HTML, CSS y JavaScript. Con IA: Stitch para la base del prototipo, Seedream para todas las imágenes y Claude como apoyo</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 02 · La app -->
+      <section class="capitulo" id="solucion" aria-labelledby="app-t">
+        <header class="capitulo__cabecera">
+          <h2 id="app-t">Seis decisiones, en&nbsp;pantalla</h2>
+          <p class="capitulo__entradilla">La&nbsp;propuesta de&nbsp;valor se&nbsp;traduce en&nbsp;seis decisiones de&nbsp;diseño que&nbsp;funcionan a&nbsp;la&nbsp;vez como&nbsp;prioridades y&nbsp;como&nbsp;restricciones.</p>
+        </header>
+
+        <div class="escenario">
+          <figure class="escenario__movil">
+            <img src="img/app-inicio.webp" width="560" height="1148" loading="lazy" alt="Pantalla de inicio: saludo al barrio de Carabanchel, resumen del barrio hoy y un lugar cercano">
+            <figcaption><strong>Inicio.</strong> Tres bloques y&nbsp;nada más.</figcaption>
+          </figure>
+          <figure class="escenario__movil escenario__movil--alto">
+            <img src="img/app-explorar.webp" width="560" height="1148" loading="lazy" alt="Pantalla Explorar: filtros por intención y lugares afines con la razón por la que encajan">
+            <figcaption><strong>Explorar.</strong> Filtros por&nbsp;intención, no&nbsp;por&nbsp;categoría.</figcaption>
+          </figure>
+          <figure class="escenario__movil">
+            <img src="img/app-ficha.webp" width="560" height="1148" loading="lazy" alt="Ficha de Café Athenea con por qué encaja contigo y su papel en el barrio">
+            <figcaption><strong>Ficha.</strong> Por&nbsp;qué encaja y&nbsp;qué papel tiene en&nbsp;el&nbsp;barrio.</figcaption>
+          </figure>
+        </div>
+
+        <div class="decisiones">
+          <article><h3>Baja carga cognitiva</h3><p>Pocas opciones visibles y navegación breve. El inicio evita el feed infinito.</p></article>
+          <article><h3>Filtros suaves</h3><p>«Cerca de mí», «tranquilo», «con historia», «para ir andando». Nunca «más popular».</p></article>
+          <article><h3>Mapa discreto</h3><p>Apoya la ubicación sin convertir la app en una guía de rutas turísticas.</p></article>
+          <article><h3>Guardados privados</h3><p>Una memoria personal de la ciudad, sin obligación de publicar, valorar ni compartir.</p></article>
+          <article><h3>Fichas contextuales</h3><p>Explican el papel del lugar en el barrio y por qué encaja contigo, no qué puntuación tiene.</p></article>
+          <article><h3>Sin&nbsp;ranking turístico</h3><p>Se ordena por cercanía, utilidad, afinidad y relación con el barrio. Es una ausencia deliberada.</p></article>
+        </div>
+
+        <div class="detalles-app">
+          <figure>
+            <img src="img/detalle-lugar.webp" width="700" height="380" loading="lazy" alt="Detalle de un resultado de Explorar: Café Athenea con la etiqueta «Encaja contigo: tranquilo y a 4 min»">
+            <figcaption>Cada resultado dice por&nbsp;qué está ahí.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/detalle-encaja.webp" width="700" height="562" loading="lazy" alt="Detalle de la ficha: bloque «Por qué encaja contigo» y «Su papel en el barrio»">
+            <figcaption>El&nbsp;contexto sustituye a&nbsp;la&nbsp;puntuación.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03 · Del hallazgo a la decisión -->
+      <section class="capitulo" id="hallazgos" aria-labelledby="hallazgo-t">
+        <h2 id="hallazgo-t">Del&nbsp;hallazgo a&nbsp;la&nbsp;decisión</h2>
+
+        <div class="reto" id="problema">
+          <figure class="reto__foto">
+            <img src="img/mercado.webp" width="1100" height="1375" loading="lazy" alt="Vecina comprando en un mercado de barrio de Madrid">
+            <figcaption>El&nbsp;comercio de&nbsp;proximidad queda sepultado bajo recomendaciones virales y&nbsp;rutas turísticas estándar.</figcaption>
+          </figure>
+          <div class="reto__texto">
+            <p class="capitulo__entradilla">Las&nbsp;plataformas digitales condicionan cómo se&nbsp;percibe, se&nbsp;recorre y&nbsp;se&nbsp;consume Madrid.</p>
+            <dl class="reto__lista">
+              <div><dt>La visibilidad concentra</dt><dd>Cuanto más visible es un lugar, más gente va y más se llena.</dd></div>
+              <div><dt>La popularidad tapa lo demás</dt><dd>Los rincones de cada barrio desaparecen del mapa.</dd></div>
+              <div><dt>La saturación hace daño</dt><dd>El comercio de barrio se debilita y a quien llega le cuesta integrarse.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <blockquote class="tesis">
+          <p>Si el&nbsp;diseño prioriza la&nbsp;popularidad, la&nbsp;ciudad se&nbsp;consume. Si prioriza la&nbsp;proximidad y&nbsp;la&nbsp;cotidianidad, la&nbsp;ciudad se&nbsp;habita.</p>
+        </blockquote>
+
+        <div class="tabla-envoltorio">
+          <table class="traduccion">
+            <caption>Los seis patrones de la investigación y la decisión que tomó cada uno</caption>
+            <thead><tr><th scope="col">Lo que encontré</th><th scope="col">Lo que decidí</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">El barrio organiza la vida cotidiana</th><td>Mi barrio como sección propia y un inicio centrado en tu barrio</td></tr>
+              <tr><th scope="row">Sobra información, falta orden</th><td>Pocos elementos por pantalla y ningún feed infinito</td></tr>
+              <tr><th scope="row">Las categorías comerciales no describen la vida diaria</th><td>Filtros por intención: tranquilo, cotidiano, para ir andando</td></tr>
+              <tr><th scope="row">Un lugar sin contexto es solo un resultado</th><td>Fichas que explican por qué encaja y su papel en el barrio</td></tr>
+              <tr><th scope="row">La navegación debe aprenderse sin esfuerzo</th><td>Cinco accesos principales y un mapa de apoyo, nunca protagonista</td></tr>
+              <tr><th scope="row">La tecnología debe acompañar sin dirigir</th><td>Guardados privados y una recomendación semanal como máximo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="personas" id="personas">
+          <div class="personas__cabecera">
+            <h3>Tres formas de&nbsp;habitar Madrid</h3>
+            <p>Arquetipos ficticios construidos a partir de los tres perfiles de la investigación. Cada uno aporta un verbo que funciona como criterio de diseño.</p>
+          </div>
+          <div class="personas__lista">
+            <article class="persona">
+              <img src="img/persona-1.webp" width="960" height="1200" loading="lazy" alt="Retrato de María Luengo en un bar de barrio">
+              <p class="persona__verbo">Proteger</p>
+              <h4>María Luengo</h4>
+              <p class="persona__meta">Residente arraigada<br>36 años, administrativa<br>Carabanchel</p>
+              <p>Necesita proteger sus rutinas y sus espacios de confianza frente a la masificación.</p>
+              <blockquote>«Quiero seguir yendo a&nbsp;mis sitios sin&nbsp;que&nbsp;se&nbsp;llenen de&nbsp;gente que&nbsp;los&nbsp;descubrió en&nbsp;Instagram.»</blockquote>
+            </article>
+            <article class="persona">
+              <img src="img/persona-2.webp" width="960" height="1200" loading="lazy" alt="Retrato de Javier Rodríguez caminando por una calle de Chamberí">
+              <p class="persona__verbo">Desconectar</p>
+              <h4>Javier Rodríguez</h4>
+              <p class="persona__meta">Usuario crítico con la saturación digital<br>42 años, informático<br>Chamberí</p>
+              <p>Usa el móvil de forma funcional. Rechaza las notificaciones constantes, el scroll infinito y los rankings; prefiere ver primero lo esencial.</p>
+              <blockquote>«No&nbsp;necesito más&nbsp;notificaciones; necesito saber adónde ir hoy.»</blockquote>
+            </article>
+            <article class="persona">
+              <img src="img/persona-3.webp" width="960" height="1200" loading="lazy" alt="Retrato de Claudia Sánchez en una plaza de Aluche">
+              <p class="persona__verbo">Orientar</p>
+              <h4>Claudia Sánchez</h4>
+              <p class="persona__meta">Residente reciente<br>25 años, diseñadora gráfica<br>Aluche</p>
+              <p>Aún está aprendiendo a habitar Madrid. Necesita orientarse de forma progresiva, sin rutas cerradas.</p>
+              <blockquote>«Me mudé hace seis meses y&nbsp;no&nbsp;quiero que&nbsp;mi&nbsp;única referencia sean las&nbsp;rutas de&nbsp;siempre.»</blockquote>
+            </article>
+          </div>
+        </div>
+
+        <div class="experimento" id="validacion">
+          <div class="experimento__texto">
+            <h3>Una&nbsp;decisión puesta a&nbsp;prueba</h3>
+            <p>La decisión más arriesgada fue organizar Explorar por intención en lugar de por categorías. Para comprobarlo diseñé una prueba A/B con dos prototipos en Figma, la misma tarea y los mismos lugares.</p>
+            <dl class="experimento__datos">
+              <div><dt>Hipótesis</dt><dd>Organizar por afinidad y contexto de uso mejora la comprensión y facilita encontrar lugares relevantes.</dd></div>
+              <div><dt>Tarea</dt><dd>«Busca un lugar que encaje contigo para un plan cotidiano y guárdalo.»</dd></div>
+              <div><dt>Qué se mide</dt><dd>Tiempo hasta encontrar un lugar, clics hasta guardarlo, retrocesos, tarea completada y afinidad percibida.</dd></div>
+            </dl>
+          </div>
+          <div class="versiones">
+            <div class="version">
+              <p class="version__nombre">Versión A, control: categorías</p>
+              <ul class="chips">
+                <li>Comer</li><li>Pasear</li><li>Comprar</li><li>Cultura</li><li>Cerca de ti</li><li>Más populares</li>
+              </ul>
+            </div>
+            <div class="version version--b">
+              <p class="version__nombre">Versión B, propuesta: intención</p>
+              <ul class="chips">
+                <li>Para desconectar</li><li>Para ir sin prisa</li><li>Para redescubrir tu barrio</li><li>Para quedar cerca</li><li>Para un plan cotidiano</li><li>Para sentir Madrid más tuya</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="profundo">
+          <details class="desplegable" id="proceso">
+            <summary>Cómo se&nbsp;trabajó: las&nbsp;cinco fases del&nbsp;doble diamante</summary>
+            <ol class="fases">
+              <li><h4>Descubrir</h4><p>Definición de tres perfiles de residentes y estudio de la competencia por función: Google Maps, Instagram, Fever, Madrid Secreto, Time Out y Tripadvisor, con Fever como caso de referencia por ser una plataforma nacida en Madrid.</p><p class="fases__entregables">Perfiles y necesidades, comparativa con otras apps, panel de referencias visuales.</p></li>
+              <li><h4>Definir</h4><p>La investigación se resume en seis patrones comunes, tres perfiles con su necesidad principal, un mapa de empatía, el recorrido del usuario y un análisis DAFO. El reto pasó de «una forma distinta de explorar la ciudad» a «una app que reparta mejor la atención entre los barrios».</p><p class="fases__entregables">Perfiles de usuario, mapa de empatía, recorrido del usuario, propuesta de valor, seis principios UX/UI.</p></li>
+              <li><h4>Idear y&nbsp;diseñar</h4><p>Una estructura de contenidos de pocos niveles, un mapa del sitio, bocetos de las pantallas clave y un sistema de diseño completo: marca, color, tipografía, iconos y componentes. Esta web pasó de Figma a HTML.</p><p class="fases__entregables">Mapa del sitio, bocetos de pantalla, sistema de diseño, prototipo de papel.</p></li>
+              <li><h4>Validar</h4><p>Diseño de una prueba A/B de la pantalla Explorar y del recorrido de crecimiento, con un objetivo, una medida y un riesgo para cada etapa.</p><p class="fases__entregables">Prueba A/B, recorrido de crecimiento, objetivos medibles.</p></li>
+              <li><h4>Impacto y&nbsp;cierre</h4><p>Un indicador principal propio, una lista de pruebas priorizada, una hoja de ruta de seis semanas y unos límites que protegen la idea central.</p><p class="fases__entregables">Indicador principal (RCS), lista de pruebas priorizada, hoja de ruta de seis semanas.</p></li>
+            </ol>
+          </details>
+
+          <details class="desplegable">
+            <summary>Marco teórico: cinco ideas que&nbsp;sostienen el&nbsp;proyecto</summary>
+            <dl class="definiciones">
+              <div><dt>Contexto urbano</dt><dd>La globalización, los barrios convertidos en negocio y la pérdida de vivienda para los vecinos.</dd></div>
+              <div><dt>Presión turística</dt><dd>La ciudad se reorganiza para priorizar el ocio, el dinero y el consumo.</dd></div>
+              <div><dt>Mediación digital</dt><dd>Los rankings, las cifras y los algoritmos deciden hacia dónde va la gente.</dd></div>
+              <div><dt>Vida cotidiana</dt><dd>Sentirse de un barrio nace de la rutina, de repetir recorridos y de la familiaridad.</dd></div>
+              <div><dt>Derecho a la ciudad</dt><dd>Poder usar y tener voz sobre el espacio donde vives, cada día.</dd></div>
+            </dl>
+          </details>
+
+          <details class="desplegable">
+            <summary>Cinco hallazgos del&nbsp;análisis</summary>
+            <ol class="hallazgos">
+              <li><strong>La tecnología nunca es neutral.</strong> Decide qué zonas reciben más gente y cuáles quedan en segundo plano.</li>
+              <li><strong>La popularidad se alimenta a sí misma.</strong> Cuanto más se ve un lugar, más gente va y más se llena.</li>
+              <li><strong>Ser muy visible cambia un lugar.</strong> Un sitio muy compartido acaba usándose, y viéndose, de otra manera.</li>
+              <li><strong>Sentirse de un sitio se construye repitiendo.</strong> El vínculo nace de la rutina y de ir conociéndolo poco a poco.</li>
+              <li><strong>El diseño puede cambiar las cosas.</strong> Modificar cifras, algoritmos e incentivos cambia cómo se vive la ciudad.</li>
+            </ol>
+          </details>
+
+          <details class="desplegable">
+            <summary>Posicionamiento: Fever frente a&nbsp;Madrid&nbsp;Habitada</summary>
+            <div class="tabla-envoltorio">
+              <table class="tabla">
+                <caption>Fever, nacida en Madrid en 2014, como caso de referencia del estudio de la competencia</caption>
+                <thead><tr><th scope="col">Dimensión</th><th scope="col">Fever</th><th scope="col">Madrid Habitada</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Relación con la ciudad</th><td>Ciudad como experiencia consumible</td><td>Ciudad como espacio vivido</td></tr>
+                  <tr><th scope="row">Rol de la tecnología</th><td>Tecnología protagonista</td><td>Tecnología discreta</td></tr>
+                  <tr><th scope="row">Propuesta</th><td>Ocio y novedad</td><td>Vínculo emocional y pertenencia</td></tr>
+                  <tr><th scope="row">Escala</th><td>Escalabilidad global</td><td>Escala local y barrial</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 04 · Arquitectura y sistema -->
+      <section class="capitulo" id="arquitectura" aria-labelledby="sistema-t">
+        <header class="capitulo__cabecera">
+          <h2 id="sistema-t">Arquitectura y&nbsp;sistema</h2>
+          <p class="capitulo__entradilla">El&nbsp;diseño no&nbsp;busca retener tu&nbsp;atención: busca resolver una&nbsp;consulta y&nbsp;devolverte a&nbsp;la&nbsp;calle.</p>
+        </header>
+
+        <div class="niveles">
+          <figure class="niveles__movil">
+            <img src="img/app-ficha.webp" width="560" height="1148" loading="lazy" alt="Ficha de lugar de la app, donde se aplican los tres niveles de información">
+          </figure>
+          <ol class="niveles__lista">
+            <li><span class="niveles__n">1</span><div><h3>Esencial</h3><p>Lo primero que ves: qué es el lugar, dónde está y si está abierto.</p></div></li>
+            <li><span class="niveles__n">2</span><div><h3>Contexto</h3><p>Por qué encaja contigo y qué papel juega en el barrio.</p></div></li>
+            <li><span class="niveles__n">3</span><div><h3>Ampliada</h3><p>Horarios, historia y alrededores, solo si los pides.</p></div></li>
+          </ol>
+        </div>
+
+        <figure class="bocetos">
+          <img src="img/wireframes.webp" width="1200" height="384" loading="lazy" alt="Bocetos de baja fidelidad de inicio, mi barrio, guardados, explorar, momentos y ficha de lugar">
+          <figcaption>Bocetos de&nbsp;las&nbsp;pantallas principales, de&nbsp;la&nbsp;bienvenida a&nbsp;la&nbsp;ficha de&nbsp;lugar.</figcaption>
+        </figure>
+
+        <details class="desplegable">
+          <summary>Estructura completa de&nbsp;secciones</summary>
+          <div class="tabla-envoltorio">
+            <table class="tabla">
+              <caption>Arquitectura de la información: cinco secciones y el perfil</caption>
+              <thead><tr><th scope="col">Sección</th><th scope="col">Contenido</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Inicio</th><td>Resumen del barrio, lugar cercano y sugerencia del día</td></tr>
+                <tr><th scope="row">Mi barrio</th><td>Lugares, historias y comunidad</td></tr>
+                <tr><th scope="row">Explorar</th><td>Búsqueda, filtros de afinidad, mapa de apoyo y lugares afines</td></tr>
+                <tr><th scope="row">Momentos</th><td>Mañana, tarde y noche</td></tr>
+                <tr><th scope="row">Guardados</th><td>Lugares, historias, recorridos y listas personales</td></tr>
+                <tr><th scope="row">Perfil</th><td>Barrio principal, preferencias, nivel de acompañamiento, notificaciones y privacidad</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nota">Cada sección responde a un patrón de la investigación: el barrio como forma de organizar todo, los gustos de cada persona en lugar del ranking, el momento del día en que se usa la ciudad y una memoria personal que no se hace pública.</p>
+        </details>
+
+        <div class="sistema" id="identidad">
+          <div class="sistema__cabecera">
+            <h3>El&nbsp;sistema de&nbsp;la&nbsp;app</h3>
+            <p>Una ciudad vivida, próxima y material: fachadas, ladrillo, persianas y comercio local. Siete atributos filtran cada decisión: cotidiana, cercana, sobria, urbana, discreta, fiable e identitaria.</p>
+          </div>
+
+          <ul class="paleta">
+            <li style="--muestra: var(--color-granate)"><span class="paleta__color"></span><strong>Granate ladrillo</strong><span>#8A3A32<br>Acción principal</span></li>
+            <li style="--muestra: var(--color-terracota)"><span class="paleta__color"></span><strong>Terracota suave</strong><span>#C46A4A<br>Acento y calidez</span></li>
+            <li style="--muestra: var(--color-crema)"><span class="paleta__color"></span><strong>Crema fachada</strong><span>#F3E6D3<br>Fondo principal</span></li>
+            <li style="--muestra: var(--color-piedra)"><span class="paleta__color"></span><strong>Gris piedra</strong><span>#323232<br>Texto</span></li>
+            <li style="--muestra: var(--color-verde)"><span class="paleta__color"></span><strong>Verde persiana</strong><span>#5E6049<br>Comercio y vida local</span></li>
+            <li style="--muestra: var(--color-azul)"><span class="paleta__color"></span><strong>Azul sombra</strong><span>#2F3A45<br>Capa digital</span></li>
+          </ul>
+
+          <div class="componentes" aria-label="Componentes de la app reproducidos en código">
+            <div class="componentes__lienzo">
+              <p class="componentes__muestra-titulo">Cada barrio tiene su propio ritmo.</p>
+              <ul class="app-chips" aria-label="Filtros por intención">
+                <li class="app-chip app-chip--activo">Para ir sin prisa</li>
+                <li class="app-chip">Para desconectar</li>
+                <li class="app-chip app-chip--oliva">Tranquilo</li>
+                <li class="app-chip app-chip--oliva">Para ir andando</li>
+              </ul>
+              <p class="app-afinidad">Encaja contigo: tranquilo y a 4 min</p>
+              <div class="app-botones">
+                <span class="app-boton">Guardar en mis lugares</span>
+                <span class="app-boton app-boton--blanco">Cómo llegar</span>
+              </div>
+              <ul class="app-tabs" aria-label="Barra de navegación de la app">
+                <li class="app-tab app-tab--activa">Inicio</li><li class="app-tab">Mi barrio</li><li class="app-tab">Explorar</li><li class="app-tab">Momentos</li><li class="app-tab">Guardados</li>
+              </ul>
+            </div>
+            <figure class="componentes__detalle">
+              <img src="img/detalle-acompanamiento.webp" width="700" height="390" loading="lazy" alt="Ajuste del nivel de acompañamiento: discreto, equilibrado o guiado">
+              <figcaption>El&nbsp;nivel de&nbsp;acompañamiento lo&nbsp;decide la&nbsp;persona: discreto, equilibrado o&nbsp;guiado.</figcaption>
+            </figure>
+          </div>
+
+          <div class="tipo">
+            <p class="tipo__muestra">Aa</p>
+            <div>
+              <p><strong>Plus Jakarta Sans</strong>, una sola familia para toda la jerarquía.</p>
+              <p class="nota">Iconos Lucide de trazo lineal, sin aspecto tecnológico ni comercial. Material Design, IBM Carbon y Atlassian como referencia de método, no de estilo.</p>
+            </div>
+          </div>
+
+          <div class="criterio">
+            <img src="img/bar.webp" width="1000" height="1333" loading="lazy" alt="Bar de barrio en la calle Martín de los Heros">
+            <img src="img/kiosko.webp" width="1000" height="1250" loading="lazy" alt="Kiosco de prensa en una plaza de Madrid">
+            <img src="img/plaza.webp" width="1000" height="1250" loading="lazy" alt="Plaza de barrio de Madrid a primera hora">
+            <p>Criterio fotográfico: a pie de calle, con luz natural y nunca la postal turística. Todas las imágenes del proyecto están generadas con IA.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · Prototipo -->
+      <section class="capitulo" id="prototipo" aria-labelledby="proto-t">
+        <header class="capitulo__cabecera">
+          <h2 id="proto-t">Pruébala aquí mismo</h2>
+          <p class="capitulo__entradilla">Las&nbsp;ocho pantallas del&nbsp;prototipo, navegables. Cambia de&nbsp;pestaña, abre la&nbsp;ficha de&nbsp;un&nbsp;lugar o&nbsp;guárdalo.</p>
+        </header>
+        <div class="proto">
+          <div>
+            <ol class="proto-lista" aria-label="Pantallas del prototipo">
+              <li><button type="button" data-ir="bienvenida"><span class="proto-lista__num">1</span><span><span class="proto-lista__nombre">Bienvenida</span><span class="proto-lista__desc">Se empieza sin registro: barrio y gustos en dos pasos.</span></span></button></li>
+              <li><button type="button" data-ir="inicio"><span class="proto-lista__num">2</span><span><span class="proto-lista__nombre">Inicio</span><span class="proto-lista__desc">Tres bloques y nada más. Sin feed infinito.</span></span></button></li>
+              <li><button type="button" data-ir="explorar"><span class="proto-lista__num">3</span><span><span class="proto-lista__nombre">Explorar</span><span class="proto-lista__desc">Filtros por intención, mapa plegado y afinidad explicada.</span></span></button></li>
+              <li><button type="button" data-ir="ficha"><span class="proto-lista__num">4</span><span><span class="proto-lista__nombre">Ficha de lugar</span><span class="proto-lista__desc">Información en tres niveles: esencial, contexto y ampliada.</span></span></button></li>
+              <li><button type="button" data-ir="barrio"><span class="proto-lista__num">5</span><span><span class="proto-lista__nombre">Mi barrio</span><span class="proto-lista__desc">Crónicas del barrio contadas por sus vecinos.</span></span></button></li>
+              <li><button type="button" data-ir="momentos"><span class="proto-lista__num">6</span><span><span class="proto-lista__nombre">Momentos</span><span class="proto-lista__desc">Propuestas según el momento del día.</span></span></button></li>
+              <li><button type="button" data-ir="guardados"><span class="proto-lista__num">7</span><span><span class="proto-lista__nombre">Guardados</span><span class="proto-lista__desc">Listas privadas: una memoria personal de la ciudad.</span></span></button></li>
+              <li><button type="button" data-ir="perfil"><span class="proto-lista__num">8</span><span><span class="proto-lista__nombre">Perfil</span><span class="proto-lista__desc">Nivel de acompañamiento y privacidad bajo control.</span></span></button></li>
+            </ol>
+            <div class="proto__acciones">
+              <a class="boton" href="https://www.figma.com/design/lflZfCGeVCzYbHU9L6AYws/Prototipo_Madrid-Habitada?node-id=0-1" target="_blank" rel="noopener">Abrir en Figma</a>
+              <button class="boton-texto" type="button" id="protoReiniciar">Empezar desde el principio</button>
+            </div>
+          </div>
+          <div class="proto__movil">
+            <div class="movil-marco">
+              <div class="movil" id="movil" role="region" aria-label="Prototipo navegable de Madrid Habitada">
+
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+                  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+                  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+                  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+                  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+                  <symbol id="i-bookmark-plus" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><line x1="12" x2="12" y1="7" y2="13"/><line x1="15" x2="9" y1="10" y2="10"/></symbol>
+                  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+                  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+                  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+                  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+                  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+                  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+                  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+                  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+                  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+                  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+                  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4"/><path d="m6 12 3-4 4 1 3 4"/><path d="m12 14-1-5"/></symbol>
+                  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+                  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></symbol>
+                  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+                  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+                  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+                  <symbol id="i-store" viewBox="0 0 24 24"><path d="M2 7h20"/><path d="m2 7 2-5h16l2 5"/><path d="M4 7v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M15 22v-6H9v6"/></symbol>
+                  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+                  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+                  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+                  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+                  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+                  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+                  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+                  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+                  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+                  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+                  <symbol id="i-tree" viewBox="0 0 24 24"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></symbol>
+                  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+                  <symbol id="i-route" viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+                  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+                  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+                </svg>
+
+                <!-- ============ 1 · BIENVENIDA ============ -->
+                <div class="pr-pantalla" data-pantalla="bienvenida" data-tab="inicio">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-hero">
+                    <div class="pr-foto"><img src="img/calle.webp" alt="Calle de barrio de Madrid"></div>
+                    <div class="pr-hero__arriba"><span class="pr-hero__raya"></span><span class="pr-pill pr-pill--blanca" style="letter-spacing:.06em;">PASO 1 DE 2</span></div>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:18px;">
+                    <div style="display:grid;gap:10px;">
+                      <p class="pr-antetitulo">PASEO SIN PRISA</p>
+                      <p class="pr-titular-bienvenida"><span>Madrid como</span> lugar vivido.</p>
+                      <p class="pr-texto" style="font-size:16px;">Descubre tu ciudad desde tu barrio, sin rankings ni ruido.</p>
+                    </div>
+
+                    <div class="pr-tarjeta pr-pad" style="display:grid;gap:14px;">
+                      <div class="pr-fila">
+                        <span class="pr-ajuste__titulo" style="font-size:17px;"><svg style="color:var(--p-oxido)"><use href="#i-home"/></svg>¿Cuál es tu barrio?</span>
+                        <span class="pr-mini" style="font-weight:500;">Punto de partida</span>
+                      </div>
+                      <div class="pr-campo"><svg><use href="#i-search"/></svg><span data-barrio-texto>Carabanchel</span></div>
+                      <p class="pr-mini" style="color:var(--p-txt);font-weight:500;">Sugerencias habituales</p>
+                      <div class="pr-chips" data-grupo="barrio" data-modo="uno">
+                        <button class="pr-chip" type="button" aria-pressed="true">Carabanchel</button>
+                        <button class="pr-chip" type="button" aria-pressed="false">Chamberí</button>
+                        <button class="pr-chip" type="button" aria-pressed="false">Aluche</button>
+                        <button class="pr-chip" type="button" aria-pressed="false">Lavapiés</button>
+                      </div>
+                    </div>
+
+                    <div class="pr-tarjeta pr-pad" style="display:grid;gap:12px;">
+                      <div class="pr-fila" style="align-items:flex-start;">
+                        <span class="pr-ajuste__titulo" style="font-size:17px;"><svg style="color:var(--p-oliva)"><use href="#i-compass"/></svg>¿Qué te apetece encontrar?</span>
+                        <span class="pr-mini" style="font-weight:500;white-space:nowrap;">Elige varios</span>
+                      </div>
+                      <p class="pr-texto">Espacios con identidad donde el tiempo se mide en saludos.</p>
+                      <div class="pr-chips" data-grupo="gustos" data-modo="varios">
+                        <button class="pr-chip pr-chip--oliva" type="button" aria-pressed="true"><svg><use href="#i-tree"/></svg>Tranquilo</button>
+                        <button class="pr-chip pr-chip--oliva" type="button" aria-pressed="true"><svg><use href="#i-coffee"/></svg>Cotidiano</button>
+                        <button class="pr-chip pr-chip--oliva" type="button" aria-pressed="false"><svg><use href="#i-scroll"/></svg>Con historia</button>
+                        <button class="pr-chip pr-chip--oliva" type="button" aria-pressed="true"><svg><use href="#i-walk"/></svg>Para ir andando</button>
+                        <button class="pr-chip pr-chip--oliva" type="button" aria-pressed="false"><svg><use href="#i-store"/></svg>Comercio de barrio</button>
+                      </div>
+                    </div>
+
+                    <div class="pr-nota">
+                      <svg><use href="#i-sun"/></svg>
+                      <p><strong>Ritmo de barrio</strong>Sin listas patrocinadas ni recomendaciones apresuradas. Madrid empieza en tu acera.</p>
+                    </div>
+
+                    <div style="display:grid;gap:12px;justify-items:center;">
+                      <button class="pr-boton pr-boton--principal" type="button" data-ir="inicio" style="width:100%;padding:16px;font-size:18px;">Empezar sin registrarme <svg><use href="#i-arrow-right"/></svg></button>
+                      <span class="pr-mini" style="font-size:13px;color:var(--p-txt);">Ya tengo cuenta</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 2 · INICIO ============ -->
+                <div class="pr-pantalla" data-pantalla="inicio" data-tab="inicio">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo">
+                    <div style="display:grid;gap:8px;">
+                      <div class="pr-fila">
+                        <span class="pr-pill"><svg><use href="#i-sun"/></svg>Martes de mercado · 19°C soleado</span>
+                        <span class="pr-mini" style="color:var(--app-texto-08);white-space:nowrap;">Oporto, 28025</span>
+                      </div>
+                      <p class="pr-h1" style="font-size:32px;">Buenos días,<br><span data-barrio-texto>Carabanchel</span></p>
+                    </div>
+
+                    <div class="pr-tarjeta pr-pad" style="display:grid;gap:8px;">
+                      <span style="display:flex;align-items:center;gap:6px;"><span class="pr-barrita"></span><span class="pr-rotulo" style="font-size:13px;color:var(--p-oliva);">Tu barrio hoy</span></span>
+                      <p style="font-size:16px;line-height:1.4;">Mercado abierto hasta las 14:00 · Hoy hay mercadillo en la plaza</p>
+                      <span style="display:flex;gap:16px;"><span class="pr-meta"><svg><use href="#i-clock"/></svg>Ritmo de mañana</span><span class="pr-meta"><svg><use href="#i-store"/></svg>Plaza de Carabanchel</span></span>
+                    </div>
+
+                    <div style="display:grid;gap:8px;">
+                      <div class="pr-fila" style="padding:0 4px;"><span class="pr-h2">Cerca de ti</span><span class="pr-mini">Paseo matinal</span></div>
+                      <button class="pr-tarjeta pr-enlace-tarjeta" type="button" data-ir="ficha" style="overflow:hidden;">
+                        <div class="pr-foto pr-imagen-card">
+                          <img src="img/bar.webp" alt="Interior de Café Athenea">
+                          <span class="pr-pill pr-pill--melocoton" style="position:absolute;top:12px;right:12px;"><svg><use href="#i-walk"/></svg>A 4 min andando</span>
+                        </div>
+                        <div class="pr-pad" style="display:grid;gap:8px;">
+                          <div class="pr-fila"><span class="pr-h3">Café Athenea</span><span class="pr-pill pr-pill--oliva">Cafetería de barrio</span></div>
+                          <p class="pr-texto">Un café de barrio donde los vecinos leen el periódico por la mañana.</p>
+                          <span class="pr-meta" style="color:var(--p-txt3);"><svg><use href="#i-pin"/></svg>Calle del General Ricardos, 82</span>
+                        </div>
+                      </button>
+                    </div>
+
+                    <div style="display:grid;gap:8px;">
+                      <div class="pr-fila" style="padding:0 4px;"><span class="pr-h2">Sugerencia del día</span><span class="pr-mini">Espacio de calma</span></div>
+                      <div class="pr-tarjeta pr-pad" style="display:grid;gap:8px;">
+                        <div class="pr-fila" style="align-items:flex-start;">
+                          <div>
+                            <p class="pr-rotulo" style="color:var(--p-oxido);">Librería independiente</p>
+                            <p style="font-size:18px;font-weight:700;line-height:1.3;">Librería El Rincón de Oporto</p>
+                          </div>
+                          <button class="pr-circulo" type="button" data-guardar="rincon-oporto" aria-pressed="false" aria-label="Guardar Librería El Rincón de Oporto"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <p class="pr-texto">Especializada en novela gráfica e historia vecinal de Madrid sur. Trato pausado.</p>
+                        <div class="pr-fila" style="padding-top:8px;">
+                          <span class="pr-meta"><svg><use href="#i-walk"/></svg>A 7 min andando</span>
+                          <button class="pr-boton pr-boton--suave" type="button" data-guardar="rincon-oporto" aria-pressed="false"><svg><use href="#i-bookmark-plus"/></svg><span data-etiqueta-guardar>Guardar</span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 3 · EXPLORAR ============ -->
+                <div class="pr-pantalla" data-pantalla="explorar" data-tab="explorar">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:16px;">
+                    <div class="pr-busqueda"><svg><use href="#i-search"/></svg><span>Busca un lugar o un plan</span><svg><use href="#i-mic"/></svg></div>
+
+                    <div style="display:grid;gap:8px;">
+                      <div class="pr-carrusel pr-chips" data-grupo="intencion" data-modo="uno" style="flex-wrap:nowrap;">
+                        <button class="pr-chip" type="button" aria-pressed="false"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para desconectar</button>
+                        <button class="pr-chip" type="button" aria-pressed="true"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para ir sin prisa</button>
+                        <button class="pr-chip" type="button" aria-pressed="false"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para redescubrir tu barrio</button>
+                        <button class="pr-chip" type="button" aria-pressed="false"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para quedar cerca</button>
+                        <button class="pr-chip" type="button" aria-pressed="false"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para un plan cotidiano</button>
+                        <button class="pr-chip" type="button" aria-pressed="false"><svg class="pr-chip__check"><use href="#i-check"/></svg>Para sentir Madrid más tuya</button>
+                      </div>
+                      <div class="pr-chips" data-grupo="filtros" data-modo="varios" style="gap:6px;">
+                        <button class="pr-filtro" type="button" aria-pressed="true"><svg><use href="#i-nav"/></svg>Cerca de mí</button>
+                        <button class="pr-filtro" type="button" aria-pressed="true"><svg><use href="#i-tree"/></svg>Tranquilo</button>
+                        <button class="pr-filtro" type="button" aria-pressed="false"><svg><use href="#i-scroll"/></svg>Con historia</button>
+                      </div>
+                    </div>
+
+                    <div class="pr-mapa">
+                      <span class="pr-circulo"><svg><use href="#i-map"/></svg></span>
+                      <p class="pr-mapa__texto">Ver en el mapa<span>Carabanchel · 4 remansos seleccionados</span></p>
+                      <svg style="font-size:18px;"><use href="#i-down"/></svg>
+                    </div>
+
+                    <div class="pr-fila" style="align-items:flex-end;">
+                      <div><p class="pr-h2" style="font-size:20px;">Rincones afines hoy</p><p class="pr-mini" style="font-weight:500;">Ponderados por sosiego y cercanía</p></div>
+                      <span class="pr-meta" style="color:var(--p-txt);"><svg><use href="#i-sliders"/></svg>Filtro suave</span>
+                    </div>
+
+                    <div style="display:grid;gap:16px;">
+                      <article class="pr-tarjeta pr-lugar">
+                        <div class="pr-lugar__top">
+                          <button class="pr-foto pr-lugar__img" type="button" data-ir="ficha" aria-label="Ver ficha de Café Athenea"><img src="img/bar.webp" alt=""></button>
+                          <button type="button" data-ir="ficha" style="text-align:left;min-width:0;">
+                            <p class="pr-lugar__nombre">Café Athenea</p>
+                            <p class="pr-mini" style="font-size:12px;">Carabanchel · A 4 min andando</p>
+                            <span class="pr-afinidad"><svg><use href="#i-tree"/></svg>Encaja contigo: tranquilo y a 4 min</span>
+                          </button>
+                          <button class="pr-marcador" type="button" data-guardar="athenea" aria-pressed="false" aria-label="Guardar Café Athenea"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <p class="pr-lugar__desc">Café reposado con ventanales de madera abierta, libros compartidos y música de fondo suave.</p>
+                      </article>
+
+                      <article class="pr-tarjeta pr-lugar">
+                        <div class="pr-lugar__top">
+                          <span class="pr-foto pr-lugar__img"><img src="img/mercado.webp" alt=""></span>
+                          <div style="min-width:0;">
+                            <p class="pr-lugar__nombre">Panadería Masa Madre</p>
+                            <p class="pr-mini" style="font-size:12px;">Carabanchel · A 6 min andando</p>
+                            <span class="pr-afinidad"><svg><use href="#i-store"/></svg>Encaja contigo: obrador propio desde 1962</span>
+                          </div>
+                          <button class="pr-marcador" type="button" data-guardar="panaderia" aria-pressed="false" aria-label="Guardar panadería"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <p class="pr-lugar__desc">Hogazas de fermentación lenta horneadas al alba. Trato familiar donde todavía se reserva el pan de siempre.</p>
+                      </article>
+
+                      <article class="pr-tarjeta pr-lugar">
+                        <div class="pr-lugar__top">
+                          <span class="pr-foto pr-lugar__img"><img src="img/plaza.webp" alt=""></span>
+                          <div style="min-width:0;">
+                            <p class="pr-lugar__nombre">Plaza de la Palmera</p>
+                            <p class="pr-mini" style="font-size:12px;">Carabanchel · A 8 min andando</p>
+                            <span class="pr-afinidad"><svg><use href="#i-tree"/></svg>Encaja contigo: bancos a la sombra y silencio</span>
+                          </div>
+                          <button class="pr-marcador" type="button" data-guardar="palmera" aria-pressed="false" aria-label="Guardar Plaza de la Palmera"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <p class="pr-lugar__desc">Un rincón resguardado del tráfico urbano. Ideal a media tarde cuando baja el sol y solo se oyen los pájaros.</p>
+                      </article>
+
+                      <article class="pr-tarjeta pr-lugar">
+                        <div class="pr-lugar__top">
+                          <span class="pr-foto pr-lugar__img"><img src="img/kiosko.webp" alt=""></span>
+                          <div style="min-width:0;">
+                            <p class="pr-lugar__nombre">Taller y Encuadernación</p>
+                            <p class="pr-mini" style="font-size:12px;">San Isidro · A 11 min andando</p>
+                            <span class="pr-afinidad"><svg><use href="#i-book"/></svg>Encaja contigo: oficio tradicional de barrio</span>
+                          </div>
+                          <button class="pr-marcador" type="button" data-guardar="taller" aria-pressed="false" aria-label="Guardar taller"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <p class="pr-lugar__desc">Prensa antigua, papeles al engrudo y encuadernación manual que preserva el pulso del oficio.</p>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 4 · FICHA ============ -->
+                <div class="pr-pantalla pr-pantalla--sin-tabs" data-pantalla="ficha" data-tab="">
+                  <div class="pr-cab">
+                    <button class="pr-cab__titulo" type="button" data-volver><svg><use href="#i-arrow-left"/></svg>Detalle del rincón</button>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:16px;">
+                    <div class="pr-fila">
+                      <button class="pr-meta" type="button" data-volver style="font-size:14px;color:var(--p-granate-osc);gap:2px;"><svg style="font-size:18px;"><use href="#i-left"/></svg>Volver</button>
+                      <button class="pr-circulo" type="button" data-guardar="athenea" aria-pressed="false" aria-label="Guardar Café Athenea" style="background:var(--app-blanco);color:var(--p-txt);"><svg><use href="#i-bookmark"/></svg></button>
+                    </div>
+
+                    <div class="pr-foto pr-ficha-img">
+                      <img src="img/bar.webp" alt="Terraza de Café Athenea">
+                      <span class="pr-pill pr-pill--blanca"><span class="pr-punto"></span>Rincón sereno matinal</span>
+                    </div>
+
+                    <div class="pr-tarjeta pr-pad" style="display:grid;gap:4px;">
+                      <div class="pr-fila"><span class="pr-h1" style="font-size:26px;">Café Athenea</span><span class="pr-pill pr-pill--melocoton" style="background:var(--app-fbe3d6);"><svg><use href="#i-walk"/></svg>A 4 min</span></div>
+                      <p class="pr-texto">Cafetería · Carabanchel</p>
+                      <div class="pr-fila" style="margin-top:12px;">
+                        <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;"><span class="pr-punto"></span>Abierto hoy hasta las 20:30</span>
+                        <span class="pr-mini" style="color:var(--p-txt);">Sin prisas</span>
+                      </div>
+                    </div>
+
+                    <div class="pr-contexto">
+                      <p class="pr-contexto__titulo"><svg><use href="#i-heart"/></svg>Por qué encaja contigo</p>
+                      <p class="pr-texto" style="margin-top:6px;color:var(--p-txt);">Buscas sitios tranquilos para empezar el día. Aquí se desayuna sin prisa y casi todos son del barrio.</p>
+                      <div class="pr-papel">
+                        <p class="pr-papel__titulo"><svg><use href="#i-home"/></svg>Su papel en el barrio</p>
+                        <p class="pr-texto" style="margin-top:4px;">Abierto desde 1978, es punto de encuentro de vecinos mayores y de quien trabaja cerca. Pepe y Elena mantienen el café de puchero tradicional.</p>
+                      </div>
+                    </div>
+
+                    <div style="display:grid;gap:8px;">
+                      <div class="pr-fila" style="padding:4px 4px 2px;"><span class="pr-rotulo" style="color:var(--p-txt);">Detalles arquitectónicos y de entorno</span><svg style="color:var(--p-txt2);"><use href="#i-down"/></svg></div>
+                      <div class="pr-acordeon"><svg><use href="#i-clock"/></svg><span>Horarios de apertura</span><svg><use href="#i-down"/></svg></div>
+                      <div class="pr-acordeon"><svg><use href="#i-scroll"/></svg><span>Historia del local</span><svg><use href="#i-down"/></svg></div>
+                      <div class="pr-acordeon"><svg><use href="#i-compass"/></svg><span>Qué hay alrededor</span><svg><use href="#i-down"/></svg></div>
+                    </div>
+                  </div>
+
+                  <div class="pr-barra-accion">
+                    <div class="pr-barra-accion__botones">
+                      <button class="pr-boton pr-boton--principal" type="button" data-guardar="athenea" aria-pressed="false"><svg><use href="#i-bookmark-plus"/></svg><span data-etiqueta-guardar data-texto-no="Guardar en mis lugares" data-texto-si="Guardado en mis lugares">Guardar en mis lugares</span></button>
+                      <span class="pr-boton pr-boton--blanco"><svg><use href="#i-route"/></svg>Cómo llegar</span>
+                    </div>
+                    <p class="pr-barra-accion__nota"><svg><use href="#i-lock"/></svg>Tus guardados son privados. Nadie más los ve.</p>
+                  </div>
+                </div>
+
+                <!-- ============ 5 · MI BARRIO ============ -->
+                <div class="pr-pantalla" data-pantalla="barrio" data-tab="barrio">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:18px;">
+                    <div class="pr-foto pr-barrio-img">
+                      <img src="img/calle.webp" alt="Balcones de Carabanchel">
+                      <span class="pr-pill pr-pill--blanca" style="top:10px;left:10px;letter-spacing:.05em;"><span class="pr-punto" style="background:var(--p-txt);"></span>DISTRITO 11 · SUROESTE</span>
+                      <span class="pr-barrio-img__pie"><span>Ritmo vecinal pausado</span><span>Madrid Sur</span></span>
+                    </div>
+
+                    <div style="display:grid;gap:6px;">
+                      <div class="pr-fila"><span class="pr-h1" style="font-size:26px;">Carabanchel</span><span class="pr-circulo" style="width:30px;height:30px;background:var(--app-blanco);color:var(--p-txt);"><svg><use href="#i-info"/></svg></span></div>
+                      <p class="pr-texto">Un barrio de oficio, plazas vivas y ritmo propio.</p>
+                      <span style="display:flex;gap:14px;"><span class="pr-meta" style="color:var(--p-txt);"><svg><use href="#i-store"/></svg>Comercio tradicional</span><span class="pr-meta" style="color:var(--p-txt);"><svg style="color:var(--p-oxido)"><use href="#i-users"/></svg>Vida comunitaria</span></span>
+                    </div>
+
+                    <div class="pr-segmentos" data-grupo="barrio-seg" data-modo="uno">
+                      <button type="button" aria-pressed="false">Lugares</button>
+                      <button type="button" aria-pressed="true">Historias</button>
+                      <button type="button" aria-pressed="false">Comunidad</button>
+                    </div>
+
+                    <div class="pr-fila"><span class="pr-seccion-titulo">Crónicas de la acera</span><span class="pr-mini" style="font-weight:500;">3 relatos</span></div>
+
+                    <article class="pr-tarjeta pr-relato">
+                      <div class="pr-foto pr-relato__img"><img src="img/mercado.webp" alt=""><span class="pr-pill"><svg><use href="#i-book"/></svg>3 min de lectura</span></div>
+                      <div class="pr-pad" style="display:grid;gap:6px;">
+                        <p class="pr-relato__cat">MEMORIA DE BARRIO <span>Calle de la Oca</span></p>
+                        <p style="font-size:19px;font-weight:700;line-height:1.3;">El mercado que resiste desde 1941</p>
+                        <p class="pr-texto">Tres generaciones de pescaderos y carniceros que conocen por su nombre a cada vecino que entra por la puerta.</p>
+                        <div class="pr-relato__autor"><span class="pr-mini" style="color:var(--p-txt);display:flex;align-items:center;"><span class="pr-inicial">M</span>Manuel G. · Cronista local</span><span class="pr-leer">Leer <svg><use href="#i-arrow-right"/></svg></span></div>
+                      </div>
+                    </article>
+
+                    <article class="pr-tarjeta pr-relato">
+                      <div class="pr-foto pr-relato__img"><img src="img/calle.webp" alt=""><span class="pr-pill"><svg><use href="#i-book"/></svg>3 min de lectura</span></div>
+                      <div class="pr-pad" style="display:grid;gap:6px;">
+                        <p class="pr-relato__cat">ARQUITECTURA COTIDIANA <span>General Ricardos</span></p>
+                        <p style="font-size:19px;font-weight:700;line-height:1.3;">Las persianas verdes de la calle General Ricardos</p>
+                        <p class="pr-texto">La historia tras el color reglamentario que protegió del calor castellano a los primeros bloques obreros del barrio.</p>
+                        <div class="pr-relato__autor"><span class="pr-mini" style="color:var(--p-txt);display:flex;align-items:center;"><span class="pr-inicial">C</span>Clara V. · Arquitecta de barrio</span><span class="pr-leer">Leer <svg><use href="#i-arrow-right"/></svg></span></div>
+                      </div>
+                    </article>
+
+                    <article class="pr-tarjeta pr-relato">
+                      <div class="pr-foto pr-relato__img"><img src="img/plaza.webp" alt=""><span class="pr-pill"><svg><use href="#i-book"/></svg>3 min de lectura</span></div>
+                      <div class="pr-pad" style="display:grid;gap:6px;">
+                        <p class="pr-relato__cat">TRANSFORMACIÓN URBANA <span>Plaza de San Vicente de Paúl</span></p>
+                        <p style="font-size:19px;font-weight:700;line-height:1.3;">Cómo cambió la plaza en diez años</p>
+                        <p class="pr-texto">De rotonda con coches a espacio donde los niños juegan a la pelota y los mayores toman el sol de invierno.</p>
+                        <div class="pr-relato__autor"><span class="pr-mini" style="color:var(--p-txt);display:flex;align-items:center;"><span class="pr-inicial">R</span>Rafa S. · Vecino desde 1978</span><span class="pr-leer">Leer <svg><use href="#i-arrow-right"/></svg></span></div>
+                      </div>
+                    </article>
+
+                    <div class="pr-invitacion">
+                      <svg><use href="#i-book"/></svg>
+                      <p style="font-size:14px;font-weight:600;">¿Tienes una historia de Carabanchel?</p>
+                      <p class="pr-texto">Las crónicas de barrio las escriben sus propios vecinos. Acércate a la asociación o comparte tu recuerdo.</p>
+                      <span class="pr-boton" style="margin-top:4px;padding:8px 18px;background:var(--app-blanco);font-size:13px;font-weight:600;color:var(--p-txt);"><svg style="color:var(--p-oxido)"><use href="#i-pen"/></svg>Proponer un relato vecinal</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 6 · MOMENTOS ============ -->
+                <div class="pr-pantalla" data-pantalla="momentos" data-tab="momentos">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:18px;">
+                    <div style="display:grid;gap:8px;justify-items:start;">
+                      <span class="pr-pill" style="font-size:10px;letter-spacing:.04em;color:var(--p-txt);"><svg><use href="#i-hourglass"/></svg>EL RITMO DEL BARRIO</span>
+                      <p class="pr-h1" style="font-size:28px;">¿Cuándo sales?</p>
+                      <p class="pr-texto">Propuestas pausadas pensadas para el ritmo de cada hora.</p>
+                    </div>
+
+                    <article class="pr-tarjeta pr-momento">
+                      <div class="pr-momento__cab">
+                        <span class="pr-foto pr-momento__thumb"><img src="img/plaza.webp" alt=""></span>
+                        <div><p class="pr-momento__nombre"><svg><use href="#i-sun"/></svg>Mañana</p><p class="pr-momento__hora">08:00 - 14:00</p></div>
+                        <span class="pr-chevron"><svg><use href="#i-down"/></svg></span>
+                      </div>
+                      <p class="pr-texto" style="margin-top:14px;">Olor a café recién molido, mercados abiertos y plazas con sol suave.</p>
+                    </article>
+
+                    <article class="pr-tarjeta pr-momento">
+                      <div class="pr-fila">
+                        <p class="pr-momento__nombre" style="color:var(--p-granate-osc);"><svg><use href="#i-sunset"/></svg>Tarde <span class="pr-momento__hora" style="font-weight:400;">· 16:00 - 20:30</span></p>
+                        <span class="pr-activo">Ahora activo</span>
+                      </div>
+                      <div class="pr-foto pr-tarde-img"><img src="img/calle.webp" alt=""><span>Sol bajo de poniente</span></div>
+                      <p class="pr-texto" style="margin-top:12px;">Horas de paseo sin rumbo, tertulias en terrazas a la sombra y librerías vacías.</p>
+                      <div style="width:40px;height:2px;margin:14px 0;background:var(--app-c9b9a6);"></div>
+                      <div class="pr-fila" style="align-items:flex-start;margin-bottom:10px;">
+                        <p class="pr-rotulo" style="font-size:12px;color:var(--p-txt);">Sugerencias para esta tarde cerca de ti</p>
+                        <span class="pr-mini" style="font-weight:500;white-space:nowrap;">Radio de 10 min</span>
+                      </div>
+                      <div style="display:grid;gap:10px;">
+                        <div class="pr-sugerencia">
+                          <span class="pr-circulo"><svg><use href="#i-tree"/></svg></span>
+                          <div style="min-width:0;"><p class="pr-sugerencia__nombre">Plaza de San Vicente de Paúl</p><p class="pr-sugerencia__desc">Bancos a la sombra y fuente fresca</p><p class="pr-meta" style="color:var(--p-txt);"><svg><use href="#i-walk"/></svg>A 5 min andando</p></div>
+                          <button class="pr-marcador" type="button" data-guardar="san-vicente" aria-pressed="false" aria-label="Guardar plaza"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <div class="pr-sugerencia">
+                          <span class="pr-circulo"><svg><use href="#i-book"/></svg></span>
+                          <div style="min-width:0;"><p class="pr-sugerencia__nombre">Librería Libros y Café Oporto</p><p class="pr-sugerencia__desc">Tertulia tranquila y catálogo independiente</p><p class="pr-meta" style="color:var(--p-txt);"><svg><use href="#i-walk"/></svg>A 7 min andando</p></div>
+                          <button class="pr-marcador" type="button" data-guardar="libros-cafe" aria-pressed="false" aria-label="Guardar librería"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                        <div class="pr-sugerencia">
+                          <span class="pr-circulo"><svg><use href="#i-coffee"/></svg></span>
+                          <div style="min-width:0;"><p class="pr-sugerencia__nombre">Terraza Bar Manolo</p><p class="pr-sugerencia__desc">Sombra de plátanos y vermú casero</p><p class="pr-meta" style="color:var(--p-txt);"><svg><use href="#i-walk"/></svg>A 9 min andando</p></div>
+                          <button class="pr-marcador" type="button" data-guardar="manolo" aria-pressed="false" aria-label="Guardar terraza"><svg><use href="#i-bookmark"/></svg></button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="pr-tarjeta pr-momento">
+                      <div class="pr-momento__cab">
+                        <span class="pr-foto pr-momento__thumb"><img src="img/bar.webp" alt=""></span>
+                        <div><p class="pr-momento__nombre"><svg><use href="#i-moon"/></svg>Noche</p><p class="pr-momento__hora">20:30 - 00:00</p></div>
+                        <span class="pr-chevron"><svg><use href="#i-down"/></svg></span>
+                      </div>
+                      <p class="pr-texto" style="margin-top:14px;">Conversaciones serenas, tabernas de barrio y calles en silencio.</p>
+                    </article>
+
+                    <div class="pr-nota" style="font-size:12px;align-items:center;">
+                      <svg style="color:var(--p-oliva);"><use href="#i-sunset"/></svg>
+                      <p>Sincronizado con la caída del sol en Madrid (ocaso estimado: 20:18 h). Disfruta sin prisas.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 7 · GUARDADOS ============ -->
+                <div class="pr-pantalla" data-pantalla="guardados" data-tab="guardados">
+                  <div class="pr-cab">
+                    <span class="pr-logo"><svg><use href="#i-pin"/></svg><span>MADRID<br>HABITADA</span></span>
+                    <button class="pr-avatar" type="button" data-ir="perfil" aria-label="Perfil"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></button>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:20px;">
+                    <div style="display:grid;gap:6px;">
+                      <div class="pr-fila" style="align-items:flex-start;">
+                        <p class="pr-h1" style="font-size:24px;">Tu memoria de la ciudad</p>
+                        <span class="pr-boton pr-boton--suave" style="white-space:nowrap;"><svg><use href="#i-plus"/></svg>Nueva lista</span>
+                      </div>
+                      <p class="pr-meta" style="font-size:14px;font-weight:500;color:var(--p-oxido);"><svg><use href="#i-lock"/></svg>Solo tú ves lo que guardas.</p>
+                    </div>
+
+                    <div class="pr-chips" data-grupo="guardados-seg" data-modo="uno">
+                      <button class="pr-chip" type="button" aria-pressed="true" style="font-size:14px;padding:7px 16px;">Lugares</button>
+                      <button class="pr-chip" type="button" aria-pressed="false" style="font-size:14px;padding:7px 16px;background:var(--app-blanco);">Historias</button>
+                      <button class="pr-chip" type="button" aria-pressed="false" style="font-size:14px;padding:7px 16px;background:var(--app-blanco);">Recorridos</button>
+                    </div>
+
+                    <article class="pr-tarjeta" style="padding:20px;">
+                      <div class="pr-mosaico">
+                        <span class="pr-foto"><img src="img/bar.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/calle.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/kiosko.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/mercado.webp" alt=""></span>
+                      </div>
+                      <div class="pr-fila"><p class="pr-lista__titulo">Mis sitios de siempre <span>(<span data-contador>8</span>)</span></p><svg style="color:var(--p-txt2);margin-top:16px;"><use href="#i-more"/></svg></div>
+                      <p class="pr-texto" style="margin-top:4px;">Los que no fallan un martes cualquiera.</p>
+                      <p class="pr-lista__zona"><svg><use href="#i-pin"/></svg>CARABANCHEL Y CHAMBERÍ</p>
+                    </article>
+
+                    <article class="pr-tarjeta" style="padding:20px;">
+                      <div class="pr-mosaico pr-mosaico--grande">
+                        <span class="pr-foto"><img src="img/plaza.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/kiosko.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/bar.webp" alt=""></span>
+                      </div>
+                      <div class="pr-fila"><p class="pr-lista__titulo">Para ir sin prisa <span>(5)</span></p><svg style="color:var(--p-txt2);margin-top:16px;"><use href="#i-more"/></svg></div>
+                      <p class="pr-texto" style="margin-top:4px;">Bancos con sombra, cafés con libros y plazas silenciosas.</p>
+                      <p class="pr-lista__zona"><svg><use href="#i-pin"/></svg>CARABANCHEL</p>
+                    </article>
+
+                    <article class="pr-tarjeta" style="padding:20px;">
+                      <div class="pr-mosaico">
+                        <span class="pr-foto"><img src="img/mercado.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/bar.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/plaza.webp" alt=""></span>
+                        <span class="pr-foto"><img src="img/calle.webp" alt=""></span>
+                      </div>
+                      <div class="pr-fila"><p class="pr-lista__titulo">Cuando venga mi madre <span>(3)</span></p><svg style="color:var(--p-txt2);margin-top:16px;"><use href="#i-more"/></svg></div>
+                      <p class="pr-texto" style="margin-top:4px;">Comida casera, sin música alta y con mesas amplias.</p>
+                      <p class="pr-lista__zona"><svg><use href="#i-pin"/></svg>OPORTO Y ALUCHE</p>
+                    </article>
+
+                    <div class="pr-nota" style="align-items:center;">
+                      <span class="pr-circulo" style="width:36px;height:36px;flex-shrink:0;color:var(--p-txt);"><svg><use href="#i-shield-check"/></svg></span>
+                      <p>Tus listas y notas son 100% locales y privadas. No compartimos tus rincones favoritos.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============ 8 · PERFIL ============ -->
+                <div class="pr-pantalla pr-pantalla--sin-tabs" data-pantalla="perfil" data-tab="">
+                  <div class="pr-cab">
+                    <button class="pr-cab__titulo" type="button" data-volver><svg><use href="#i-arrow-left"/></svg>Perfil</button>
+                    <span class="pr-avatar"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt=""></span></span>
+                  </div>
+                  <div class="pr-cuerpo" style="gap:18px;">
+                    <div class="pr-fila"><p class="pr-h2" style="font-size:20px;">Ajustes personales</p><span class="pr-circulo" style="width:36px;height:36px;color:var(--p-txt);"><svg><use href="#i-settings"/></svg></span></div>
+
+                    <div class="pr-tarjeta" style="display:flex;align-items:center;gap:18px;padding:18px;">
+                      <span class="pr-perfil-foto"><span class="pr-foto"><img src="img/claudia-erustes.webp" alt="Claudia"></span><span class="pr-perfil-foto__badge"><svg><use href="#i-pin"/></svg></span></span>
+                      <div style="display:grid;gap:4px;justify-items:start;">
+                        <p style="font-size:20px;font-weight:700;">Claudia</p>
+                        <span class="pr-pill" style="color:var(--p-txt);"><svg style="color:var(--p-oxido)"><use href="#i-pin"/></svg>Barrio habitual: <span data-barrio-texto>Carabanchel</span></span>
+                      </div>
+                    </div>
+
+                    <div class="pr-tarjeta" style="display:grid;gap:8px;padding:18px;">
+                      <div class="pr-fila"><p class="pr-ajuste__titulo"><svg><use href="#i-sliders"/></svg>Mis preferencias</p><span class="pr-mini" style="font-size:13px;font-weight:500;color:var(--p-granate-osc);">Editar preferencias</span></div>
+                      <p class="pr-texto">Matices con los que exploras las calles y plazuelas.</p>
+                      <div class="pr-chips" style="gap:6px;">
+                        <span class="pr-chip" style="background:var(--p-oliva-pill);color:var(--app-blanco);padding:4px 12px;"><svg><use href="#i-check"/></svg>Tranquilo</span>
+                        <span class="pr-chip" style="background:var(--p-granate-osc);color:var(--app-blanco);padding:4px 12px;"><svg><use href="#i-check"/></svg>Con historia</span>
+                        <span class="pr-chip" style="background:var(--p-oliva-pill);color:var(--app-blanco);padding:4px 12px;"><svg><use href="#i-check"/></svg>Para ir andando</span>
+                      </div>
+                    </div>
+
+                    <div class="pr-tarjeta" style="display:grid;gap:8px;padding:18px;">
+                      <p class="pr-ajuste__titulo"><svg><use href="#i-compass"/></svg>Nivel de acompañamiento</p>
+                      <p class="pr-texto">Define cómo y cuánto te sugiere la app.</p>
+                      <div class="pr-segmentos pr-segmentos--cuadrado" data-grupo="acompanamiento" data-modo="uno" style="margin-top:6px;">
+                        <button type="button" aria-pressed="true">Discreto</button>
+                        <button type="button" aria-pressed="false">Equilibrado</button>
+                        <button type="button" aria-pressed="false">Guiado</button>
+                      </div>
+                      <p class="pr-meta" style="align-items:flex-start;font-weight:500;color:var(--p-txt);"><svg style="margin-top:2px;"><use href="#i-info"/></svg>Solo recibes sugerencias cuando abres la app. Sin alertas intrusivas.</p>
+                    </div>
+
+                    <div class="pr-tarjeta" style="display:grid;gap:12px;padding:18px;">
+                      <p class="pr-ajuste__titulo"><svg><use href="#i-bell"/></svg>Notificaciones</p>
+                      <div class="pr-ajuste-fila"><strong>Una recomendación a la semana, como máximo</strong><button class="pr-interruptor" type="button" role="switch" aria-checked="true" aria-label="Una recomendación a la semana"></button></div>
+                    </div>
+
+                    <div class="pr-tarjeta" style="display:grid;gap:14px;padding:18px;">
+                      <p class="pr-ajuste__titulo"><svg><use href="#i-shield"/></svg>Privacidad</p>
+                      <div class="pr-ajuste-fila"><div><strong>Guardados privados <svg style="font-size:11px;vertical-align:-1px;"><use href="#i-lock"/></svg></strong><span>Siempre activo por diseño</span></div><button class="pr-interruptor" type="button" role="switch" aria-checked="true" disabled aria-label="Guardados privados, siempre activo"></button></div>
+                      <div style="height:1px;background:var(--app-linea-granate);"></div>
+                      <div class="pr-ajuste-fila"><div><strong>Usar mi ubicación solo mientras uso la app</strong><span style="font-size:13px;">Sin rastreo de fondo ni creación de rutas históricas.</span></div><button class="pr-interruptor" type="button" role="switch" aria-checked="true" aria-label="Usar mi ubicación solo mientras uso la app"></button></div>
+                    </div>
+
+                    <p class="pr-meta" style="justify-content:center;font-weight:500;color:var(--p-txt);"><svg><use href="#i-tree"/></svg>Madrid Habitada no usa rankings ni vende tus datos.</p>
+                  </div>
+                </div>
+
+                <!-- Barra de pestañas -->
+                <nav class="pr-tabs" id="prTabs" aria-label="Navegación del prototipo">
+                  <button class="pr-tab" type="button" data-ir="inicio" data-tab-id="inicio"><svg><use href="#i-home"/></svg>Inicio</button>
+                  <button class="pr-tab" type="button" data-ir="barrio" data-tab-id="barrio"><svg><use href="#i-pin"/></svg>Mi barrio</button>
+                  <button class="pr-tab" type="button" data-ir="explorar" data-tab-id="explorar"><svg><use href="#i-compass"/></svg>Explorar</button>
+                  <button class="pr-tab" type="button" data-ir="momentos" data-tab-id="momentos"><svg><use href="#i-clock"/></svg>Momentos</button>
+                  <button class="pr-tab" type="button" data-ir="guardados" data-tab-id="guardados"><svg><use href="#i-bookmark"/></svg>Guardados</button>
+                </nav>
+
+                <div class="pr-aviso" id="prAviso" role="status" aria-live="polite" hidden><svg><use href="#i-lock"/></svg><span>Guardado en tus lugares, en privado</span></div>
+              </div>
+            </div>
+            <p class="nota proto__pista">Toca la tarjeta de Café Athenea, guarda lugares con el marcador o cambia de pestaña.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · Crecimiento -->
+      <section class="capitulo encarte" id="growth" aria-labelledby="crece-t">
+        <header class="capitulo__cabecera">
+          <h2 id="crece-t">Crecer por&nbsp;conexión, no&nbsp;por&nbsp;tráfico</h2>
+          <p class="capitulo__entradilla">El&nbsp;reto es&nbsp;conseguir los&nbsp;primeros usuarios sin&nbsp;traicionar los&nbsp;valores del&nbsp;producto. Todas las&nbsp;cifras de&nbsp;este capítulo son objetivos propuestos.</p>
+        </header>
+
+        <div class="rcs">
+          <div class="rcs__principal">
+            <h3 class="rcs__sigla">RCS</h3>
+            <p class="rcs__nombre">Recomendaciones Conectadas Semanales</p>
+            <p>Personas que cada semana guardan un lugar que sienten suyo o empiezan una ruta cotidiana, valorando la recomendación con un 4 sobre 5 o más.</p>
+          </div>
+          <dl class="rcs__contraste">
+            <div><dt>Lo que no mide</dt><dd>Descargas ni tiempo de pantalla: cifras que lucen mucho pero no dicen nada del valor real.</dd></div>
+            <div><dt>Lo que sí mide</dt><dd>Que alguien sienta la recomendación como propia. Solo así sube el indicador.</dd></div>
+          </dl>
+        </div>
+
+        <h3 class="encarte__sub">Seis etapas, con&nbsp;un&nbsp;objetivo cada una</h3>
+        <ol class="embudo">
+          <li class="etapa" style="--w: 100%; --bg: var(--embudo-1);">
+            <span class="etapa__num" aria-hidden="true">1</span>
+            <div><span class="etapa__nombre">Adquisición</span><p class="etapa__pregunta">¿Descubre la&nbsp;app?</p></div>
+            <p class="etapa__medida">Visitas cualificadas y cuántas personas piden probarla.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>8 de cada 100 piden acceso, con coste casi nulo</p>
+          </li>
+          <li class="etapa" style="--w: 94%; --bg: var(--embudo-2);">
+            <span class="etapa__num" aria-hidden="true">2</span>
+            <div><span class="etapa__nombre">Activación</span><p class="etapa__pregunta">¿La&nbsp;prueba?</p></div>
+            <p class="etapa__medida">Cuántas llegan a su primera recomendación y cuánto tardan.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>6 de cada 10, en menos de 3 minutos</p>
+          </li>
+          <li class="etapa" style="--w: 88%; --bg: var(--embudo-3);">
+            <span class="etapa__num" aria-hidden="true">3</span>
+            <div><span class="etapa__nombre">Conversión</span><p class="etapa__pregunta">¿Conecta con&nbsp;un&nbsp;lugar?</p></div>
+            <p class="etapa__medida">Cuántas guardan un lugar afín o inician una ruta.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>6 de cada 10, con afinidad de 4/5 o más</p>
+          </li>
+          <li class="etapa" style="--w: 82%; --bg: var(--embudo-4);">
+            <span class="etapa__num" aria-hidden="true">4</span>
+            <div><span class="etapa__nombre">Retención</span><p class="etapa__pregunta">¿Vuelve?</p></div>
+            <p class="etapa__medida">Retorno a 7 y a 30 días, y acciones de conexión por usuario.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>1 de cada 4 vuelve la primera semana</p>
+          </li>
+          <li class="etapa" style="--w: 76%; --bg: var(--embudo-5);">
+            <span class="etapa__num" aria-hidden="true">5</span>
+            <div><span class="etapa__nombre">Recomendación</span><p class="etapa__pregunta">¿Invita a&nbsp;un&nbsp;vecino?</p></div>
+            <p class="etapa__medida">Invitaciones entre vecinos y cuántas traen un residente activo.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>2 de cada 10 invitan y 1 de cada 4 invitados se queda</p>
+          </li>
+          <li class="etapa" style="--w: 70%; --bg: var(--embudo-6);">
+            <span class="etapa__num" aria-hidden="true">6</span>
+            <div><span class="etapa__nombre">Sostenibilidad</span><p class="etapa__pregunta">¿Se&nbsp;puede&nbsp;sostener?</p></div>
+            <p class="etapa__medida">Disposición a apoyar el proyecto, medida en entrevistas.</p>
+            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>sostenerlo sin dañar la experiencia</p>
+          </li>
+        </ol>
+
+        <h3 class="encarte__sub">Cuatro reglas que&nbsp;ningún experimento puede romper</h3>
+        <ul class="reglas">
+          <li><span class="regla__cifra">4/5</span>Valoración mínima de lo bien que encaja la recomendación</li>
+          <li><span class="regla__cifra">1</span>Comunicación por semana, como máximo</li>
+          <li><span class="regla__cifra">0</span>Rankings turísticos</li>
+          <li><span class="regla__cifra">&lt;60&nbsp;s</span>Hasta la primera&nbsp;sugerencia</li>
+        </ul>
+
+        <h3 class="encarte__sub">Seis semanas para&nbsp;ponerlo en&nbsp;marcha</h3>
+        <p class="nota">Los códigos (A1, B3…) son las pruebas de la tabla ICE, en el desplegable del final del capítulo.</p>
+        <ol class="semanas">
+          <li><span class="semana__cuando">Semana 1</span><h4>Preparación</h4><p>Preparar la medición, definir la muestra y los límites, y publicar esta página.</p><p class="semana__pruebas">Pruebas: A1</p></li>
+          <li><span class="semana__cuando">Semanas 2 y 3</span><h4>Activación y&nbsp;conversión</h4><p>Reducir la fricción de entrada y explicar mejor la afinidad.</p><p class="semana__pruebas">Pruebas: B3, B1 y B2</p></li>
+          <li><span class="semana__cuando">Semana 4</span><h4>Revisión y&nbsp;decisión</h4><p>Si la parte central del recorrido funciona, se amplía; si no, se corrige.</p><p class="semana__pruebas">Lectura de A1, B1, B3 y B2</p></li>
+          <li><span class="semana__cuando">Semana 5</span><h4>Retorno</h4><p>Recomendación semanal discreta y guardados como memoria personal.</p><p class="semana__pruebas">Prueba: C1</p></li>
+          <li><span class="semana__cuando">Semana 6</span><h4>Boca a&nbsp;boca y&nbsp;sostenibilidad</h4><p>Invitaciones entre vecinos, señal de sostenibilidad y documentación de aprendizajes.</p><p class="semana__pruebas">Pruebas: A2 y D1</p></li>
+        </ol>
+
+        <details class="desplegable">
+          <summary>Objetivo SMART, hipótesis y&nbsp;orden de&nbsp;las&nbsp;pruebas</summary>
+          <p class="nota-larga"><strong>Objetivo SMART (4 semanas).</strong> Validar con un mínimo de 40 residentes en Madrid que al menos el 60&nbsp;% encuentra y guarda un lugar afín o inicia una ruta cotidiana en menos de 3 minutos, con una valoración media mínima de 4/5 en claridad, utilidad y afinidad percibida.</p>
+          <ol class="hipotesis">
+            <li><strong>H1.</strong> Si en el primer contacto queda claro que aquí no hay rankings, se registrarán más personas realmente interesadas.</li>
+            <li><strong>H2.</strong> Si se puede empezar a usar la app sin registrarse, más gente llegará a su primera recomendación.</li>
+            <li><strong>H3.</strong> Si cada ficha explica por qué un lugar encaja contigo, más gente lo guardará.</li>
+            <li><strong>H4.</strong> Si se puede guardar un lugar sin registro previo, aumentará la acción principal: guardar.</li>
+            <li><strong>H5.</strong> Si la app envía como mucho una recomendación por semana, más gente volverá a usarla.</li>
+            <li><strong>H6.</strong> Si cada usuario puede invitar a un vecino y crear colecciones privadas, llegarán nuevos residentes por el boca a boca.</li>
+          </ol>
+          <div class="tabla-envoltorio">
+            <table class="tabla tabla--ice">
+              <caption>Pruebas puntuadas del 1 al 10 por impacto, confianza y facilidad (ICE). Se hace primero la que más puntúa.</caption>
+              <thead><tr><th scope="col">Prueba</th><th scope="col">Qué cambia</th><th scope="col">Etapa</th><th scope="col" class="num">ICE</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">B3</th><td>Guardar un lugar sin registrarse antes</td><td>Conversión</td><td class="num">8,3</td></tr>
+                <tr><th scope="row">B1</th><td>Bienvenida progresiva sin registro previo</td><td>Activación</td><td class="num">8,0</td></tr>
+                <tr><th scope="row">A1</th><td>Página de presentación con mensaje diferencial (A/B)</td><td>Adquisición</td><td class="num">8,0</td></tr>
+                <tr><th scope="row">B2</th><td>Fichas que explican la afinidad</td><td>Conversión</td><td class="num">7,7</td></tr>
+                <tr><th scope="row">C1</th><td>Recomendación semanal discreta</td><td>Retención</td><td class="num">7,3</td></tr>
+                <tr><th scope="row">A2</th><td>Invitación entre vecinos y colecciones privadas</td><td>Recomendación</td><td class="num">6,3</td></tr>
+                <tr><th scope="row">D1</th><td>Prueba de sostenibilidad del modelo</td><td>Sostenibilidad</td><td class="num">5,7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- 07 · Aprendizajes -->
+      <section class="capitulo" id="aprendizajes" aria-labelledby="aprende-t">
+        <header class="capitulo__cabecera">
+          <h2 id="aprende-t">Lo&nbsp;que&nbsp;me llevo de&nbsp;este proyecto</h2>
+          <p class="capitulo__entradilla">Empecé diseñando una&nbsp;app para&nbsp;descubrir sitios y&nbsp;acabé replanteándome cosas que&nbsp;hacía en&nbsp;automático.</p>
+        </header>
+        <div class="aprendizajes">
+          <article><h3>Elegir qué medir me costó más&nbsp;que&nbsp;diseñar las&nbsp;pantallas</h3><p>Descargas y tiempo de pantalla premiaban justo lo que el proyecto critica. Llegar a las RCS me llevó muchas vueltas.</p></article>
+          <article><h3>Una&nbsp;lista de&nbsp;categorías también toma partido</h3><p>Cambiar «Comer» por «Para ir sin prisa» parece solo texto, pero cambia cómo miras tu barrio.</p></article>
+          <article><h3>Los&nbsp;principios solo sirven si te obligan a&nbsp;decir que&nbsp;no</h3><p>«Sin rankings» es fácil de escribir. Lo difícil es mantenerlo cuando un «más populares» resolvería la pantalla.</p></article>
+          <article><h3>Diseñar para&nbsp;que&nbsp;la&nbsp;gente cierre la&nbsp;app</h3><p>Aquí el éxito es que encuentres lo que buscas y salgas a la calle. Quité más cosas de las que añadí.</p></article>
+        </div>
+        <p class="cierre-personal">Diseñar para&nbsp;los&nbsp;barrios que&nbsp;nunca salen en&nbsp;las&nbsp;listas de&nbsp;moda ha&nbsp;sido la&nbsp;parte del&nbsp;máster con&nbsp;la&nbsp;que&nbsp;más&nbsp;me he identificado.</p>
+        <details class="desplegable">
+          <summary>Próximos pasos del&nbsp;proyecto</summary>
+          <ul class="lista-simple">
+            <li>Ejecutar las pruebas prioritarias (B3, B1, A1, B2 y C1) sobre el prototipo y esta página.</li>
+            <li>Medir el indicador principal y cuánta gente vuelve a usar la app durante el periodo de pruebas.</li>
+            <li>Completar el sistema de diseño: cómo se comporta cada elemento, comprobarlo y ajustarlo.</li>
+            <li>Mejorar poco a poco la bienvenida y las fichas de cada lugar, según lo aprendido en cada prueba.</li>
+            <li>Reunir en un documento las reglas de crecimiento que funcionan, coherentes con los valores del proyecto.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- 08 · Contacto -->
+      <section class="capitulo contacto" id="contacto" aria-labelledby="contacto-t">
+        <img class="contacto__foto" src="img/claudia-erustes.webp" width="760" height="1013" loading="lazy" alt="Retrato de Claudia Erustes">
+        <div class="contacto__texto">
+          <h2 id="contacto-t">Hablemos de&nbsp;diseño</h2>
+          <p>Soy Claudia Erustes, diseñadora gráfica y multimedia especializada en UX/UI. Madrid Habitada es mi Trabajo Fin de Máster en UX/UI Design por la Universidad Europea.</p>
+          <ul class="contacto__datos">
+            <li><span>Email</span><a href="mailto:claudia.erustesmp@gmail.com">claudia.erustesmp@gmail.com</a></li>
+            <li><span>Teléfono</span><a href="tel:+34615947127">615 947 127</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/claudia-erustes-barba" target="_blank" rel="noopener">claudia-erustes-barba</a></li>
+            <li><span>Memoria</span><a href="memoria-madrid-habitada.pdf" target="_blank" rel="noopener">Memoria del proyecto en PDF</a></li>
+            <!-- Portfolio: activar cuando esté publicado
+            <li><span>Portfolio</span><a href="URL-DEL-PORTFOLIO">Ver el resto de mi trabajo</a></li> -->
+          </ul>
+          <div class="portada__acciones">
+            <a class="boton" href="mailto:claudia.erustesmp@gmail.com">Escríbeme</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div>
+    <p>Madrid Habitada. Trabajo Fin de Máster de Claudia Erustes, Máster en UX/UI Design, Universidad Europea, 2026. Todas las imágenes del proyecto están generadas con IA (Seedream). Tipografía Plus Jakarta Sans. Iconos Lucide.</p>
+    <ul class="pie__indice" aria-label="Accesos directos">
+      <li><a href="#problema">El reto</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#personas">Personas</a></li>
+      <li><a href="#identidad">Identidad</a></li>
+      <li><a href="#validacion">Prueba A/B</a></li>
+    </ul>
+    </div>
+    <a class="enlace" href="#inicio">Volver arriba</a>
+  </footer>
+
+  <script>
+    /* Ruta de capítulos: progreso de lectura y capítulo activo. Sin JavaScript, la ruta funciona como índice. */
+    (function () {
+      'use strict';
+      var ruta = document.querySelector('.ruta');
+      var rotulo = document.querySelector('.ruta__actual');
+      var enlaces = Array.prototype.slice.call(document.querySelectorAll('.ruta__lista a'));
+      var capitulos = enlaces.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var main = document.getElementById('contenido');
+      var pendiente = false;
+
+      function pintar() {
+        var r = main.getBoundingClientRect();
+        var total = r.height - window.innerHeight * 0.5;
+        var avance = total > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.5 - r.top) / total)) : 0;
+        ruta.style.setProperty('--avance', avance.toFixed(3));
+        var activo = capitulos[0];
+        capitulos.forEach(function (c) { if (c.getBoundingClientRect().top < window.innerHeight * 0.4) activo = c; });
+        enlaces.forEach(function (a) {
+          if (activo && a.getAttribute('href') === '#' + activo.id) {
+            a.setAttribute('aria-current', 'location');
+            var nombre = a.querySelector('.ruta__nombre').textContent;
+            if (rotulo && rotulo.textContent !== nombre) rotulo.textContent = nombre;
+          } else a.removeAttribute('aria-current');
+        });
+        pendiente = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!pendiente) { pendiente = true; window.requestAnimationFrame(pintar); }
+      }, { passive: true });
+      window.addEventListener('resize', pintar);
+      pintar();
+    })();
+  </script>
+<script>
+    /* --- Prototipo navegable --- */
+    (function () {
+      'use strict';
+      var movil = document.getElementById('movil');
+      if (!movil) return;
+
+      var pantallas = movil.querySelectorAll('.pr-pantalla');
+      var tabs = document.getElementById('prTabs');
+      var aviso = document.getElementById('prAviso');
+      var lista = document.querySelectorAll('.proto-lista button');
+      var historial = [];
+      var actual = null;
+      var guardados = {};
+      var temporizador;
+      movil.classList.add('js-listo');
+      if (aviso) aviso.hidden = false;
+
+      /* Fotos que no cargan: se deja el color de fondo */
+      movil.querySelectorAll('.pr-foto img').forEach(function (img) {
+        function marcar() { img.classList.add('sin-foto'); }
+        if (img.complete && img.naturalWidth === 0) marcar();
+        img.addEventListener('error', marcar);
+      });
+
+      function ir(id, guardarHistorial) {
+        var destino = movil.querySelector('[data-pantalla="' + id + '"]');
+        if (!destino || id === actual) return;
+        if (guardarHistorial !== false && actual) historial.push(actual);
+
+        pantallas.forEach(function (p) {
+          var activa = p === destino;
+          p.classList.toggle('activa', activa);
+          p.setAttribute('aria-hidden', activa ? 'false' : 'true');
+          if ('inert' in p) p.inert = !activa;
+        });
+        destino.scrollTop = 0;
+        actual = id;
+
+        var tab = destino.getAttribute('data-tab');
+        if (tab) { tabs.removeAttribute('hidden'); } else { tabs.setAttribute('hidden', ''); }
+        tabs.querySelectorAll('.pr-tab').forEach(function (t) {
+          if (t.getAttribute('data-tab-id') === tab) { t.setAttribute('aria-current', 'page'); }
+          else { t.removeAttribute('aria-current'); }
+        });
+
+        lista.forEach(function (b) {
+          if (b.getAttribute('data-ir') === id) { b.setAttribute('aria-current', 'true'); }
+          else { b.removeAttribute('aria-current'); }
+        });
+      }
+
+      function mostrarAviso(texto) {
+        aviso.querySelector('span').textContent = texto;
+        aviso.classList.add('visible');
+        clearTimeout(temporizador);
+        temporizador = setTimeout(function () { aviso.classList.remove('visible'); }, 1800);
+      }
+
+      function actualizarGuardar(lugar) {
+        var si = !!guardados[lugar];
+        movil.querySelectorAll('[data-guardar="' + lugar + '"]').forEach(function (b) {
+          b.setAttribute('aria-pressed', si ? 'true' : 'false');
+          var etiqueta = b.querySelector('[data-etiqueta-guardar]');
+          if (etiqueta) {
+            etiqueta.textContent = si ? (etiqueta.getAttribute('data-texto-si') || 'Guardado') : (etiqueta.getAttribute('data-texto-no') || 'Guardar');
+          }
+        });
+        var total = Object.keys(guardados).filter(function (k) { return guardados[k]; }).length;
+        movil.querySelectorAll('[data-contador]').forEach(function (c) { c.textContent = 8 + total; });
+      }
+
+      document.addEventListener('click', function (e) {
+        var guardar = e.target.closest('#movil [data-guardar]');
+        if (guardar) {
+          var lugar = guardar.getAttribute('data-guardar');
+          guardados[lugar] = !guardados[lugar];
+          actualizarGuardar(lugar);
+          mostrarAviso(guardados[lugar] ? 'Guardado en tus lugares, en privado' : 'Quitado de tus lugares');
+          return;
+        }
+
+        var destino = e.target.closest('[data-ir]');
+        if (destino && (movil.contains(destino) || destino.closest('.proto-lista'))) {
+          if (destino.closest('.proto-lista')) historial = [];
+          ir(destino.getAttribute('data-ir'));
+          return;
+        }
+
+        if (e.target.closest('#movil [data-volver]')) {
+          ir(historial.length ? historial.pop() : 'inicio', false);
+          return;
+        }
+
+        var chip = e.target.closest('#movil [data-grupo] > button');
+        if (chip) {
+          var grupo = chip.parentElement;
+          if (grupo.getAttribute('data-modo') === 'uno') {
+            grupo.querySelectorAll(':scope > button').forEach(function (b) { b.setAttribute('aria-pressed', b === chip ? 'true' : 'false'); });
+            if (grupo.getAttribute('data-grupo') === 'barrio') {
+              movil.querySelectorAll('[data-barrio-texto]').forEach(function (t) { t.textContent = chip.textContent.trim(); });
+            }
+          } else {
+            chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          }
+          return;
+        }
+
+        var interruptor = e.target.closest('#movil .pr-interruptor');
+        if (interruptor && !interruptor.disabled) {
+          interruptor.setAttribute('aria-checked', interruptor.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+        }
+      });
+
+      var reiniciar = document.getElementById('protoReiniciar');
+      if (reiniciar) reiniciar.addEventListener('click', function () { historial = []; actual = null; ir('bienvenida', false); });
+
+      ir('bienvenida', false);
+    })();
+  </script>
+
+  <script>
+    /* Pasar de capítulo con el teclado (flechas izquierda y derecha, Av Pág y Re Pág) */
+    (function () {
+      'use strict';
+      var paradas = [document.getElementById('inicio')].concat(Array.prototype.slice.call(document.querySelectorAll('main > .capitulo')));
+      function actual() {
+        var y = window.innerHeight * 0.3, i = 0;
+        paradas.forEach(function (s, n) { if (s.getBoundingClientRect().top <= y) i = n; });
+        return i;
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || t.closest('#movil'))) return;
+        var paso = (e.key === 'ArrowRight' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'PageUp') ? -1 : 0;
+        if (!paso) return;
+        e.preventDefault();
+        var i = Math.min(paradas.length - 1, Math.max(0, actual() + paso));
+        paradas[i].scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+
+</body></html>

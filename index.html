@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia Erustes Barba · Diseño de producto digital UX/UI en Madrid</title>
+<meta name="description" content="Diseñadora de producto digital con máster en UX/UI. Investigación, arquitectura de la información, interfaz y sistemas de diseño. Madrid.">
+
+<script>document.documentElement.className += " js";</script>
+
+<link rel="icon" href="imagenes/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="imagenes/icono-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Claudia Erustes Barba">
+<meta property="og:title" content="Claudia Erustes Barba · Diseño de producto digital UX/UI en Madrid">
+<meta property="og:description" content="Diseñadora de producto digital con máster en UX/UI. Investigación, arquitectura de la información, interfaz y sistemas de diseño. Madrid.">
+<meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/og-claudia-erustes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claudia Erustes Barba · Diseño de producto digital UX/UI">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --papel:      #FAFAFA;
+  --papel-hond: #EDF1F7;
+  --tinta:      #101C2B;
+  --gris:       #586A80;
+  --gris-claro: #5E6F88;
+  --linea:      #D6DEE9;
+  --acento:     #163E6F;
+  --acento-luz: #B4C7E6;
+  --tinta-rotulo: #93A3B8;
+  --rayado: rgba(88, 106, 128, 0.07);
+
+  --display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --texto:   "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --t-nota: 0.6875rem;
+  --t-xs:   0.8125rem;
+  --t-s:    0.875rem;
+  --t-m:    1rem;
+  --t-l:    1.25rem;
+  --t-xl:   clamp(1.5rem, 1rem + 2vw, 2.25rem);
+
+  /* Margen lateral: 24 px en móvil, 56 en pantalla grande. */
+  --margen: clamp(1.5rem, 3.5vw, 3.5rem);
+
+  /* Tope de anchura. A partir de 1600 px la página deja de estirarse y lo que
+     sobra se reparte como margen. Sin esto, en un monitor de 27 pulgadas el
+     nombre se quedaba en una esquina y las dos columnas de cada sección se
+     separaban tanto que dejaban de leerse juntas. */
+  --ancho-max: 100rem;
+  --hueco:  clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+/* Nada se sale por los lados, sin crear una caja con scroll propio: con
+   clip, la barra fija sigue funcionando. */
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: var(--t-s);
+  line-height: 1.55;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--tinta); color: var(--papel); }
+
+:focus-visible {
+  outline: 1px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* Lo que lleva tabindex="-1" no se alcanza con el tabulador: solo recibe el
+   foco por código. En los casos, el título lo recibe al cargar dentro de un
+   visor, para arrastrar el marco de fuera hasta arriba, y el navegador le
+   dibujaba su recuadro alrededor. Ahí no informa de nada y se ve. Lo que sí se
+   recorre con teclado conserva el suyo. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.75rem 1.25rem;
+  font-size: var(--t-s);
+  text-decoration: none;
+}
+
+.saltar:focus { left: 0; }
+
+/* ============================================================
+   Rejilla editorial: 12 columnas, con los filetes a la vista
+   ============================================================ */
+
+.marco {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hueco);
+}
+
+.filete { border-top: 1px solid var(--linea); }
+
+/* Etiquetas de dato, en minúscula como en la referencia editorial */
+.dato {
+  font-size: var(--t-nota);
+  line-height: 1.45;
+  color: var(--gris-claro);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.valor {
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+/* ---------- Barra superior ---------- */
+
+.barra {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hueco);
+  padding-block: 1rem;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  border-bottom: 1px solid var(--linea);
+  position: sticky;
+  top: 0;
+  background: var(--papel);
+  z-index: 5;
+}
+
+.barra__firma {
+  grid-column: 1 / 4;
+  text-decoration: none;
+  color: var(--tinta);
+}
+
+.barra__rol { grid-column: 4 / 8; }
+
+.barra__menu {
+  grid-column: 8 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+.barra__menu a {
+  text-decoration: none;
+  color: var(--gris);
+  white-space: nowrap;
+  transition: color 0.12s ease;
+}
+
+.barra__menu a:hover { color: var(--tinta); }
+
+/* La sección en la que estás, marcada en el menú. */
+.barra__menu a.aqui { color: var(--tinta); }
+
+/* El filete de la barra se va entintando según avanzas por la página. Ocupa
+   exactamente el borde que ya existía, así que no aparece ningún elemento
+   nuevo: solo cambia de color algo que ya estaba ahí. */
+.barra__avance {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--tinta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Revelado escalonado: las fichas entran una detrás de otra en lugar de
+   aparecer el bloque entero de golpe. Solo se usa donde hay objetos sueltos;
+   en texto corrido una entrada escalonada se lee como lentitud. */
+.js .escalona > * {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.escalona.visible > * { opacity: 1; transform: none; }
+.escalona.visible > *:nth-child(2) { transition-delay: 70ms; }
+.escalona.visible > *:nth-child(3) { transition-delay: 140ms; }
+.escalona.visible > *:nth-child(4) { transition-delay: 210ms; }
+.escalona.visible > *:nth-child(5) { transition-delay: 280ms; }
+.escalona.visible > *:nth-child(6) { transition-delay: 350ms; }
+
+/* ---------- Portada ---------- */
+
+.portada { padding-block: clamp(3rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem); }
+
+.portada__nombre {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 9.5vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+}
+
+.portada__frase {
+  grid-column: 1 / 8;
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.portada__ficha {
+  grid-column: 9 / -1;
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+/* Los tres oficios, frente a la frase de entrada. El filete los ata a la
+   rejilla para que no floten sueltos al lado del nombre. */
+.portada__oficios {
+  grid-column: 9 / -1;
+  align-self: start;
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.portada__oficios li {
+  font-size: var(--t-m);
+  line-height: 1.35;
+  color: var(--tinta);
+}
+
+/* ---------- Encabezado de sección ---------- */
+
+.seccion { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+.seccion__cabeza {
+  padding-top: 0.9rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: baseline;
+}
+
+.seccion__rotulo {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+.seccion__titulo {
+  grid-column: 5 / 11;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.seccion__cuenta {
+  grid-column: 11 / -1;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+  text-align: right;
+  margin: 0;
+}
+
+/* ---------- Proyectos ---------- */
+
+.proyecto {
+  padding-top: 0.9rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.proyecto__indice {
+  grid-column: 1 / 2;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+}
+
+.proyecto__medio {
+  grid-column: 2 / -1;
+  margin: 0 0 1.25rem;
+  aspect-ratio: 16 / 9;
+  background: var(--papel-hond);
+  overflow: hidden;
+}
+
+.proyecto__medio img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proyecto__titulo {
+  grid-column: 2 / 8;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1rem + 4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.proyecto__titulo a {
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.proyecto:hover .proyecto__titulo a { color: var(--acento); }
+
+.proyecto__meta {
+  grid-column: 8 / 10;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.proyecto__texto {
+  grid-column: 10 / -1;
+  align-self: start;
+}
+
+.proyecto__texto p { margin: 0 0 1rem; font-size: var(--t-xs); line-height: 1.55; }
+
+.entrar {
+  font-size: var(--t-nota);
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.entrar:hover { border-color: var(--tinta); }
+
+/* ---------- Otros trabajos ---------- */
+
+.otros { padding-top: 0.9rem; }
+
+.otro {
+  grid-column: span 4;
+  margin: 0;
+  padding-bottom: 2rem;
+}
+
+.otro__marco {
+  aspect-ratio: 4 / 3;
+  background: var(--papel-hond);
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.otro__marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Solo algunas piezas tienen página propia: cuando la tienen, el marco entero
+   es el enlace. Al pasar por encima responde una sola cosa, el título, igual
+   que en los proyectos; la imagen se queda quieta. */
+a.otro__marco { display: block; }
+
+.otro h3 a { text-decoration: none; transition: color 0.15s ease; }
+.otro:hover h3 a { color: var(--acento); }
+.otro .entrar { margin-top: 0.7rem; display: inline-block; }
+
+.otro h3 {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  margin: 0 0 0.25rem;
+}
+
+.otro p { margin: 0; font-size: var(--t-nota); color: var(--gris); line-height: 1.5; }
+
+/* ---------- Sobre mí ---------- */
+
+.sobre { padding-top: 0.9rem; }
+
+.sobre__texto { grid-column: 1 / 7; }
+
+.sobre__texto p {
+  margin: 0 0 1.1rem;
+  font-size: var(--t-m);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.sobre__texto p:first-child {
+  font-size: var(--t-l);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+.sobre__retrato { grid-column: 9 / -1; margin: 0; align-self: start; }
+
+.sobre__retrato img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* Ficha técnica: dos columnas, para no empujar los proyectos hacia abajo */
+.tabla { margin-top: clamp(2rem, 4vw, 3rem); }
+.seccion__cabeza + .tabla { margin-top: 0; }
+
+.tabla__fila {
+  padding-block: 1rem;
+  border-top: 1px solid var(--linea);
+  align-items: start;
+}
+
+.tabla__fila:last-of-type { border-bottom: 1px solid var(--linea); }
+
+.tabla__clave {
+  grid-column: 1 / 5;
+  font-size: var(--t-nota);
+  color: var(--gris-claro);
+}
+
+.tabla__valor { grid-column: 5 / -1; }
+
+.tabla__valor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.4rem 1.5rem;
+  font-size: var(--t-xs);
+}
+
+.tabla__valor li span { display: block; color: var(--gris); font-size: var(--t-nota); }
+
+/* Las filas de capacidades van a tres columnas: los grupos tienen tres o seis
+   entradas, así que caen en filas completas y no queda ningún hueco suelto.
+   Las descripciones también necesitan más ancho que una lista de palabras. */
+.tabla__valor--capacidades ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.9rem 1.5rem;
+}
+
+.tabla__valor a {
+  color: var(--gris);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linea);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabla__valor a:hover { color: var(--tinta); border-color: var(--tinta); }
+
+.descarga { margin-top: 1.75rem; }
+
+/* ---------- Contacto ---------- */
+
+.contacto {
+  background: var(--tinta);
+  color: var(--papel);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.contacto .dato { color: var(--tinta-rotulo); }
+
+.contacto__titular {
+  grid-column: 1 / -1;
+  /* El correo es una cadena larga sin sitios por donde partir: en una pantalla
+     de 320 px no cabía y sacaba 2 px de barra horizontal. Así parte si hace
+     falta, y solo hace falta por debajo de 360 px. */
+  overflow-wrap: anywhere;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 4.4vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.contacto__titular a { text-decoration: none; }
+.contacto__titular a:hover { color: var(--acento-luz); }
+
+.contacto__col { display: grid; gap: 0.3rem; align-content: start; }
+.contacto__col:nth-of-type(1) { grid-column: 1 / 4; }
+.contacto__col:nth-of-type(2) { grid-column: 4 / 7; }
+.contacto__col:nth-of-type(3) { grid-column: 7 / 10; }
+.contacto__col:nth-of-type(4) { grid-column: 10 / -1; }
+
+.contacto__col a { color: var(--acento-luz); text-decoration: none; }
+.contacto__col a:hover { color: var(--papel); }
+
+.contacto .valor { color: var(--papel); }
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: 1rem;
+  font-size: var(--t-nota);
+  color: var(--gris);
+  border-top: 1px solid var(--linea);
+}
+
+.pie span:nth-of-type(1) { grid-column: 1 / 5; }
+.pie span:nth-of-type(2) { grid-column: 5 / 10; }
+.pie span:nth-of-type(3) { grid-column: 10 / -1; text-align: right; }
+
+.pie a { color: var(--gris); }
+
+/* ---------- Marca de posición mientras falta una imagen ---------- */
+
+.hueco-img {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  color: var(--gris-claro);
+  font-size: var(--t-nota);
+  text-align: center;
+  padding: 1rem;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, var(--rayado) 12px 24px);
+}
+
+/* ---------- Al pulsar ---------- */
+
+/* Una respuesta breve y la misma en todos los enlaces. */
+a:active { opacity: 0.72; }
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 62rem) {
+  .portada__frase { grid-column: 1 / 9; }
+  .portada__ficha { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+  .portada__oficios { grid-column: 1 / -1; margin-top: 2rem; }
+  .proyecto__titulo { grid-column: 2 / -1; margin-bottom: 1.25rem; }
+  .proyecto__meta { grid-column: 2 / 7; }
+  .proyecto__texto { grid-column: 7 / -1; }
+  .sobre__texto { grid-column: 1 / 8; }
+  .sobre__retrato { grid-column: 9 / -1; }
+  .otro { grid-column: span 6; }
+  .contacto__titular { grid-column: 1 / -1; }
+  .contacto__col:nth-of-type(1) { grid-column: 1 / 7; }
+  .contacto__col:nth-of-type(2) { grid-column: 7 / -1; }
+  .contacto__col:nth-of-type(3) { grid-column: 1 / 7; margin-top: 1.5rem; }
+  .contacto__col:nth-of-type(4) { grid-column: 7 / -1; margin-top: 1.5rem; }
+}
+
+@media (max-width: 44rem) {
+  /* La firma puede partirse en dos líneas; el menú no, para que «Sobre mí»
+     no se quede con una palabra en cada renglón. */
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .barra__firma { min-width: 0; line-height: 1.3; }
+  .barra__rol { display: none; }
+  .barra__menu { flex: none; gap: 0.875rem; }
+
+  .seccion__rotulo { grid-column: 1 / 7; }
+  .seccion__titulo { grid-column: 1 / -1; margin-top: 0.4rem; }
+  .seccion__cuenta { grid-column: 7 / -1; grid-row: 1; }
+
+  .portada__frase,
+  .portada__oficios,
+  .proyecto__medio,
+  .proyecto__titulo,
+  .proyecto__meta,
+  .proyecto__texto,
+  .sobre__texto,
+  .sobre__retrato,
+  .otro,
+  .tabla__clave,
+  .tabla__valor { grid-column: 1 / -1; }
+
+  .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+  .proyecto__meta { grid-template-columns: repeat(2, 1fr); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+  .sobre__retrato { max-width: 18rem; margin-top: 2rem; }
+  .tabla__valor { margin-top: 0.6rem; }
+  .pie span:nth-of-type(1),
+  .pie span:nth-of-type(2),
+  .pie span:nth-of-type(3) { grid-column: 1 / -1; text-align: left; }
+  .pie span:nth-of-type(2) { margin-block: 0.3rem; }
+}
+
+/* ---------- Entrada al hacer scroll ---------- */
+
+.js .revela {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.revela.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .revela { opacity: 1; transform: none; }
+  .js .escalona > * { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra marco">
+  <a class="barra__firma" href="index.html">Claudia Erustes Barba</a>
+  <span class="barra__rol">Diseñadora gráfica y de producto</span>
+  <nav class="barra__menu" aria-label="Principal">
+    <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
+    <a href="#trabajo" data-rotulo="mi trabajo">Trabajo</a>
+    <a href="#otros" data-rotulo="trabajo gráfico de encargo">Otros</a>
+    <a href="#contacto" data-rotulo="contacto">Contacto</a>
+  </nav>
+  <span class="barra__avance" aria-hidden="true"></span>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="portada marco">
+    <h1 class="portada__nombre">Claudia <br>Erustes Barba</h1>
+
+    <div class="rejilla">
+      <p class="portada__frase">
+        Diseño productos digitales, de la investigación a la interfaz. Y la
+        marca que los envuelve, también.
+      </p>
+
+      <ul class="portada__oficios">
+        <li>Diseñadora gráfica</li>
+        <li>Diseñadora de producto digital</li>
+        <li>Diseñadora UX/UI</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="seccion marco" id="sobre">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">perfil</p>
+      <h2 class="seccion__titulo">Sobre mí</h2>
+      <p class="seccion__cuenta">Leganés, Madrid</p>
+    </div>
+
+    <div class="sobre rejilla revela">
+      <div class="sobre__texto">
+        <p>
+          Llegué al diseño de producto por el camino largo: marketing y
+          publicidad primero, después el grado de diseño gráfico y multimedia,
+          y el máster de UX/UI al final. Puesto en fila parece un plan. No lo
+          era: cada salto salió de querer entender la parte que me faltaba
+          para que una idea llegara entera hasta quien la usa.
+        </p>
+        <p>
+          Desde 2020 trabajo por mi cuenta con pequeñas empresas, casi siempre
+          sin equipo de diseño detrás. Eso significa decidirlo todo: qué
+          información va primero, cómo se navega, qué pasa cuando algo falla y
+          también qué aspecto tiene. Diseñar sin poder delegar ninguna de esas
+          capas es lo que me enseñó a pensar en sistemas.
+        </p>
+        <p>
+          Soy de Leganés y sigo aquí. Ahora busco un sitio donde trabajar
+          acompañada: discutir decisiones a diario, validar con usuarios de
+          forma continua y no ser la única que revisa las cosas antes de que
+          salgan.
+        </p>
+      </div>
+
+      <figure class="sobre__retrato">
+        <img src="imagenes/claudia-retrato.jpg" alt="Retrato de Claudia Erustes Barba" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+  </section>
+
+  <!-- ============ TRABAJO ============ -->
+  <section class="seccion marco" id="trabajo">
+    <div class="seccion__cabeza rejilla filete revela">
+      <h2 class="seccion__titulo">Mi trabajo</h2>
+      <p class="seccion__cuenta">01 a 04</p>
+    </div>
+
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">01</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/madrid-habitada-portada.jpg" alt="Tres pantallas del prototipo de Madrid Habitada: inicio, mi barrio y detalle de un rincón" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/madrid-habitada/index.html">Madrid Habitada</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">App móvil · Trabajo de fin de máster</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Investigación, arquitectura, interfaz y crecimiento</span></div>
+          <div><span class="dato">año</span><span class="valor">2026</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Diseño completo de una app para redescubrir Madrid por barrio, momento
+            del día y afinidad. De la investigación con residentes al sistema de
+            diseño y al plan de validación.</p>
+          <a class="entrar" href="proyectos/madrid-habitada/index.html">Ver el caso completo</a>
+        </div>
+      </article>
+
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">02</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/uxflow-portada.jpg" alt="Dashboard de UXFlow AI con el avance de cada fase y los resultados pendientes de revisión" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/uxflow-ai/index.html">UXFlow AI</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Proyecto conceptual de Product Design</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Concepto, requisitos y revisión de las decisiones de diseño</span></div>
+          <div><span class="dato">año</span><span class="valor">2026</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Mi sistema de agentes de IA del máster, convertido en el concepto de una plataforma B2B
+            para equipos UX: los resultados de la IA se revisan, se rastrean hasta
+            su origen y los deciden las personas.</p>
+          <a class="entrar" href="proyectos/uxflow-ai/index.html">Ver el caso completo</a>
+        </div>
+      </article>
+
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">03</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/mailing-portada.jpg" alt="Carta de color de los siete sistemas: la paleta de cada marca con su nombre en su tipografía" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/sistema-multimarca.html">Sistema multimarca</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Trabajo continuado de cliente</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Sistemas de diseño, arquitectura de contenido e interfaz</span></div>
+          <div><span class="dato">año</span><span class="valor">Desde 2020</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Diseño y mantengo el sistema de diseño de varias marcas de ecommerce
+            y lo aplico cada semana a sus campañas de email: hasta veinte envíos
+            al mes.</p>
+          <a class="entrar" href="proyectos/sistema-multimarca.html">Ver el caso completo</a>
+        </div>
+      </article>
+
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">04</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/haerentia-portada.jpg" alt="El Manual de la Artesana abierto por la doble página de la pulsera Alice: materiales a la izquierda y montaje a la derecha" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/haerentia.html">Haerentia</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Marca y servicio · Trabajo de fin de grado</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Investigación, diseño de información e identidad</span></div>
+          <div><span class="dato">año</span><span class="valor">2025</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Una marca de joyería que emplea y forma a mujeres que han sufrido
+            violencia de género. El sistema que lo hace posible, del manual de
+            aprendizaje al modelo de negocio.</p>
+          <a class="entrar" href="proyectos/haerentia.html">Ver el caso completo</a>
+        </div>
+      </article>
+  </section>
+
+  <!-- ============ OTROS TRABAJOS ============ -->
+  <section class="seccion marco" id="otros">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">trabajo gráfico de encargo</p>
+      <h2 class="seccion__titulo">Otras piezas</h2>
+      <p class="seccion__cuenta">05</p>
+    </div>
+
+    <div class="otros rejilla revela escalona">
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/intoxicaciones.html">
+            <img src="imagenes/otros-editorial-veterinaria.jpg" alt="La guía de intoxicaciones abierta por dos pautas de actuación" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/intoxicaciones.html">Dômes Pharma · Guía de intoxicaciones</a></h3>
+          <p>Guía clínica de urgencias para veterinarios: nueve esquemas con la misma estructura y un color por tóxico.</p>
+          <p><a class="entrar" href="proyectos/intoxicaciones.html">Ver el proyecto</a></p>
+        </figure>
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/etiqueta-horsesite.html">
+            <img src="imagenes/otros-etiqueta.jpg" alt="Botella del insecticida Horsesite con la etiqueta aplicada" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/etiqueta-horsesite.html">Horsesite · Etiqueta de producto</a></h3>
+          <p>Insecticida zoosanitario: jerarquía y legibilidad cuando casi todo el contenido lo impone la normativa.</p>
+          <p><a class="entrar" href="proyectos/etiqueta-horsesite.html">Ver el proyecto</a></p>
+        </figure>
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/eurest.html">
+            <img src="imagenes/otros-eurest.jpg" alt="El cartel del taller de cocina de Eurest junto a dos fichas de receta" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/eurest.html">Eurest · Comedores de empresa</a></h3>
+          <p>Cartelería y recetario para Eurest, la marca de Compass Group para empresas e industria.</p>
+          <p><a class="entrar" href="proyectos/eurest.html">Ver las piezas</a></p>
+        </figure>
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/design-thinking.html">
+            <img src="imagenes/otros-design-thinking.jpg" alt="Cartel de la campaña «Madrileño, el Mediterráneo se muere» en un andén de metro" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/design-thinking.html">El Mediterráneo se muere</a></h3>
+          <p>Campaña que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking.</p>
+          <p><a class="entrar" href="proyectos/design-thinking.html">Ver el proyecto</a></p>
+        </figure>
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/merchandising-ue.html">
+            <img src="imagenes/otros-ue.jpg" alt="Dos botellas-termo blancas con corazones y una cara sonriente dibujados con píxeles rojos" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/merchandising-ue.html">Universidad Europea · Merchandising sostenible</a></h3>
+          <p>Propuesta que usa el cuadrado de la marca como píxel: cinco objetos pensados para el día a día del estudiante.</p>
+          <p><a class="entrar" href="proyectos/merchandising-ue.html">Ver el proyecto</a></p>
+        </figure>
+        <figure class="otro">
+          <div class="otro__marco">
+            <!-- Sustituye el div por: <img src="imagenes/otros-elpais-semanal.jpg" alt="Rediseño de El País Semanal" loading="lazy" decoding="async"> -->
+            <div class="hueco-img">imagenes/otros-elpais-semanal.jpg</div>
+          </div>
+          <h3>Rediseño de El País Semanal</h3>
+          <p>Ejercicio de rediseño editorial sobre una cabecera existente.</p>
+        </figure>
+    </div>
+  </section>
+
+
+  <!-- ============ TRAYECTORIA ============ -->
+  <section class="seccion marco" id="trayectoria" data-rotulo="currículum">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">currículum</p>
+      <h2 class="seccion__titulo">Trayectoria y capacidades</h2>
+    </div>
+
+    <div class="tabla revela">
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">experiencia</p>
+        <div class="tabla__valor">
+          <ul>
+            <li>Diseñadora freelance <span>Por cuenta propia, desde 2020</span></li>
+            <li>Diseño gráfico y de producto digital <span><a href="https://migraciones.io/">Migraciones.io</a>, agencia Shopify, desde 2025</span></li>
+            <li>Prácticas de diseño gráfico <span>Compass Group, 2025</span></li>
+            <li>Técnica en marketing y publicidad <span>JustEasy Digital Agency, 2020</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">formación</p>
+        <div class="tabla__valor">
+          <ul>
+            <li>Máster en Diseño UX/UI <span>Universidad Europea, 2026</span></li>
+            <li>Grado en Diseño Gráfico y Multimedia <span>Universidad Europea, 2025</span></li>
+            <li>Técnico Superior en Marketing y Publicidad <span>CampusFP, 2020</span></li>
+            <li>Técnico Superior en Maquillaje y Caracterización <span>Instituto del Cine de Madrid, 2019</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">investigación</p>
+        <div class="tabla__valor tabla__valor--capacidades">
+          <ul>
+            <li>Benchmark y análisis de competencia <span>Qué resuelven los productos parecidos y dónde fallan</span></li>
+            <li>Investigación con personas usuarias <span>Entrevistas, encuestas y síntesis de hallazgos</span></li>
+            <li>Perfiles de usuario <span>Arquetipos construidos con datos, no con supuestos</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">diseño de producto</p>
+        <div class="tabla__valor tabla__valor--capacidades">
+          <ul>
+            <li>Arquitectura y flujos <span>Estructura, navegación y el camino hasta la acción</span></li>
+            <li>Wireframes y prototipos <span>Del boceto al prototipo navegable, en Figma o en código</span></li>
+            <li>Interfaz y jerarquía de acción <span>Primero en móvil: qué se ve antes y qué se puede pulsar</span></li>
+            <li>Textos de interfaz <span>Microcopy, etiquetas y estados de error</span></li>
+            <li>Accesibilidad <span>Contraste, tamaños y orden de lectura desde el primer boceto</span></li>
+            <li>Sistemas de diseño <span>Componentes y estilos, propios o heredados</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">validación y entrega</p>
+        <div class="tabla__valor tabla__valor--capacidades">
+          <ul>
+            <li>Métricas y criterios de éxito <span>Una métrica guía, hipótesis y umbrales antes de probar</span></li>
+            <li>Tests de usabilidad <span>Probar con personas y corregir con lo que sale</span></li>
+            <li>Entrega a desarrollo <span>Piezas troceadas, zonas clicables y especificaciones</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">otras capacidades</p>
+        <div class="tabla__valor tabla__valor--capacidades">
+          <ul>
+            <li>Identidad de marca y editorial <span>Marca, tipografía y piezas impresas</span></li>
+            <li>Ecommerce y email marketing <span>Campañas recurrentes para siete marcas activas</span></li>
+            <li>Producción asistida por IA <span>Texto, imagen y estructura, cada tarea con su herramienta</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">herramientas</p>
+        <div class="tabla__valor">
+          <ul>
+            <li>Figma</li>
+            <li>Illustrator, Photoshop, InDesign</li>
+            <li>HTML y CSS</li>
+            <li>Claude y ChatGPT</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla__fila rejilla">
+        <p class="tabla__clave">otros datos</p>
+        <div class="tabla__valor">
+          <ul>
+            <li>Español nativo, inglés avanzado</li>
+            <li>Carnet B y coche propio</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="descarga"><a class="entrar" href="cv-claudia-erustes.pdf">Descargar el CV completo</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contacto marco" id="contacto">
+  <div class="rejilla">
+    <p class="contacto__titular">
+      <a href="mailto:claudia.erustesmp@gmail.com">claudia.erustesmp@gmail.com</a>
+    </p>
+
+    <div class="contacto__col">
+      <span class="dato">teléfono</span>
+      <span class="valor"><a href="tel:+34615947127">615 947 127</a></span>
+    </div>
+    <div class="contacto__col">
+      <span class="dato">redes</span>
+      <span class="valor"><a href="https://www.linkedin.com/in/claudia-erustes-barba">LinkedIn</a></span>
+    </div>
+    <div class="contacto__col">
+      <span class="dato">documento</span>
+      <span class="valor"><a href="cv-claudia-erustes.pdf">Descargar CV</a></span>
+    </div>
+    <div class="contacto__col">
+      <span class="dato">disponibilidad</span>
+      <span class="valor">Equipo de diseño de producto, presencial en Madrid o en remoto para cualquier parte del mundo.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="pie marco rejilla">
+  <span>Claudia Erustes Barba</span>
+  <span>Diseñadora de producto digital en Madrid</span>
+  <span>Diseñado y programado por mí, 2026</span>
+</footer>
+
+<script>
+(function () {
+  var elementos = document.querySelectorAll('.revela');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  elementos.forEach(function (e) { obs.observe(e); });
+
+  // Si por lo que sea el observador no llega a disparar, mostrar todo igualmente.
+  setTimeout(function () {
+    elementos.forEach(function (e) { e.classList.add('visible'); });
+  }, 3000);
+})();
+
+// Avance de lectura y sección actual. Es información, no adorno: en una página
+// larga dice cuánto queda y dónde estás, y de paso mantiene la barra viva.
+(function () {
+  var avance = document.querySelector('.barra__avance');
+  var rol = document.querySelector('.barra__rol');
+  var rolInicial = rol ? rol.textContent : '';
+  var ultimo = rolInicial;
+
+  // Todas las secciones con nombre, estén o no en el menú: la trayectoria no
+  // tiene enlace propio, pero su rótulo también se ve en la barra.
+  var secciones = [].slice.call(document.querySelectorAll('main > section[id], body > section[id]'))
+    .map(function (nodo) {
+      var a = document.querySelector('.barra__menu a[href="#' + nodo.id + '"]');
+      return { enlace: a, nodo: nodo,
+               rotulo: nodo.getAttribute('data-rotulo') || (a && a.getAttribute('data-rotulo')) || '' };
+    });
+
+  var pendiente = false;
+
+  function pintar() {
+    pendiente = false;
+
+    if (avance) {
+      var recorrido = document.documentElement.scrollHeight - window.innerHeight;
+      var parte = recorrido > 0 ? Math.min(1, Math.max(0, window.scrollY / recorrido)) : 0;
+      avance.style.transform = 'scaleX(' + parte.toFixed(4) + ')';
+    }
+
+    var corte = window.scrollY + 90;
+    var actual = null;
+    secciones.forEach(function (s) {
+      var arriba = s.nodo.getBoundingClientRect().top + window.scrollY;
+      if (arriba <= corte) actual = s;
+    });
+
+    // La última sección es más corta que la ventana, así que su borde superior
+    // nunca llega a cruzar el corte. Al tocar fondo se marca igualmente.
+    var fondo = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (fondo && secciones.length) actual = secciones[secciones.length - 1];
+
+    secciones.forEach(function (s) { if (s.enlace) s.enlace.classList.toggle('aqui', s === actual); });
+
+    var texto = actual ? actual.rotulo : rolInicial;
+    if (rol && texto !== ultimo) { rol.textContent = texto; ultimo = texto; }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
+  }, { passive: true });
+  window.addEventListener('resize', pintar, { passive: true });
+  pintar();
+})();
+</script>
+
+</body>
+</html>
