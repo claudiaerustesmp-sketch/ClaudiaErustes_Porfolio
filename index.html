@@ -442,7 +442,8 @@ a.otro__marco { display: block; }
   letter-spacing: -0.012em;
 }
 
-.sobre__retrato { grid-column: 9 / -1; margin: 0; align-self: start; }
+/* Pequeño: pone cara al texto sin quitarle protagonismo. */
+.sobre__retrato { grid-column: 11 / -1; max-width: 15rem; margin: 0; align-self: start; }
 
 .sobre__retrato img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
@@ -582,7 +583,7 @@ a:active { opacity: 0.72; }
   .proyecto__meta { grid-column: 2 / 7; grid-row: auto; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .proyecto__texto { grid-column: 7 / -1; grid-row: auto; margin-top: 0; }
   .sobre__texto { grid-column: 1 / 8; }
-  .sobre__retrato { grid-column: 9 / -1; }
+  .sobre__retrato { grid-column: 10 / -1; }
   .otro { grid-column: span 6; }
   .contacto__titular { grid-column: 1 / -1; }
   .contacto__col:nth-of-type(1) { grid-column: 1 / 7; }
@@ -617,7 +618,7 @@ a:active { opacity: 0.72; }
 
   .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
   .proyecto__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
-  .sobre__retrato { max-width: 18rem; margin-top: 2rem; }
+  .sobre__retrato { max-width: 10rem; margin-top: 2rem; }
   .tabla__valor { margin-top: 0.6rem; }
   .pie span:nth-of-type(1),
   .pie span:nth-of-type(2),
