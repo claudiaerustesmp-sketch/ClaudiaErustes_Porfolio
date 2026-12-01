@@ -306,6 +306,7 @@ a { color: inherit; }
 /* ---------- Proyectos ---------- */
 
 .proyecto {
+  grid-template-rows: auto auto minmax(0, 1fr);
   padding-top: 0.9rem;
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
   align-items: start;
@@ -317,9 +318,12 @@ a { color: inherit; }
   color: var(--gris-claro);
 }
 
+/* Imagen y texto lado a lado: la portada ocupa media página, no la página
+   entera, y el título y la ficha se leen sin bajar. */
 .proyecto__medio {
-  grid-column: 2 / -1;
-  margin: 0 0 1.25rem;
+  grid-column: 2 / 8;
+  grid-row: 1 / span 3;
+  margin: 0;
   aspect-ratio: 16 / 9;
   background: var(--papel-hond);
   overflow: hidden;
@@ -332,10 +336,11 @@ a { color: inherit; }
 }
 
 .proyecto__titulo {
-  grid-column: 2 / 8;
+  grid-column: 8 / -1;
+  grid-row: 1;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.75rem, 1rem + 4vw, 4.25rem);
+  font-size: clamp(1.75rem, 1rem + 2.2vw, 3.25rem);
   line-height: 1;
   letter-spacing: -0.025em;
   margin: 0;
@@ -351,14 +356,17 @@ a { color: inherit; }
 .proyecto:hover .proyecto__titulo a { color: var(--acento); }
 
 .proyecto__meta {
-  grid-column: 8 / 10;
+  grid-column: 8 / -1;
+  grid-row: 2;
   display: grid;
-  gap: 0.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
   align-content: start;
 }
 
 .proyecto__texto {
-  grid-column: 10 / -1;
+  grid-column: 8 / -1;
+  grid-row: 3;
   align-self: start;
 }
 
@@ -568,9 +576,11 @@ a:active { opacity: 0.72; }
   .portada__frase { grid-column: 1 / 9; }
   .portada__ficha { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
   .portada__oficios { grid-column: 1 / -1; margin-top: 2rem; }
-  .proyecto__titulo { grid-column: 2 / -1; margin-bottom: 1.25rem; }
-  .proyecto__meta { grid-column: 2 / 7; }
-  .proyecto__texto { grid-column: 7 / -1; }
+  .proyecto { grid-template-rows: none; }
+  .proyecto__medio { grid-column: 2 / -1; grid-row: auto; margin-bottom: 1.25rem; }
+  .proyecto__titulo { grid-column: 2 / -1; grid-row: auto; margin-bottom: 1.25rem; }
+  .proyecto__meta { grid-column: 2 / 7; grid-row: auto; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .proyecto__texto { grid-column: 7 / -1; grid-row: auto; margin-top: 0; }
   .sobre__texto { grid-column: 1 / 8; }
   .sobre__retrato { grid-column: 9 / -1; }
   .otro { grid-column: span 6; }
@@ -606,7 +616,7 @@ a:active { opacity: 0.72; }
   .tabla__valor { grid-column: 1 / -1; }
 
   .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
-  .proyecto__meta { grid-template-columns: repeat(2, 1fr); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+  .proyecto__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
   .sobre__retrato { max-width: 18rem; margin-top: 2rem; }
   .tabla__valor { margin-top: 0.6rem; }
   .pie span:nth-of-type(1),
@@ -759,7 +769,7 @@ a:active { opacity: 0.72; }
 
         <div class="proyecto__texto">
           <p>Diseño completo de una app para redescubrir Madrid por barrio, momento
-            del día y afinidad. De la investigación con residentes al sistema de
+            del día y afinidad. De la investigación al sistema de
             diseño y al plan de validación.</p>
           <a class="entrar" href="proyectos/madrid-habitada/index.html">Ver el caso completo</a>
         </div>
