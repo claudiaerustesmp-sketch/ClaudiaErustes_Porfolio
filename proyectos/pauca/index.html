@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUCA · Caso de estudio · Claudia Erustes Barba</title>
+<meta name="description" content="Caso de estudio de Claudia Erustes Barba: identidad de marca, packaging y la web que construye tu rutina de cuidado facial para PAUCA, una marca conceptual diseñada desde cero.">
+<meta name="author" content="Claudia Erustes Barba">
+<meta name="theme-color" content="#f4f4f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/pauca/">
+<meta property="og:url" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/pauca/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Claudia Erustes Barba · Portfolio">
+<meta property="og:title" content="PAUCA · Marca y producto digital">
+<meta property="og:description" content="Identidad, packaging y la web que construye tu rutina de cuidado facial. Caso de estudio de Claudia Erustes Barba.">
+<meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/pauca/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de PAUCA junto al envase del limpiador sobre fondo azul.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PAUCA · Marca y producto digital","author":{"@type":"Person","name":"Claudia Erustes Barba"},"inLanguage":"es","dateCreated":"2026-12","about":["Identidad de marca","Packaging","Diseño UX/UI"],"description":"Caso de estudio de un proyecto conceptual: marca de cuidado facial y web para construir la rutina."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  Una marca que sabe mucho y lo dice con pocas palabras: calma, precisión, aire.
+   IDEA   La página se comporta como la web de PAUCA: un laboratorio sereno con figuras numeradas.
+   PICTURE El aura, único recurso gráfico, en sus formas del Brand Book: masa difusa, esquina, foco y degradado en el logotipo.
+   COLOUR Paleta cerrada: blanco roto, grafito, azul eléctrico, azul suave y plata. Nada más.
+   TYPE   Poppins (titulares, cuerpo, cifras) · Bricolage Grotesque (subtítulos y texto editorial) · IBM Plex Mono (microtexto, versales +80). */
+:root{
+  --pa:#f4f4f0; --in:#202124; --de:#2c40b4; --so:#b3c5e2; --ti:#c2c8cc; --mut:#4f5258;
+  --fd:'Poppins',system-ui,sans-serif; --fe:'Bricolage Grotesque',system-ui,sans-serif; --fm:'IBM Plex Mono',ui-monospace,monospace;
+  --max:1312px; --px:clamp(16px,4.5vw,64px); --g:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--pa);color:var(--in);font:400 16px/28px var(--fd);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:var(--de);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--de);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--in);color:var(--pa);padding:8px 16px;z-index:50}.skip:focus{left:8px}
+.logo{display:block;fill:currentColor}
+
+/* Microtexto científico */
+.mono{font-family:var(--fm);font-weight:400;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+
+/* Aura: siempre desenfocada, nunca detrás de texto */
+.aura{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0}
+.a-de{background:var(--de)} .a-so{background:var(--so)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* Cabecera de la marca */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,244,240,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.on{border-color:var(--ti)}
+.top .in{max-width:var(--max);margin:0 auto;padding:16px var(--px);display:flex;align-items:center;gap:32px}
+.top .logo{width:84px;color:var(--in)}
+.top nav{display:flex;gap:32px;margin-left:auto}
+.top nav a,.top .back{color:var(--in);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+.top nav a:hover,.top .back:hover{color:var(--de)}
+.top .back{margin-left:16px;padding-left:24px;border-left:1px solid var(--ti)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--px);position:relative;z-index:1}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px}
+.hero .a1{width:min(760px,70vw);height:min(600px,60vw);right:-220px;top:-200px;opacity:.75;animation:breathe 14s ease-in-out infinite}
+.hero .a2{width:min(460px,50vw);height:min(380px,42vw);right:6%;top:300px;opacity:.9}
+.hero .logo{width:min(760px,82vw);color:var(--in);margin:56px 0 48px}
+.hero h1{font:600 clamp(32px,4.6vw,56px)/1.1 var(--fd);letter-spacing:-.02em;max-width:12em;text-wrap:balance}
+.hero .sub{font:500 clamp(18px,2vw,24px)/1.4 var(--fe);margin-top:24px;max-width:24em;color:var(--in)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:72px;position:relative;z-index:1}
+.facts div{border-top:1px solid var(--in);padding-top:12px;font-size:15px;line-height:24px}
+.facts b{display:block;margin-bottom:8px;color:var(--mut);font-weight:400}
+
+/* Imagen a sangre */
+.bleed{position:relative;background:var(--in);overflow:hidden}
+.bleed img{max-height:88vh;object-fit:cover}
+.bleed figcaption{margin:0;padding:16px var(--px);color:var(--ti)}
+
+/* Secciones con cabecera de Brand Book */
+.sec{padding:120px 0 0}
+.sh{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--in);padding-top:12px;margin-bottom:56px}
+.sh span:first-child{color:var(--de)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.c-side{grid-column:1/4}.c-main{grid-column:4/13}.c-text{grid-column:4/11}.c-full{grid-column:1/13}
+h2{font:600 clamp(32px,3.6vw,48px)/1.12 var(--fd);letter-spacing:-.02em;margin-bottom:24px;text-wrap:balance}
+h3{font:500 24px/32px var(--fe);margin:0 0 12px}
+p+p{margin-top:16px}
+.lead{font:500 clamp(18px,1.8vw,22px)/1.5 var(--fe);margin-bottom:24px}
+.note{font:400 15px/24px var(--fe);color:var(--mut);margin-top:16px}
+.note b{display:block;color:var(--in);font:400 12px/16px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+
+/* Figuras */
+figure{margin-top:48px;position:relative}
+figcaption{margin-top:12px;color:var(--mut)}
+figcaption .mono{color:var(--in)}
+figcaption em{display:block;font:400 15px/24px var(--fe);font-style:normal;margin-top:4px}
+.zoom{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.zoom:focus-visible{outline:2px solid var(--de);outline-offset:3px}
+.zoom img{transition:transform .5s ease}
+.zoom:hover img{transform:scale(1.015)}
+.fade img{max-height:760px;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.g3 img{aspect-ratio:3/4;object-fit:cover}
+
+/* Cifras */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin:40px 0}
+.stats div{border-top:1px solid var(--in);padding-top:16px}
+.stats strong{display:block;font:600 clamp(40px,4vw,56px)/1 var(--fd);letter-spacing:-.02em}
+.stats span{display:block;margin-top:12px;font-size:15px;line-height:24px;color:var(--mut)}
+
+/* Portadilla de parte: azul eléctrico con aura de esquina */
+.part{position:relative;overflow:hidden;background:var(--de);color:var(--pa);margin-top:144px}
+.part .aura{width:380px;height:300px;right:-140px;top:-190px;opacity:.85}
+.part .wrap{padding-top:96px;padding-bottom:96px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.part h2{font-size:clamp(48px,8vw,112px);line-height:1;margin:16px 0 0;color:var(--pa)}
+.part p.desc{font:500 clamp(18px,1.8vw,22px)/1.5 var(--fe);max-width:22em}
+.part + .wrap .sec:first-child{padding-top:96px}
+
+/* Lista de especificaciones */
+.spec{list-style:none;margin-top:32px;border-top:1px solid var(--in)}
+.spec li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:var(--g);padding:16px 0;border-bottom:1px solid var(--ti)}
+.spec li b{font-weight:400}
+
+/* Pantallas: aura como foco detrás del móvil */
+.stage{position:relative;background:var(--so);border-radius:24px;overflow:hidden;padding:48px 24px;display:flex;justify-content:center}
+.stage .aura{width:70%;height:55%;left:15%;top:22%;filter:blur(64px);opacity:.7}
+.stage .zoom{position:relative;z-index:1;max-width:280px;border-radius:28px;box-shadow:0 24px 48px -24px rgba(32,33,36,.45)}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);align-items:start}
+.phones .zoom{border-radius:24px;box-shadow:0 0 0 1px var(--ti)}
+.dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;margin-top:96px}
+.dec:nth-of-type(even) .stage{order:-1}
+.dec .num{color:var(--de);margin-bottom:16px}
+
+/* Bloque grafito */
+.dark{background:var(--in);color:var(--pa);position:relative;overflow:hidden;margin-top:144px}
+.dark .aura{width:520px;height:420px;right:-200px;top:-240px;opacity:.7}
+.dark .wrap{padding-top:120px;padding-bottom:120px}
+.dark .sh{border-color:var(--pa)}.dark .sh span:first-child{color:var(--so)}
+.dark .note,.dark .stats span,.dark figcaption{color:var(--ti)}
+.dark .note b{color:var(--pa)}
+.dark .stats div{border-color:var(--pa)}
+.dark a{color:var(--so)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin-top:32px}
+.card{border:1px solid var(--ti);border-radius:16px;padding:32px;background:var(--pa)}
+.card .mono{color:var(--de);margin-bottom:16px;display:block}
+.list{list-style:none;border-top:1px solid var(--in);margin-top:8px}
+.list li{padding:16px 0;border-bottom:1px solid var(--ti)}
+.list b{font-weight:600}
+/* En 30 segundos */
+.tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:48px}
+.tldr div{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--ti)}
+.tldr .mono{color:var(--de);display:block;margin-bottom:12px}
+.tldr p{font-size:15px;line-height:24px}
+/* Aviso de muestra */
+.sample{display:flex;gap:16px;align-items:flex-start;border:1px dashed var(--in);border-radius:16px;padding:20px 24px;margin-top:32px;font:400 15px/24px var(--fe)}
+.sample .mono{flex:none;padding-top:4px}
+/* Mapa del sitio */
+.map{margin-top:40px}
+.root{display:inline-flex;flex-direction:column;background:var(--in);color:var(--pa);border-radius:999px;padding:12px 28px;font-weight:600}
+.root small{font:400 12px/16px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ti)}
+.branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:32px;position:relative;padding-top:32px;border-top:1px solid var(--in)}
+.br{border-radius:16px;padding:24px;background:var(--pa);border:1px solid var(--ti)}
+.br.full{background:var(--de);color:var(--pa);border-color:var(--de);grid-column:span 2}
+.br.full ul{columns:2;column-gap:24px}
+.br .mono{display:block;margin-bottom:12px}
+.br.full .mono{color:var(--so)}.br.key .mono{color:var(--de)}.br.ctx{border-style:dashed}.br.ctx .mono{color:var(--mut)}
+.br h3{font:600 20px/28px var(--fd);margin-bottom:12px}
+.br ul{list-style:none}.br li{font-size:15px;line-height:24px;padding:6px 0;border-top:1px solid rgba(194,200,204,.5);break-inside:avoid}
+.br.full li{border-color:rgba(244,244,240,.25)}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+/* Flujo */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;counter-reset:st}
+.step{position:relative;padding:0 24px 0 0}
+.step::before{counter-increment:st;content:counter(st,decimal-leading-zero);font:400 12px/16px var(--fm);letter-spacing:.08em;color:var(--de);display:block;margin-bottom:12px}
+.step .dot{height:12px;margin-bottom:20px;position:relative}
+.step .dot::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--de)}
+.step .dot::after{content:"";position:absolute;left:12px;right:0;top:5px;height:2px;background:var(--de)}
+.step:last-child .dot::after{display:none}
+.step h4{font:600 18px/26px var(--fd);margin-bottom:6px}
+.step p{font-size:15px;line-height:24px;color:var(--mut)}
+.outs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.outs div{border:1px solid var(--in);border-radius:999px;padding:10px 16px;text-align:center;font-size:15px}
+.outs div.on{background:var(--so);border-color:var(--so)}
+/* Wireframe a pantalla */
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:48px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-content:start}
+.pair .zoom{border-radius:16px;box-shadow:0 0 0 1px var(--ti)}
+.pair figcaption{grid-column:1/3;margin-top:4px}
+.wf .tags{grid-column:1/3;display:flex;justify-content:space-between}
+/* Línea de fases */
+.phases{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:40px}
+.ph{padding:16px 8px 0 0;border-top:4px solid var(--so)}
+.ph.p{border-color:var(--de)}.ph.c{border-color:var(--in)}
+.ph b{display:block;font:400 12px/16px var(--fm);letter-spacing:.08em;color:var(--mut)}
+.ph strong{display:block;font:600 14px/20px var(--fd);margin:8px 0 4px;hyphens:auto}
+.ph span{display:block;font-size:13px;line-height:20px;color:var(--mut)}
+/* Demo */
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start;margin-top:48px}
+.rules{list-style:none;border-top:1px solid var(--in)}
+.rules li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--ti);font-size:15px;line-height:24px}
+.rules li .mono{color:var(--de);padding-top:4px}
+.app{position:relative;background:var(--so);border-radius:24px;padding:40px 24px;overflow:hidden}
+.app .aura{width:70%;height:50%;left:15%;top:25%;opacity:.6;filter:blur(64px)}
+.dev{position:relative;z-index:1;max-width:380px;margin:0 auto;background:var(--pa);border-radius:28px;padding:24px;min-height:560px;box-shadow:0 24px 48px -24px rgba(32,33,36,.45);display:flex;flex-direction:column}
+.dev .bar{display:flex;gap:4px;margin:8px 0 16px}.dev .bar i{flex:1;height:4px;border-radius:2px;background:var(--ti)}.dev .bar i.on{background:var(--de)}
+.dev .k{color:var(--de)}
+.dev fieldset{border:0;margin-top:8px}
+.dev legend{font:600 24px/32px var(--fd);margin-bottom:16px;padding:0}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;border:1px solid var(--in);border-radius:16px;padding:8px 16px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--in);border-radius:50%;flex:none;margin:0;display:grid;place-content:center}
+.opt input:checked{border-color:var(--de)}
+.opt input:checked::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--de)}
+.opt:has(input:checked){background:var(--so);border-color:var(--de)}
+.opt:has(input:focus-visible){outline:2px solid var(--de);outline-offset:3px}
+.acts{margin-top:auto;padding-top:16px;display:flex;gap:12px;align-items:center}
+.btn{font:500 16px/24px var(--fd);border-radius:999px;min-height:48px;padding:12px 24px;cursor:pointer;border:1px solid var(--in);background:transparent;color:var(--in)}
+.btn.pri{background:var(--de);border-color:var(--de);color:var(--pa);flex:1}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--de);text-decoration:underline;text-underline-offset:4px;font:400 15px/24px var(--fd);cursor:pointer;min-height:44px}
+.seg{display:flex;border:1px solid var(--in);border-radius:999px;margin:16px 0;padding:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;min-height:40px;font:500 14px/20px var(--fd);cursor:pointer;color:var(--in)}
+.seg button[aria-pressed=true]{background:var(--in);color:var(--pa)}
+.stp{border:1px solid var(--ti);border-radius:16px;padding:12px 16px;margin-bottom:8px}
+.stp .mono{color:var(--de)}
+.stp b{display:block;font:600 16px/24px var(--fd)}
+.stp small{display:block;font-size:13px;line-height:20px;color:var(--mut)}
+.msg{border:1px dashed var(--in);border-radius:16px;padding:12px 16px;margin:8px 0;font:400 14px/22px var(--fe)}
+.msg .mono{display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{border:1px solid var(--in);border-radius:999px;padding:4px 12px;font-size:13px}
+
+/* Pie: degradado en el logotipo */
+.foot{background:var(--in);color:var(--pa);position:relative;overflow:hidden;margin-top:160px}
+.foot .wrap{padding-top:96px;padding-bottom:48px}
+.foot .claim{font:600 clamp(40px,7vw,96px)/1.02 var(--fd);letter-spacing:-.02em}
+.foot .big{width:100%;margin:72px 0 48px}
+.foot .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--mut);padding-top:24px;font-size:15px}
+.foot a{color:var(--pa)}
+
+/* Visor */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;margin:auto}
+dialog::backdrop{background:rgba(32,33,36,.94)}
+dialog img{max-width:94vw;max-height:84vh;width:auto;height:auto;border-radius:12px;margin:0 auto}
+dialog p{color:var(--pa);text-align:center;margin-top:16px}
+dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:1px solid var(--pa);background:transparent;color:var(--pa);font-size:24px;cursor:pointer}
+
+@media (max-width:1000px){
+  .c-side,.c-main,.c-text,.c-full{grid-column:1/13}
+  .c-side{margin-bottom:8px}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:72px}
+  .dec:nth-of-type(even) .stage{order:0}
+  .top nav{display:none}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tldr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow,.outs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+  .wf{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .demo{grid-template-columns:minmax(0,1fr);gap:40px}
+  .phases{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:24px}
+}
+@media (max-width:600px){
+  .sec{padding-top:88px}
+  .g2,.g3,.stats,.cards{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr);margin-top:48px}
+  .spec li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .sh span:last-child{display:none}
+  .top .back{margin-left:auto;border:0;padding:0}
+  .bleed img{max-height:none}
+  .top .in>.mono{display:none}
+  .tldr,.branches{grid-template-columns:minmax(0,1fr)}
+  .br.full{grid-column:auto}.br.full ul{columns:1}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .step .dot::after{display:none}
+  .outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sample{flex-direction:column;gap:8px}
+  .app{padding:24px 12px}.dev{padding:20px}
+  .hero .a1{right:-30%;top:-110px;opacity:.6}
+  .hero .a2{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f4f0"/><stop offset=".55" stop-color="#b3c5e2"/><stop offset="1" stop-color="#2c40b4"/></linearGradient>
+  </defs>
+</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <div class="in">
+    <a href="#contenido" aria-label="PAUCA, inicio del caso"><svg class="logo" viewBox="20.00 20.06 1114.46 286.35" role="img" aria-label="pauca."><path d="M517.51 265.48C513.55 265.97 500.6 266.08 497.25 265.66C490.23 264.78 480.31 261.91 474.94 259.22C470.99 257.23 464.64 252.5 461.43 249.17C454.6 242.04 450.51 233.59 447.9 221.2C446.9 216.44 446.76 214.35 446.78 204.75C446.8 195.08 446.96 192.82 448.16 186C450.7 171.52 455.73 155.18 466.25 127.25C469.46 118.72 473.66 107.59 475.57 102.52C482.57 83.94 485.19 73.27 484.05 67.91C482.84 62.26 479.18 59.16 473.08 58.66C467.28 58.18 460.62 60.38 453.25 65.23C446.13 69.91 439.25 76.09 429.04 86.97L422.5 93.95L422.49 103.6C422.48 132.13 416.8 156.21 403.37 184.75C394.53 203.52 384.01 219.43 372.83 230.93C352.39 251.95 329.49 262.14 302.75 262.12C283.19 262.1 267.26 257.24 253.53 247.11C248.23 243.2 245.07 239.8 241.05 233.72C237.13 227.78 234.98 223 233.11 216.04C231.95 211.68 231.82 210.34 231.79 201.25C231.75 192.4 231.88 190.71 232.91 186.55C236.38 172.44 242.21 162.33 253.25 151.23C263.03 141.4 272.44 135.09 286.78 128.75C298.2 123.69 306.21 121.39 327.75 117C349.12 112.63 356.35 110.53 365.77 105.96C374.53 101.71 385.6 93.79 385.92 91.54C386.18 89.7 383.6 83.28 381.01 79.34C378.25 75.15 372.99 69.94 368.81 67.27C355.74 58.91 336.45 56.07 319.5 60.03C301.74 64.17 288.76 72.92 280.16 86.56C279.01 88.38 277.7 90.01 277.25 90.18C276.17 90.6 274.85 89.87 265.78 83.86C261.54 81.05 256.71 77.91 255.05 76.88C250.89 74.31 250.76 73.5 253.72 68.61C257.16 62.92 262.19 56.89 268.73 50.6C282.34 37.52 299.84 28.87 320.75 24.9C325.93 23.92 328.36 23.76 338.5 23.76C353.72 23.76 362.91 25.09 373.67 28.83C392.18 35.28 405.15 45.65 413.07 60.34C414.45 62.9 415.81 65.13 416.1 65.31C416.38 65.49 420.63 61.46 425.55 56.36C439.96 41.43 450.15 34.15 463.03 29.6C475.34 25.26 489.81 25.6 499.41 30.46C508.68 35.14 514.5 42.65 517.01 53.15C520.66 68.44 518.03 81.61 502.52 125.75C492.98 152.9 487.22 171.77 484.92 183.5C483.26 191.93 483.26 204.18 484.92 209.5C486.66 215.09 488.78 218.68 492.22 221.89C500.81 229.91 514.25 231.93 531.01 227.73C543.22 224.67 556.72 217.5 569.5 207.28C585.48 194.5 605.32 170.48 614.88 152.35L616.25 149.75L616.5 96.08L616.75 42.41L617.93 41.46C619.04 40.56 620.12 40.5 636.06 40.5C652.33 40.5 653.04 40.54 654 41.5C654.99 42.49 655 43.17 655 148.42C655 250.7 654.97 254.37 654.08 255.18C653.25 255.93 651.4 256 635.47 255.88L617.78 255.75L617.15 254.5C616.66 253.54 616.51 247.08 616.51 226.59C616.5 204.04 616.39 199.95 615.8 200.09C615.42 200.18 613.11 202.76 610.68 205.82C599.26 220.19 584.57 234.24 571.4 243.41C554.57 255.13 534.32 263.42 517.51 265.48ZM59.36 305.36C58.54 306.18 56.98 306.26 40.61 306.38C26.84 306.48 22.46 306.36 21.5 305.86L20.25 305.22L20.12 168.69L20 32.16L21.05 31.2C22.05 30.3 23.1 30.25 40.04 30.25H57.97L59.11 31.39C60.21 32.48 60.26 32.9 60.4 42.26C60.5 48.45 60.75 52 61.07 52C61.35 52 63.85 49.62 66.63 46.71C69.41 43.8 74.26 39.49 77.41 37.12C95.28 23.7 118.2 17.99 143.25 20.73C151.05 21.58 153.62 22.07 160.5 23.98C182.12 29.98 200.43 42.3 213.14 59.39C224.36 74.47 230.46 89.37 234.07 110.5C234.95 115.64 234.95 135.41 234.07 141.25C233.34 146.1 231.22 154.66 229.29 160.57C225.03 173.62 216.7 187.59 207.35 197.37C197.83 207.32 189.09 213.75 177.25 219.5C166.41 224.77 157.9 227.37 145.25 229.28C137.74 230.41 122.63 230.41 115.31 229.28C95.47 226.21 78.7 218.35 65.1 205.74C62.84 203.65 61.27 202.53 60.98 202.82C60.7 203.1 60.46 223.52 60.38 253.88C60.26 301.66 60.2 304.51 59.36 305.36ZM971 261.1C967.24 261.92 964.11 262.17 956 262.28C942.26 262.47 936.11 261.65 925.58 258.21C911.09 253.49 899.25 245.22 890.69 233.85C886.2 227.9 883.76 223.16 881.06 215.23C878.4 207.36 877.5 201.9 877.5 193.56C877.51 184.93 878.46 178.65 880.77 172C883.09 165.31 885.19 161.32 889.22 155.96C900.48 140.96 918.73 130.22 943.75 123.85C955.79 120.79 968.76 118.89 990.5 117.02C993.94 116.72 1001.46 115.99 1007.21 115.4C1015.05 114.59 1018.01 114.38 1019.01 112.88C1019.67 111.88 1019.48 110.32 1019.28 107.63C1017.55 84.1 1000.78 69.16 973.09 66.49C958.13 65.05 942.09 68.97 931.75 76.61C926.08 80.79 922.78 84.55 918.75 91.41C917.38 93.74 915.86 95.9 915.39 96.19C914.68 96.63 911.7 95.31 899.64 89.24C888.56 83.67 884.95 82.05 884.63 79.93C884.44 78.74 885.29 77.4 886.44 75.12C892.54 62.99 902.45 51.83 913.75 44.37C932.21 32.17 955.05 27.15 980.25 29.74C993.26 31.08 1000.9 33.1 1012.66 38.3C1034.45 47.94 1049.22 66.08 1055.18 90.5C1058.34 103.43 1058.19 99.17 1058.37 179.93C1058.52 246.04 1058.46 253.74 1057.76 254.81L1056.98 256H1039.32C1022.84 256 1021.6 255.94 1020.83 255.09C1020.1 254.28 1020 252.42 1020 239.09C1020 226.1 1019.9 224 1019.26 224C1018.85 224 1018.03 224.96 1017.44 226.12C1016.25 228.47 1012.02 234.9 1010.13 237.25C1006.99 241.15 999.83 247.85 995.93 250.52C987.86 256.05 981.24 258.86 971 261.1ZM790.33 261.23C778.41 262.79 763.04 261.91 750.75 258.96C737.77 255.84 724.07 249.39 713.42 241.38C707.92 237.26 698.2 227.78 694.22 222.7C683.1 208.45 675.42 192.43 671.59 175.48C669.01 164.07 668.77 161.65 668.77 147.75C668.77 133.51 669.31 129 672.53 116.3C677.52 96.62 688.14 77.89 702.4 63.61C719.54 46.46 740.51 36.56 765.63 33.75C778.9 32.27 790.31 33.16 804 36.77C829.43 43.46 852.65 62.04 864.79 85.4C866.69 89.06 867.1 90.23 866.68 90.9C865.92 92.13 863.36 93.74 853 99.53C838.95 107.38 836.84 108.47 835.73 108.49C834.97 108.5 833.76 107.07 831.12 103.04C817.98 83.05 797.61 72.26 774.75 73.18C764.57 73.59 755.76 75.74 747.76 79.8C730.13 88.73 716.52 105.02 710.83 124C705.53 141.68 705.91 157.97 712.02 175.25C714.07 181.03 716.35 185.54 720.24 191.48C730.5 207.14 745.64 217.47 764 221.33C769.24 222.44 782.86 222.56 788.5 221.55C806.45 218.35 823.59 206.4 832.59 190.81C835.14 186.38 835.9 185.5 837.14 185.5C837.68 185.5 842.2 187.78 847.18 190.57C852.17 193.36 858.9 197.13 862.14 198.94C866.64 201.45 868.11 202.53 868.35 203.47C868.8 205.26 864.4 213.64 859.15 221C853.24 229.29 842.89 239.35 834.45 245C821.33 253.81 807.13 259.03 790.33 261.23ZM121 192.19C125.11 192.71 137.87 192.01 142.62 191.01C169.85 185.27 190.36 163.87 194.96 136.4C196.2 129.01 195.6 116.96 193.55 107.94C190.32 93.74 179.13 77.86 166.5 69.55C154.91 61.93 144.77 58.64 131.39 58.15C101.97 57.07 75.42 73.59 64.54 99.74C58.87 113.37 57.97 132.29 62.33 146.2C69.51 169.07 89.49 186.43 113.87 190.97C116.83 191.52 120.04 192.07 121 192.19ZM297.74 224.51C301.71 225.08 310.88 224.69 315.85 223.75C331.47 220.79 345.51 211.89 358.48 196.75C372.25 180.67 382.54 158.13 386.44 135.5C387.81 127.57 388.21 123.19 387.61 122.82C387.34 122.65 384.22 124.45 380.68 126.81C372.44 132.32 363.13 136.86 353.71 139.95C349.61 141.3 338.26 144.25 328.5 146.52C318.74 148.78 308.4 151.39 305.54 152.32C296.24 155.34 286.52 160.9 279.86 167.01C266.91 178.88 263.09 197.17 270.98 209.48C275.91 217.15 286.05 222.85 297.74 224.51ZM951.26 224.46C953.45 224.7 957.05 224.79 959.25 224.66C986.94 223.07 1009.76 203.67 1017.81 174.88C1018.99 170.65 1019.13 169.19 1019.36 158.13C1019.56 148.87 1019.48 145.82 1019 145.25C1018.2 144.28 1013.14 144.28 999.75 145.24C979.29 146.7 972.95 147.48 960.54 150.02C951 151.97 944.34 154.07 938.77 156.86C927.58 162.48 922.4 167.19 918.27 175.5C915.73 180.62 915.25 183.03 915.29 190.25C915.33 197.23 916.16 200.81 918.77 205.31C920.63 208.51 924.68 213.13 927.61 215.39C933.41 219.87 943.08 223.57 951.26 224.46ZM1115.61 257.01C1111 258.43 1103.95 258.34 1099.2 256.81C1090.81 254.09 1083.9 246.92 1081.77 238.73C1080.67 234.53 1080.77 227.84 1081.99 223.89C1083.73 218.26 1088.62 212.05 1093.87 208.81C1097.61 206.49 1102.96 205 1107.52 205C1115.45 205 1121.38 207.48 1126.74 213.02C1130.63 217.05 1133.17 222.04 1134.1 227.48C1134.62 230.5 1134.59 231.8 1133.91 235.79C1132.91 241.64 1131.26 245.12 1127.58 249.11C1124.08 252.9 1119.82 255.71 1115.61 257.01Z"/></svg></a>
+    <span class="mono" style="color:var(--mut)">Caso de estudio</span>
+    <nav aria-label="Secciones del caso"><a href="#marca">Marca</a><a href="#producto">Producto</a><a href="#proceso">Proceso</a></nav>
+    <a class="back" href="../../index.html#trabajo">← Proyectos</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ================= PORTADA ================= -->
+<section class="hero">
+  <div class="aura a-de a1"></div><div class="aura a-so a2"></div>
+  <div class="wrap">
+    <p class="mono">Caso de estudio · Identidad de marca y producto digital</p>
+    <svg class="logo" viewBox="20.00 20.06 1114.46 286.35" role="img" aria-label="PAUCA"><path d="M517.51 265.48C513.55 265.97 500.6 266.08 497.25 265.66C490.23 264.78 480.31 261.91 474.94 259.22C470.99 257.23 464.64 252.5 461.43 249.17C454.6 242.04 450.51 233.59 447.9 221.2C446.9 216.44 446.76 214.35 446.78 204.75C446.8 195.08 446.96 192.82 448.16 186C450.7 171.52 455.73 155.18 466.25 127.25C469.46 118.72 473.66 107.59 475.57 102.52C482.57 83.94 485.19 73.27 484.05 67.91C482.84 62.26 479.18 59.16 473.08 58.66C467.28 58.18 460.62 60.38 453.25 65.23C446.13 69.91 439.25 76.09 429.04 86.97L422.5 93.95L422.49 103.6C422.48 132.13 416.8 156.21 403.37 184.75C394.53 203.52 384.01 219.43 372.83 230.93C352.39 251.95 329.49 262.14 302.75 262.12C283.19 262.1 267.26 257.24 253.53 247.11C248.23 243.2 245.07 239.8 241.05 233.72C237.13 227.78 234.98 223 233.11 216.04C231.95 211.68 231.82 210.34 231.79 201.25C231.75 192.4 231.88 190.71 232.91 186.55C236.38 172.44 242.21 162.33 253.25 151.23C263.03 141.4 272.44 135.09 286.78 128.75C298.2 123.69 306.21 121.39 327.75 117C349.12 112.63 356.35 110.53 365.77 105.96C374.53 101.71 385.6 93.79 385.92 91.54C386.18 89.7 383.6 83.28 381.01 79.34C378.25 75.15 372.99 69.94 368.81 67.27C355.74 58.91 336.45 56.07 319.5 60.03C301.74 64.17 288.76 72.92 280.16 86.56C279.01 88.38 277.7 90.01 277.25 90.18C276.17 90.6 274.85 89.87 265.78 83.86C261.54 81.05 256.71 77.91 255.05 76.88C250.89 74.31 250.76 73.5 253.72 68.61C257.16 62.92 262.19 56.89 268.73 50.6C282.34 37.52 299.84 28.87 320.75 24.9C325.93 23.92 328.36 23.76 338.5 23.76C353.72 23.76 362.91 25.09 373.67 28.83C392.18 35.28 405.15 45.65 413.07 60.34C414.45 62.9 415.81 65.13 416.1 65.31C416.38 65.49 420.63 61.46 425.55 56.36C439.96 41.43 450.15 34.15 463.03 29.6C475.34 25.26 489.81 25.6 499.41 30.46C508.68 35.14 514.5 42.65 517.01 53.15C520.66 68.44 518.03 81.61 502.52 125.75C492.98 152.9 487.22 171.77 484.92 183.5C483.26 191.93 483.26 204.18 484.92 209.5C486.66 215.09 488.78 218.68 492.22 221.89C500.81 229.91 514.25 231.93 531.01 227.73C543.22 224.67 556.72 217.5 569.5 207.28C585.48 194.5 605.32 170.48 614.88 152.35L616.25 149.75L616.5 96.08L616.75 42.41L617.93 41.46C619.04 40.56 620.12 40.5 636.06 40.5C652.33 40.5 653.04 40.54 654 41.5C654.99 42.49 655 43.17 655 148.42C655 250.7 654.97 254.37 654.08 255.18C653.25 255.93 651.4 256 635.47 255.88L617.78 255.75L617.15 254.5C616.66 253.54 616.51 247.08 616.51 226.59C616.5 204.04 616.39 199.95 615.8 200.09C615.42 200.18 613.11 202.76 610.68 205.82C599.26 220.19 584.57 234.24 571.4 243.41C554.57 255.13 534.32 263.42 517.51 265.48ZM59.36 305.36C58.54 306.18 56.98 306.26 40.61 306.38C26.84 306.48 22.46 306.36 21.5 305.86L20.25 305.22L20.12 168.69L20 32.16L21.05 31.2C22.05 30.3 23.1 30.25 40.04 30.25H57.97L59.11 31.39C60.21 32.48 60.26 32.9 60.4 42.26C60.5 48.45 60.75 52 61.07 52C61.35 52 63.85 49.62 66.63 46.71C69.41 43.8 74.26 39.49 77.41 37.12C95.28 23.7 118.2 17.99 143.25 20.73C151.05 21.58 153.62 22.07 160.5 23.98C182.12 29.98 200.43 42.3 213.14 59.39C224.36 74.47 230.46 89.37 234.07 110.5C234.95 115.64 234.95 135.41 234.07 141.25C233.34 146.1 231.22 154.66 229.29 160.57C225.03 173.62 216.7 187.59 207.35 197.37C197.83 207.32 189.09 213.75 177.25 219.5C166.41 224.77 157.9 227.37 145.25 229.28C137.74 230.41 122.63 230.41 115.31 229.28C95.47 226.21 78.7 218.35 65.1 205.74C62.84 203.65 61.27 202.53 60.98 202.82C60.7 203.1 60.46 223.52 60.38 253.88C60.26 301.66 60.2 304.51 59.36 305.36ZM971 261.1C967.24 261.92 964.11 262.17 956 262.28C942.26 262.47 936.11 261.65 925.58 258.21C911.09 253.49 899.25 245.22 890.69 233.85C886.2 227.9 883.76 223.16 881.06 215.23C878.4 207.36 877.5 201.9 877.5 193.56C877.51 184.93 878.46 178.65 880.77 172C883.09 165.31 885.19 161.32 889.22 155.96C900.48 140.96 918.73 130.22 943.75 123.85C955.79 120.79 968.76 118.89 990.5 117.02C993.94 116.72 1001.46 115.99 1007.21 115.4C1015.05 114.59 1018.01 114.38 1019.01 112.88C1019.67 111.88 1019.48 110.32 1019.28 107.63C1017.55 84.1 1000.78 69.16 973.09 66.49C958.13 65.05 942.09 68.97 931.75 76.61C926.08 80.79 922.78 84.55 918.75 91.41C917.38 93.74 915.86 95.9 915.39 96.19C914.68 96.63 911.7 95.31 899.64 89.24C888.56 83.67 884.95 82.05 884.63 79.93C884.44 78.74 885.29 77.4 886.44 75.12C892.54 62.99 902.45 51.83 913.75 44.37C932.21 32.17 955.05 27.15 980.25 29.74C993.26 31.08 1000.9 33.1 1012.66 38.3C1034.45 47.94 1049.22 66.08 1055.18 90.5C1058.34 103.43 1058.19 99.17 1058.37 179.93C1058.52 246.04 1058.46 253.74 1057.76 254.81L1056.98 256H1039.32C1022.84 256 1021.6 255.94 1020.83 255.09C1020.1 254.28 1020 252.42 1020 239.09C1020 226.1 1019.9 224 1019.26 224C1018.85 224 1018.03 224.96 1017.44 226.12C1016.25 228.47 1012.02 234.9 1010.13 237.25C1006.99 241.15 999.83 247.85 995.93 250.52C987.86 256.05 981.24 258.86 971 261.1ZM790.33 261.23C778.41 262.79 763.04 261.91 750.75 258.96C737.77 255.84 724.07 249.39 713.42 241.38C707.92 237.26 698.2 227.78 694.22 222.7C683.1 208.45 675.42 192.43 671.59 175.48C669.01 164.07 668.77 161.65 668.77 147.75C668.77 133.51 669.31 129 672.53 116.3C677.52 96.62 688.14 77.89 702.4 63.61C719.54 46.46 740.51 36.56 765.63 33.75C778.9 32.27 790.31 33.16 804 36.77C829.43 43.46 852.65 62.04 864.79 85.4C866.69 89.06 867.1 90.23 866.68 90.9C865.92 92.13 863.36 93.74 853 99.53C838.95 107.38 836.84 108.47 835.73 108.49C834.97 108.5 833.76 107.07 831.12 103.04C817.98 83.05 797.61 72.26 774.75 73.18C764.57 73.59 755.76 75.74 747.76 79.8C730.13 88.73 716.52 105.02 710.83 124C705.53 141.68 705.91 157.97 712.02 175.25C714.07 181.03 716.35 185.54 720.24 191.48C730.5 207.14 745.64 217.47 764 221.33C769.24 222.44 782.86 222.56 788.5 221.55C806.45 218.35 823.59 206.4 832.59 190.81C835.14 186.38 835.9 185.5 837.14 185.5C837.68 185.5 842.2 187.78 847.18 190.57C852.17 193.36 858.9 197.13 862.14 198.94C866.64 201.45 868.11 202.53 868.35 203.47C868.8 205.26 864.4 213.64 859.15 221C853.24 229.29 842.89 239.35 834.45 245C821.33 253.81 807.13 259.03 790.33 261.23ZM121 192.19C125.11 192.71 137.87 192.01 142.62 191.01C169.85 185.27 190.36 163.87 194.96 136.4C196.2 129.01 195.6 116.96 193.55 107.94C190.32 93.74 179.13 77.86 166.5 69.55C154.91 61.93 144.77 58.64 131.39 58.15C101.97 57.07 75.42 73.59 64.54 99.74C58.87 113.37 57.97 132.29 62.33 146.2C69.51 169.07 89.49 186.43 113.87 190.97C116.83 191.52 120.04 192.07 121 192.19ZM297.74 224.51C301.71 225.08 310.88 224.69 315.85 223.75C331.47 220.79 345.51 211.89 358.48 196.75C372.25 180.67 382.54 158.13 386.44 135.5C387.81 127.57 388.21 123.19 387.61 122.82C387.34 122.65 384.22 124.45 380.68 126.81C372.44 132.32 363.13 136.86 353.71 139.95C349.61 141.3 338.26 144.25 328.5 146.52C318.74 148.78 308.4 151.39 305.54 152.32C296.24 155.34 286.52 160.9 279.86 167.01C266.91 178.88 263.09 197.17 270.98 209.48C275.91 217.15 286.05 222.85 297.74 224.51ZM951.26 224.46C953.45 224.7 957.05 224.79 959.25 224.66C986.94 223.07 1009.76 203.67 1017.81 174.88C1018.99 170.65 1019.13 169.19 1019.36 158.13C1019.56 148.87 1019.48 145.82 1019 145.25C1018.2 144.28 1013.14 144.28 999.75 145.24C979.29 146.7 972.95 147.48 960.54 150.02C951 151.97 944.34 154.07 938.77 156.86C927.58 162.48 922.4 167.19 918.27 175.5C915.73 180.62 915.25 183.03 915.29 190.25C915.33 197.23 916.16 200.81 918.77 205.31C920.63 208.51 924.68 213.13 927.61 215.39C933.41 219.87 943.08 223.57 951.26 224.46ZM1115.61 257.01C1111 258.43 1103.95 258.34 1099.2 256.81C1090.81 254.09 1083.9 246.92 1081.77 238.73C1080.67 234.53 1080.77 227.84 1081.99 223.89C1083.73 218.26 1088.62 212.05 1093.87 208.81C1097.61 206.49 1102.96 205 1107.52 205C1115.45 205 1121.38 207.48 1126.74 213.02C1130.63 217.05 1133.17 222.04 1134.1 227.48C1134.62 230.5 1134.59 231.8 1133.91 235.79C1132.91 241.64 1131.26 245.12 1127.58 249.11C1124.08 252.9 1119.82 255.71 1115.61 257.01Z"/></svg>
+    <h1>Que cuidar la piel deje de ser una apuesta.</h1>
+    <p class="sub">Diseño de una marca de cuidado facial y de la web que te ayuda a construir tu rutina: del nombre al prototipo.</p>
+    <div class="facts mono-wrap">
+      <div><b class="mono">Proyecto</b>Conceptual, de portfolio. PAUCA es una marca ficticia.</div>
+      <div><b class="mono">Mi papel</b>Dirección creativa y de producto: naming, identidad, packaging y UX/UI.</div>
+      <div><b class="mono">Fecha</b>Noviembre–diciembre de 2026.</div>
+      <div><b class="mono">Herramientas</b>Figma · ChatGPT (mockups) · Claude (investigación, documentación y revisión).</div>
+    </div>
+  </div>
+</section>
+
+<figure class="bleed" style="margin-top:0">
+  <button class="zoom" style="border-radius:0" data-cap="FIG. 00 — La línea de imprescindibles: limpiador, sérum, crema y protector solar.">
+    <img src="img/hero-conjunto.webp" width="1087" height="611" alt="Los cuatro envases de PAUCA, de vidrio esmerilado con tapa de aluminio y el interior azul eléctrico, sobre fondo azul profundo.">
+  </button>
+  <figcaption class="mono">Fig. 00 — Limpiador · Sérum · Crema · Protector solar</figcaption>
+</figure>
+
+<div class="wrap">
+
+  <!-- ================= RESUMEN ================= -->
+  <section class="sec">
+    <div class="sh mono"><span>00 — En 30 segundos</span><span>PAUCA · Caso de estudio</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Pocas cosas, bien explicadas.</h2>
+        <p class="lead">PAUCA nace de una idea que está en su nombre, <i>pauca</i>, «pocas cosas» en latín: pocos productos, cada uno con su porqué.</p>
+      </div>
+    </div>
+    <div class="tldr" aria-label="El caso en 30 segundos">
+      <div><span class="mono">El problema</span><p>Elegir, combinar y usar productos de cuidado facial genera incertidumbre: las fuentes se contradicen y las herramientas recomiendan sin explicar.</p></div>
+      <div><span class="mono">La solución</span><p>Una marca de pocos productos y una web que construye tu rutina, explica el porqué de cada paso y te deja decidir.</p></div>
+      <div><span class="mono">Mi papel</span><p>Proyecto individual: dirección creativa y de producto, de la estrategia y la identidad al prototipo y su revisión.</p></div>
+      <div><span class="mono">El resultado</span><p>Brand Book de 50 páginas, packaging de cuatro piezas, 23 pantallas, design system en Figma y prototipo con cuatro flujos.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= PROBLEMA ================= -->
+  <section class="sec">
+    <div class="sh mono"><span>01 — El problema</span><span>Discovery</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>Sin investigación con personas</b>Por decisión mía, la investigación fue documental y de escucha social. Lo que sale de ella son hipótesis de diseño, no conclusiones validadas.</p></div>
+      <div class="c-text">
+        <h2>Las herramientas recomiendan, pero no explican.</h2>
+        <p>Analicé seis marcas de referencia, revisé fuentes secundarias y leí conversaciones públicas sobre rutinas. Tres hallazgos marcaron el proyecto:</p>
+        <div class="stats">
+          <div><strong>33/89</strong><span>aportaciones hablaban de combinar activos: la duda más repetida, y la peor respaldada.</span></div>
+          <div><strong>4/4</strong><span>cuestionarios de las marcas analizadas eran lineales; ninguno dejaba editar la rutina.</span></div>
+          <div><strong>1.º</strong><span>empezar poco a poco era la norma más compartida: la tolerancia pesa tanto como la eficacia.</span></div>
+        </div>
+        <p>De ahí salió el reto: <b>reducir la incertidumbre al elegir, combinar y usar productos</b>, pensando en quien empieza o retoma su rutina y en quien investiga por su cuenta pero se encuentra reglas contradictorias.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PARTE I ================= -->
+<section class="part" id="marca" aria-labelledby="p1">
+  <div class="aura a-so"></div>
+  <div class="wrap">
+    <div><p class="mono">Parte I</p><h2 id="p1">La marca</h2></div>
+    <p class="desc">Nombre, identidad, lenguaje gráfico, voz y packaging, recogidos en un Brand Book de 50 páginas.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="sh mono"><span>02 — Nombre e identidad</span><span>Contemporary Science</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>Regla de uso</b>El logotipo se usa siempre completo, para que la marca se reconozca en cualquier soporte. La ligadura «au» queda reservada al favicon.</p></div>
+      <div class="c-text">
+        <h2>Una marca que sabe mucho y lo dice con pocas palabras.</h2>
+        <p>Elegí PAUCA porque resume la estrategia en una sola palabra. La dirección creativa, <i>Contemporary Science</i>, equilibra la precisión científica con la sensibilidad de una marca de cuidado.</p>
+        <p>El logotipo es una sans geométrica en minúscula, con una ligadura que une la «a» y la «u» y un punto final que cierra el nombre. Cinco colores con un único acento, el azul eléctrico, y tres familias: Poppins para la voz de la marca, Bricolage Grotesque para explicar e IBM Plex Mono para lo que se mide.</p>
+      </div>
+      <div class="c-full">
+        <figure><button class="zoom" data-cap="FIG. 01 — Logotipo principal: ligadura «au» y punto final."><img src="img/bb-logotipo.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con el logotipo «pauca.» en grande, anotado: la ligadura entre la a y la u y el punto final."></button>
+          <figcaption><span class="mono">Fig. 01 — Logotipo principal</span></figcaption></figure>
+        <div class="g2">
+          <figure><button class="zoom" data-cap="FIG. 02 — Paleta de cinco colores."><img src="img/bb-color.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con la paleta: azul eléctrico, negro grafito, azul suave, blanco roto y plata."></button><figcaption><span class="mono">Fig. 02 — Color</span></figcaption></figure>
+          <figure><button class="zoom" data-cap="FIG. 03 — Tres familias tipográficas."><img src="img/bb-tipografia.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con las familias Poppins, Bricolage Grotesque e IBM Plex Mono."></button><figcaption><span class="mono">Fig. 03 — Tipografía</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>03 — Lenguaje y voz</span><span>El aura</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Un solo recurso gráfico: el aura.</h2>
+        <p>El aura nace del envase: el interior azul que se adivina a través del vidrio esmerilado. Funciona en web, en redes y en el cartón con una regla: el logotipo nunca se recorta ni deja de leerse. Definí cinco formas de usarla; esta página usa cuatro.</p>
+        <p>La voz sigue la misma lógica: <b>primero la respuesta</b>. PAUCA tutea, avisa sin prisa y dice con qué certeza sabe algo. Nada de promesas sobre la piel.</p>
+      </div>
+      <div class="c-full g2">
+        <figure><button class="zoom" data-cap="FIG. 04 — Las cinco formas del aura."><img src="img/bb-aura-formas.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con cinco ejemplos del aura: masa difusa, dos masas, aura de esquina, aura como foco y degradado en el logotipo."></button><figcaption><span class="mono">Fig. 04 — Cinco formas del aura</span></figcaption></figure>
+        <figure><button class="zoom" data-cap="FIG. 05 — Voz de marca: cinco principios con ejemplos."><img src="img/bb-voz.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book «Primero la respuesta» con cinco principios de voz y ejemplos."></button><figcaption><span class="mono">Fig. 05 — Voz de marca</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Packaging en grafito -->
+<section class="dark" aria-labelledby="pk">
+  <div class="aura a-de"></div>
+  <div class="wrap">
+    <div class="sh mono"><span>04 — Packaging</span><span>Bloque</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>Mockups</b>Generados con ChatGPT a partir de los planos y las decisiones del Brand Book.</p></div>
+      <div class="c-text">
+        <h2 id="pk">Cuatro piezas que quedan bien juntas en el tocador.</h2>
+        <p>Quería que el packaging fuera lo más reconocible de la marca y que apeteciera tenerlo a la vista, así que lo pensé como conjunto: <b>Bloque</b>, una planta cuadrada común de 5 × 5 cm con esquinas suavizadas y alturas que cambian según el producto. Juntas, las cuatro piezas forman una silueta escalonada propia de la marca.</p>
+        <ul class="spec" style="border-color:var(--pa)">
+          <li><b class="mono">Materiales</b><span>Vidrio esmerilado, por la sensación de lujo y su reciclabilidad; tapa de aluminio anodizado.</span></li>
+          <li><b class="mono">Recarga</b><span>Interior recambiable de aluminio: el envase de vidrio se conserva.</span></li>
+          <li><b class="mono">Dosificación</b><span>Según la textura: bomba oculta en limpiador y protector, bomba airless en el sérum y tarro airless en la crema.</span></li>
+          <li><b class="mono">Cartón</b><span>Caja plegable en grafito, con el aura en el frente y un QR que lleva a la rutina.</span></li>
+        </ul>
+      </div>
+      <div class="c-full">
+        <div class="g2" style="margin-top:64px">
+          <button class="zoom" data-cap="FIG. 06 — Limpiador con bomba oculta bajo la tapa."><img src="img/mock-limpiador.webp" width="1088" height="1445" loading="lazy" alt="Mockup del limpiador PAUCA con la tapa de aluminio levantada sobre la bomba."></button>
+          <button class="zoom" data-cap="FIG. 07 — Protector solar."><img src="img/mock-protector.webp" width="1086" height="1448" loading="lazy" alt="Mockup de dos envases de protector solar PAUCA."></button>
+        </div>
+        <figure style="margin-top:var(--g)"><button class="zoom" data-cap="FIG. 08 — Cartones por pieza, en grafito, con el aura en el frente."><img src="img/mock-cartones.webp" width="1446" height="1087" loading="lazy" alt="Mockup de las cuatro cajas de cartón grafito de PAUCA con una mancha azul difusa en el frente."></button></figure>
+        <p class="mono" style="margin-top:12px;color:var(--ti)">Fig. 06–08 — Limpiador · Protector solar · Cartones</p>
+        <div class="g2">
+          <figure><button class="zoom" data-cap="FIG. 09 — Forma y proporción: planta común, alturas modulares."><img src="img/bb-forma.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con los cuatro envases dibujados de frente y en planta."></button><figcaption><span class="mono" style="color:var(--pa)">Fig. 09 — Forma y proporción</span></figcaption></figure>
+          <figure><button class="zoom" data-cap="FIG. 10 — Por qué cada material, con fuentes."><img src="img/bb-materiales.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book que justifica el vidrio esmerilado, el aluminio, el interior recambiable y el cartón."></button><figcaption><span class="mono" style="color:var(--pa)">Fig. 10 — Materiales</span></figcaption></figure>
+        </div>
+        <figure><button class="zoom" data-cap="FIG. 11 — Troquel del cartón del limpiador."><img src="img/bb-carton.webp" width="1600" height="900" loading="lazy" alt="Página del Brand Book con el cartón del limpiador desplegado y sus medidas."></button>
+          <figcaption><span class="mono" style="color:var(--pa)">Fig. 11 — Cartón desplegado</span><em>El Brand Book llega hasta el troquel de cada caja: esencia, logotipo, color, tipografía, aura, iconografía, maquetación, dirección de arte y packaging.</em></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE II ================= -->
+<section class="part" id="producto" aria-labelledby="p2" style="margin-top:0">
+  <div class="aura a-so"></div>
+  <div class="wrap">
+    <div><p class="mono">Parte II</p><h2 id="p2">El producto</h2></div>
+    <p class="desc">Una web que construye tu rutina, explica cada paso y deja la última palabra a quien la usa.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="sh mono"><span>05 — Alcance</span><span>Mi rutina · Tienda · Guía</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Un constructor de rutinas que explica cada paso.</h2>
+        <p>Acoté el alcance a lo que demuestra la idea: una rutina base de cuatro productos y cuatro activos que se añaden de uno en uno. <b>Mi rutina</b> está diseñada completa; la Tienda y la Guía, en sus pantallas clave. Web responsive, primero para móvil.</p>
+        <div class="stats">
+          <div><strong>18+5</strong><span>pantallas: móvil y escritorio</span></div>
+          <div><strong>4</strong><span>flujos en el prototipo: construir, editar, añadir un activo y comprar</span></div>
+          <div><strong>5</strong><span>preguntas de perfil, sin registro: el correo solo si quieres guardarla</span></div>
+        </div>
+      </div>
+      <div class="c-full phones">
+        <button class="zoom" data-cap="FIG. 12 — Bienvenida: propósito y lema."><img src="img/scr-m00.webp" width="720" height="1600" loading="lazy" alt="Pantalla de bienvenida con el logotipo sobre el aura y el título «Que cuidar la piel deje de ser una apuesta»."></button>
+        <button class="zoom" data-cap="FIG. 13 — Perfil: una pregunta por pantalla."><img src="img/scr-m03.webp" width="720" height="1600" loading="lazy" alt="Pantalla de la primera pregunta del perfil, «¿Cómo notas tu piel a media tarde?», con cinco opciones."></button>
+        <button class="zoom" data-cap="FIG. 14 — Tu rutina: cada paso con su motivo."><img src="img/scr-m04.webp" width="720" height="2394" loading="lazy" alt="Pantalla «Tu rutina» con tres pasos de mañana, el bloque de activos para más adelante y el botón «Comprar mi rutina»."></button>
+        <button class="zoom" data-cap="FIG. 15 — El «por qué» de un paso, con su fuente."><img src="img/scr-m05.webp" width="720" height="1600" loading="lazy" alt="Pantalla que explica por qué el limpiador está en la rutina, con un bloque pendiente de fuente."></button>
+      </div>
+      <p class="c-full mono" style="margin-top:16px;color:var(--mut)">Fig. 12–15 — Bienvenida · Perfil · Tu rutina · Por qué</p>
+      <div class="c-full sample" role="note"><span class="mono">Sobre los textos de muestra</span><span>Precios, referencias y explicaciones aparecen marcados como «MUESTRA» o «pendiente de fuente». Es intencionado: PAUCA no da pautas de cuidado de la piel sin respaldo profesional, y en un proyecto conceptual no las invento.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>06 — Estructura</span><span>Mapa y flujo</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>Criterio</b>Mi rutina es la entrada principal y la primera pestaña: el producto gira en torno a ella. La Tienda y la Guía están siempre a un toque.</p></div>
+      <div class="c-text">
+        <h2>La rutina en el centro.</h2>
+        <p>Tres secciones y dos niveles como máximo. El menú y el carrito, en la cabecera, dan acceso al perfil y a la compra desde cualquier pantalla.</p>
+      </div>
+      <div class="c-full map">
+        <div class="root">Inicio<small>Bienvenida · Portada</small></div>
+        <div class="branches">
+          <div class="br full"><span class="mono">Flujo completo</span><h3>Mi rutina</h3><ul>
+            <li>Empezar</li><li>Perfil · 5 preguntas</li><li>Tu rutina · mañana y noche</li><li>El «por qué» de cada paso</li>
+            <li>Editar un paso</li><li>Añadir un activo · compatibilidad y plan</li><li>Guardar, sin cuenta</li><li>Resumen de compra</li></ul></div>
+          <div class="br key"><span class="mono">Pantallas clave</span><h3>Tienda</h3><ul><li>Ficha de producto · ¿Encaja en tu rutina?</li><li>Carrito</li><li>Primera semana</li></ul></div>
+          <div class="br key"><span class="mono">Pantallas clave</span><h3>Guía</h3><ul><li>Artículo con autoría, fuentes y certeza</li></ul>
+            <span class="mono" style="margin-top:20px;color:var(--mut)">Cabecera</span><ul><li>Menú · Mi perfil</li><li>Carrito</li></ul></div>
+        </div>
+        <p class="legend mono"><span><i style="background:var(--de)"></i>Flujo completo</span><span><i style="background:var(--pa);border:1px solid var(--ti)"></i>Pantallas clave</span></p>
+      </div>
+      <div class="c-full" style="margin-top:96px">
+        <h3>Flujo principal: construir la rutina</h3>
+        <div class="flow">
+          <div class="step"><div class="dot"></div><h4>Bienvenida</h4><p>Propósito de la marca y la acción principal: empezar.</p></div>
+          <div class="step"><div class="dot"></div><h4>Empezar</h4><p>Qué va a pasar y cuánto se tarda. Sin registro.</p></div>
+          <div class="step"><div class="dot"></div><h4>Perfil</h4><p>Cinco preguntas, una por pantalla. Se puede saltar o responder «No lo tengo claro».</p></div>
+          <div class="step"><div class="dot"></div><h4>Tu rutina</h4><p>Mañana y noche, con el motivo de cada paso siempre visible.</p></div>
+          <div class="step"><div class="dot"></div><h4>Y después…</h4><p>Desde la rutina, la persona decide qué hacer:</p></div>
+        </div>
+        <div class="outs" aria-label="Acciones desde Tu rutina">
+          <div class="on">Ver el «por qué»</div><div>Editar un paso</div><div>Añadir un activo</div><div>Guardar</div><div>Comprar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="demo">
+    <div class="sh mono"><span>07 — Pruébalo</span><span>Prototipo en código</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Cinco preguntas, una rutina con su porqué.</h2>
+        <p>Esta demo reproduce en código la lógica que definí en la fase de estructura. Responde y mira cómo cambia la rutina: qué entra, qué se queda para más adelante y qué avisos aparecen.</p>
+      </div>
+      <div class="c-full demo">
+        <div>
+          <h3>Las reglas</h3>
+          <ol class="rules">
+            <li><span class="mono">L1</span><span>Limpiador y crema forman siempre la rutina base.</span></li>
+            <li><span class="mono">L2</span><span>El protector solar va en la rutina de mañana.</span></li>
+            <li><span class="mono">L3</span><span>El sérum se propone según lo que quieras cuidar primero. Con «Solo lo básico» o «Lo mínimo» no entra, y se explica por qué.</span></li>
+            <li><span class="mono">L4</span><span>Los activos nunca se añaden solos: quedan «para más adelante».</span></li>
+            <li><span class="mono">L5</span><span>Si la piel se irrita a menudo o no lo tienes claro, se avisa antes de cualquier activo.</span></li>
+            <li><span class="mono">L6</span><span>Si ya tienes una rutina completa, se propone revisar lo que usas en vez de comprarlo todo.</span></li>
+          </ol>
+          <p class="note"><b>Demo simplificada</b>Las reglas son de muestra, no pautas de cuidado: la combinación real se definiría con fuente profesional.</p>
+        </div>
+        <div class="app"><div class="aura a-de"></div>
+          <div class="dev" id="dev" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>08 — De wireframe a pantalla</span><span>Skeleton · Surface</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Primero la estructura, después la marca.</h2>
+        <p>Resolví la jerarquía y el contenido en baja fidelidad, en escala de grises, antes de aplicar la identidad. En alta fidelidad entran el sistema de color, la tipografía de la marca, el aura en segundo plano y los estados de cada componente.</p>
+      </div>
+      <div class="c-full wf">
+        <figure class="pair" style="margin-top:0"><div class="tags mono"><span>Baja</span><span>Alta</span></div>
+          <button class="zoom" data-cap="FIG. 16 — Tu rutina en baja fidelidad."><img src="img/wf-m04.webp" width="720" height="2080" loading="lazy" alt="Wireframe en grises de la pantalla «Tu rutina»."></button>
+          <button class="zoom" data-cap="FIG. 16 — Tu rutina en alta fidelidad."><img src="img/scr-m04.webp" width="720" height="2394" loading="lazy" alt="Pantalla «Tu rutina» en alta fidelidad."></button>
+          <figcaption><span class="mono">Fig. 16 — Tu rutina</span></figcaption></figure>
+        <figure class="pair" style="margin-top:0"><div class="tags mono"><span>Baja</span><span>Alta</span></div>
+          <button class="zoom" data-cap="FIG. 17 — Compatibilidad en baja fidelidad."><img src="img/wf-m12.webp" width="720" height="1600" loading="lazy" alt="Wireframe en grises de la pantalla de compatibilidad."></button>
+          <button class="zoom" data-cap="FIG. 17 — Compatibilidad en alta fidelidad."><img src="img/scr-m12.webp" width="720" height="1600" loading="lazy" alt="Pantalla de compatibilidad en alta fidelidad."></button>
+          <figcaption><span class="mono">Fig. 17 — Compatibilidad</span></figcaption></figure>
+        <figure class="pair" style="margin-top:0"><div class="tags mono"><span>Baja</span><span>Alta</span></div>
+          <button class="zoom" data-cap="FIG. 18 — Plan de un activo en baja fidelidad."><img src="img/wf-m11.webp" width="720" height="1920" loading="lazy" alt="Wireframe en grises de la pantalla del plan para añadir un activo."></button>
+          <button class="zoom" data-cap="FIG. 18 — Plan de un activo en alta fidelidad."><img src="img/scr-m11.webp" width="720" height="1912" loading="lazy" alt="Pantalla del plan para añadir un activo en alta fidelidad."></button>
+          <figcaption><span class="mono">Fig. 18 — Plan de un activo</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>09 — Decisiones</span><span>Cuatro, con su porqué</span></div>
+    <h2 style="max-width:16em">Cuatro decisiones que diferencian la experiencia.</h2>
+
+    <div class="dec">
+      <div><p class="mono num">01 · Explicar y respetar</p><h3>Recomendar también es saber decir «no hace falta».</h3>
+        <p>Si la rutina funciona sin un producto, PAUCA no lo añade y lo dice, pero quien la usa puede añadirlo igualmente. La investigación apuntaba a que la guía se acepta como orientación, no como decisión cerrada.</p></div>
+      <div class="stage"><div class="aura a-de"></div><button class="zoom" data-cap="FIG. 19 — «Ahora no lo necesitas», con la opción de añadirlo igualmente."><img src="img/scr-m07.webp" width="720" height="1600" loading="lazy" alt="Pantalla «Ahora no lo necesitas» sobre el sérum, con los botones «Entendido» y «Añadirlo igualmente»."></button></div>
+    </div>
+
+    <div class="dec">
+      <div><p class="mono num">02 · Transparencia</p><h3>Decir con qué certeza sabemos algo.</h3>
+        <p>Combinar activos era la duda más repetida y la peor respaldada. Por eso cada combinación muestra su estado: <i>con fuente</i>, <i>sin fuente</i> o <i>pendiente</i>, con forma y texto, no solo color. Sin información fiable, no se recomienda.</p></div>
+      <div class="stage"><div class="aura a-de"></div><button class="zoom" data-cap="FIG. 20 — Compatibilidad con tres niveles de certeza."><img src="img/scr-m12.webp" width="720" height="1600" loading="lazy" alt="Pantalla «¿Va bien con tu rutina?» con tres combinaciones marcadas «con fuente», «sin fuente» y «pendiente»."></button></div>
+    </div>
+
+    <div class="dec">
+      <div><p class="mono num">03 · Prudencia</p><h3>Un activo cada vez, con plan.</h3>
+        <p>Empezar despacio era la norma más compartida. Añadir un activo es aceptar un plan por fases, con qué observar y cuándo consultar a un profesional. Hasta terminarlo no se puede añadir otro.</p></div>
+      <div class="stage"><div class="aura a-de"></div><button class="zoom" data-cap="FIG. 21 — Plan por fases para introducir un activo."><img src="img/scr-m11.webp" width="720" height="1912" loading="lazy" alt="Pantalla «Retinoide, poco a poco» con un aviso previo y un plan de tres fases."></button></div>
+    </div>
+
+    <div class="dec">
+      <div><p class="mono num">04 · Confianza</p><h3>Comprar sin trampas.</h3>
+        <p>El resumen pide desmarcar lo que ya se tiene y no añade nada por tu cuenta: la promesa de la marca, llevada a la interfaz.</p></div>
+      <div class="stage"><div class="aura a-de"></div><button class="zoom" data-cap="FIG. 22 — Resumen de compra: «Desmarca lo que ya tienes»."><img src="img/scr-m08.webp" width="720" height="1778" loading="lazy" alt="Pantalla «Tu rutina, en resumen» con tres productos marcados y el botón «Añadir al carrito»."></button></div>
+    </div>
+
+    <figure style="margin-top:96px"><button class="zoom" data-cap="FIG. 23 — En escritorio, el «por qué» se abre en un panel junto a la rutina."><img src="img/scr-d05.webp" width="1440" height="1152" loading="lazy" alt="Pantalla de escritorio «Tu rutina» con la lista de pasos a la izquierda y el panel del «por qué» a la derecha." style="box-shadow:0 0 0 1px var(--ti);border-radius:16px"></button>
+      <figcaption><span class="mono">Fig. 23 — Tu rutina en escritorio</span><em>El «por qué» se abre en un panel junto a la rutina, sin perder el contexto.</em></figcaption></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>10 — Design system</span><span>Múltiplos de 8</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>En Figma</b>Colores, espaciados y radios son variables; los componentes están enlazados a ellas.</p></div>
+      <div class="c-text">
+        <h2>Del Brand Book a la interfaz.</h2>
+        <p>Traduje la identidad a un sistema pequeño y completo para este alcance: 5 colores, 9 espacios y 4 radios como variables, 15 estilos de texto y 9 componentes con sus variantes. El aura, que en la marca es protagonista, en la interfaz se queda arriba y en segundo plano: el contenido manda.</p>
+      </div>
+      <figure class="c-full"><button class="zoom fade" data-cap="FIG. 24 — Fundamentos del design system."><img src="img/ds-fundamentos.webp" width="1600" height="2102" loading="lazy" alt="Página de fundamentos del design system con la paleta, los quince estilos de texto, la escala de espaciado y los radios."></button>
+        <figcaption><span class="mono">Fig. 24 — Fundamentos: color, tipografía, espaciado y radios</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>11 — Validación</span><span>Nielsen · WCAG 2.2 AA</span></div>
+    <div class="grid">
+      <div class="c-side"><p class="note"><b>Límite</b>Es una revisión experta, no una prueba con personas. Dejé propuesta una prueba moderada con cinco participantes y tres tareas.</p></div>
+      <div class="c-text">
+        <h2>Revisar antes de dar nada por bueno.</h2>
+        <p>Evalué el prototipo con los principios de Nielsen y con WCAG 2.2 AA: 12 problemas, 11 corregidos. El más interesante enfrentaba marca y accesibilidad: según mi estimación, el aura a plena intensidad dejaba el carrito y algunos rótulos bajo el contraste mínimo. Bajé su intensidad donde hacía falta: el aura se ve más suave, pero todo se lee.</p>
+        <p>Además: estado de foco y nombres accesibles en los componentes, carrito editable, una sola salida por pantalla y lenguaje neutro, como «No lo tengo claro».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="proceso">
+    <div class="sh mono"><span>12 — Cómo trabajé</span><span>13 fases</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Trabajo individual, con la IA como herramienta.</h2>
+        <p>Organicé el proyecto en trece fases, del naming a este caso, y no pasé de una a otra sin cerrarla. Usé la IA para trabajar más rápido sin renunciar al criterio.</p>
+        <div class="cards">
+          <div class="card"><span class="mono">Lo que hice yo</span><p>La dirección y todas las decisiones: nombre, territorio, identidad, packaging, alcance, flujos y qué corregir. Elegí entre propuestas, corregí y aprobé cada pieza, y creé los mockups de producto.</p></div>
+          <div class="card"><span class="mono">En qué me ayudó la IA</span><p>Con Claude: investigación documental y escucha social, propuestas entre las que elegir, maquetación del Brand Book, construcción de pantallas en Figma según mis decisiones, documentación y revisión. Con ChatGPT: los mockups realistas.</p></div>
+        </div>
+        <p style="margin-top:32px">Las reglas: no inventar datos, separar evidencia de hipótesis y marcar como pendiente lo que necesita fuente profesional. En cuidado de la piel, no recomendar nada sin respaldo es una decisión de diseño.</p>
+      </div>
+      <div class="c-full">
+        <ol class="phases" aria-label="Las 13 fases del proyecto" style="list-style:none">
+          <li class="ph"><b>00</b><strong>Naming</strong><span>PAUCA, «pocas cosas»</span></li>
+          <li class="ph"><b>01</b><strong>Discovery</strong><span>Investigación documental</span></li>
+          <li class="ph"><b>02</b><strong>Strategy</strong><span>Propósito, públicos y principios</span></li>
+          <li class="ph"><b>03</b><strong>Identity</strong><span>Logotipo, color y tipografía</span></li>
+          <li class="ph"><b>04</b><strong>Art direction</strong><span>Aura, imagen y packaging</span></li>
+          <li class="ph p"><b>05</b><strong>Scope</strong><span>Catálogo y requisitos</span></li>
+          <li class="ph p"><b>06</b><strong>Structure</strong><span>Mapa, navegación y flujos</span></li>
+          <li class="ph p"><b>07</b><strong>Skeleton</strong><span>Wireframes</span></li>
+          <li class="ph p"><b>08</b><strong>Surface</strong><span>Alta fidelidad</span></li>
+          <li class="ph p"><b>09</b><strong>Design system</strong><span>Tokens y componentes</span></li>
+          <li class="ph p"><b>10</b><strong>Prototype</strong><span>Cuatro flujos</span></li>
+          <li class="ph p"><b>11</b><strong>Validation</strong><span>Nielsen y WCAG 2.2</span></li>
+          <li class="ph c"><b>12</b><strong>Case study</strong><span>Este caso</span></li>
+        </ol>
+        <p class="legend mono"><span><i style="background:var(--so)"></i>Marca</span><span><i style="background:var(--de)"></i>Producto digital</span><span><i style="background:var(--in)"></i>Caso</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh mono"><span>13 — Qué me llevo</span><span>Siguientes pasos</span></div>
+    <div class="grid">
+      <div class="c-text">
+        <h2>Lo que haría a continuación.</h2>
+        <ul class="list">
+          <li><b>Probar con personas.</b> Comprobar si entienden el «por qué» con sus palabras y si el plan de activos les da seguridad o les frena.</li>
+          <li><b>Cerrar las fuentes.</b> Sustituir los bloques pendientes por contenido revisado por profesionales, empezando por las combinaciones de activos.</li>
+          <li><b>Revisar el canal.</b> En España se compra cosmética sobre todo en tienda física: el QR del envase y la rutina podrían unir los dos mundos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="mono" style="color:var(--ti)">El lema</p>
+    <p class="claim">Care with intention.</p>
+    <svg class="logo big" viewBox="20.00 20.06 1114.46 286.35" role="img" aria-label="pauca."><path d="M517.51 265.48C513.55 265.97 500.6 266.08 497.25 265.66C490.23 264.78 480.31 261.91 474.94 259.22C470.99 257.23 464.64 252.5 461.43 249.17C454.6 242.04 450.51 233.59 447.9 221.2C446.9 216.44 446.76 214.35 446.78 204.75C446.8 195.08 446.96 192.82 448.16 186C450.7 171.52 455.73 155.18 466.25 127.25C469.46 118.72 473.66 107.59 475.57 102.52C482.57 83.94 485.19 73.27 484.05 67.91C482.84 62.26 479.18 59.16 473.08 58.66C467.28 58.18 460.62 60.38 453.25 65.23C446.13 69.91 439.25 76.09 429.04 86.97L422.5 93.95L422.49 103.6C422.48 132.13 416.8 156.21 403.37 184.75C394.53 203.52 384.01 219.43 372.83 230.93C352.39 251.95 329.49 262.14 302.75 262.12C283.19 262.1 267.26 257.24 253.53 247.11C248.23 243.2 245.07 239.8 241.05 233.72C237.13 227.78 234.98 223 233.11 216.04C231.95 211.68 231.82 210.34 231.79 201.25C231.75 192.4 231.88 190.71 232.91 186.55C236.38 172.44 242.21 162.33 253.25 151.23C263.03 141.4 272.44 135.09 286.78 128.75C298.2 123.69 306.21 121.39 327.75 117C349.12 112.63 356.35 110.53 365.77 105.96C374.53 101.71 385.6 93.79 385.92 91.54C386.18 89.7 383.6 83.28 381.01 79.34C378.25 75.15 372.99 69.94 368.81 67.27C355.74 58.91 336.45 56.07 319.5 60.03C301.74 64.17 288.76 72.92 280.16 86.56C279.01 88.38 277.7 90.01 277.25 90.18C276.17 90.6 274.85 89.87 265.78 83.86C261.54 81.05 256.71 77.91 255.05 76.88C250.89 74.31 250.76 73.5 253.72 68.61C257.16 62.92 262.19 56.89 268.73 50.6C282.34 37.52 299.84 28.87 320.75 24.9C325.93 23.92 328.36 23.76 338.5 23.76C353.72 23.76 362.91 25.09 373.67 28.83C392.18 35.28 405.15 45.65 413.07 60.34C414.45 62.9 415.81 65.13 416.1 65.31C416.38 65.49 420.63 61.46 425.55 56.36C439.96 41.43 450.15 34.15 463.03 29.6C475.34 25.26 489.81 25.6 499.41 30.46C508.68 35.14 514.5 42.65 517.01 53.15C520.66 68.44 518.03 81.61 502.52 125.75C492.98 152.9 487.22 171.77 484.92 183.5C483.26 191.93 483.26 204.18 484.92 209.5C486.66 215.09 488.78 218.68 492.22 221.89C500.81 229.91 514.25 231.93 531.01 227.73C543.22 224.67 556.72 217.5 569.5 207.28C585.48 194.5 605.32 170.48 614.88 152.35L616.25 149.75L616.5 96.08L616.75 42.41L617.93 41.46C619.04 40.56 620.12 40.5 636.06 40.5C652.33 40.5 653.04 40.54 654 41.5C654.99 42.49 655 43.17 655 148.42C655 250.7 654.97 254.37 654.08 255.18C653.25 255.93 651.4 256 635.47 255.88L617.78 255.75L617.15 254.5C616.66 253.54 616.51 247.08 616.51 226.59C616.5 204.04 616.39 199.95 615.8 200.09C615.42 200.18 613.11 202.76 610.68 205.82C599.26 220.19 584.57 234.24 571.4 243.41C554.57 255.13 534.32 263.42 517.51 265.48ZM59.36 305.36C58.54 306.18 56.98 306.26 40.61 306.38C26.84 306.48 22.46 306.36 21.5 305.86L20.25 305.22L20.12 168.69L20 32.16L21.05 31.2C22.05 30.3 23.1 30.25 40.04 30.25H57.97L59.11 31.39C60.21 32.48 60.26 32.9 60.4 42.26C60.5 48.45 60.75 52 61.07 52C61.35 52 63.85 49.62 66.63 46.71C69.41 43.8 74.26 39.49 77.41 37.12C95.28 23.7 118.2 17.99 143.25 20.73C151.05 21.58 153.62 22.07 160.5 23.98C182.12 29.98 200.43 42.3 213.14 59.39C224.36 74.47 230.46 89.37 234.07 110.5C234.95 115.64 234.95 135.41 234.07 141.25C233.34 146.1 231.22 154.66 229.29 160.57C225.03 173.62 216.7 187.59 207.35 197.37C197.83 207.32 189.09 213.75 177.25 219.5C166.41 224.77 157.9 227.37 145.25 229.28C137.74 230.41 122.63 230.41 115.31 229.28C95.47 226.21 78.7 218.35 65.1 205.74C62.84 203.65 61.27 202.53 60.98 202.82C60.7 203.1 60.46 223.52 60.38 253.88C60.26 301.66 60.2 304.51 59.36 305.36ZM971 261.1C967.24 261.92 964.11 262.17 956 262.28C942.26 262.47 936.11 261.65 925.58 258.21C911.09 253.49 899.25 245.22 890.69 233.85C886.2 227.9 883.76 223.16 881.06 215.23C878.4 207.36 877.5 201.9 877.5 193.56C877.51 184.93 878.46 178.65 880.77 172C883.09 165.31 885.19 161.32 889.22 155.96C900.48 140.96 918.73 130.22 943.75 123.85C955.79 120.79 968.76 118.89 990.5 117.02C993.94 116.72 1001.46 115.99 1007.21 115.4C1015.05 114.59 1018.01 114.38 1019.01 112.88C1019.67 111.88 1019.48 110.32 1019.28 107.63C1017.55 84.1 1000.78 69.16 973.09 66.49C958.13 65.05 942.09 68.97 931.75 76.61C926.08 80.79 922.78 84.55 918.75 91.41C917.38 93.74 915.86 95.9 915.39 96.19C914.68 96.63 911.7 95.31 899.64 89.24C888.56 83.67 884.95 82.05 884.63 79.93C884.44 78.74 885.29 77.4 886.44 75.12C892.54 62.99 902.45 51.83 913.75 44.37C932.21 32.17 955.05 27.15 980.25 29.74C993.26 31.08 1000.9 33.1 1012.66 38.3C1034.45 47.94 1049.22 66.08 1055.18 90.5C1058.34 103.43 1058.19 99.17 1058.37 179.93C1058.52 246.04 1058.46 253.74 1057.76 254.81L1056.98 256H1039.32C1022.84 256 1021.6 255.94 1020.83 255.09C1020.1 254.28 1020 252.42 1020 239.09C1020 226.1 1019.9 224 1019.26 224C1018.85 224 1018.03 224.96 1017.44 226.12C1016.25 228.47 1012.02 234.9 1010.13 237.25C1006.99 241.15 999.83 247.85 995.93 250.52C987.86 256.05 981.24 258.86 971 261.1ZM790.33 261.23C778.41 262.79 763.04 261.91 750.75 258.96C737.77 255.84 724.07 249.39 713.42 241.38C707.92 237.26 698.2 227.78 694.22 222.7C683.1 208.45 675.42 192.43 671.59 175.48C669.01 164.07 668.77 161.65 668.77 147.75C668.77 133.51 669.31 129 672.53 116.3C677.52 96.62 688.14 77.89 702.4 63.61C719.54 46.46 740.51 36.56 765.63 33.75C778.9 32.27 790.31 33.16 804 36.77C829.43 43.46 852.65 62.04 864.79 85.4C866.69 89.06 867.1 90.23 866.68 90.9C865.92 92.13 863.36 93.74 853 99.53C838.95 107.38 836.84 108.47 835.73 108.49C834.97 108.5 833.76 107.07 831.12 103.04C817.98 83.05 797.61 72.26 774.75 73.18C764.57 73.59 755.76 75.74 747.76 79.8C730.13 88.73 716.52 105.02 710.83 124C705.53 141.68 705.91 157.97 712.02 175.25C714.07 181.03 716.35 185.54 720.24 191.48C730.5 207.14 745.64 217.47 764 221.33C769.24 222.44 782.86 222.56 788.5 221.55C806.45 218.35 823.59 206.4 832.59 190.81C835.14 186.38 835.9 185.5 837.14 185.5C837.68 185.5 842.2 187.78 847.18 190.57C852.17 193.36 858.9 197.13 862.14 198.94C866.64 201.45 868.11 202.53 868.35 203.47C868.8 205.26 864.4 213.64 859.15 221C853.24 229.29 842.89 239.35 834.45 245C821.33 253.81 807.13 259.03 790.33 261.23ZM121 192.19C125.11 192.71 137.87 192.01 142.62 191.01C169.85 185.27 190.36 163.87 194.96 136.4C196.2 129.01 195.6 116.96 193.55 107.94C190.32 93.74 179.13 77.86 166.5 69.55C154.91 61.93 144.77 58.64 131.39 58.15C101.97 57.07 75.42 73.59 64.54 99.74C58.87 113.37 57.97 132.29 62.33 146.2C69.51 169.07 89.49 186.43 113.87 190.97C116.83 191.52 120.04 192.07 121 192.19ZM297.74 224.51C301.71 225.08 310.88 224.69 315.85 223.75C331.47 220.79 345.51 211.89 358.48 196.75C372.25 180.67 382.54 158.13 386.44 135.5C387.81 127.57 388.21 123.19 387.61 122.82C387.34 122.65 384.22 124.45 380.68 126.81C372.44 132.32 363.13 136.86 353.71 139.95C349.61 141.3 338.26 144.25 328.5 146.52C318.74 148.78 308.4 151.39 305.54 152.32C296.24 155.34 286.52 160.9 279.86 167.01C266.91 178.88 263.09 197.17 270.98 209.48C275.91 217.15 286.05 222.85 297.74 224.51ZM951.26 224.46C953.45 224.7 957.05 224.79 959.25 224.66C986.94 223.07 1009.76 203.67 1017.81 174.88C1018.99 170.65 1019.13 169.19 1019.36 158.13C1019.56 148.87 1019.48 145.82 1019 145.25C1018.2 144.28 1013.14 144.28 999.75 145.24C979.29 146.7 972.95 147.48 960.54 150.02C951 151.97 944.34 154.07 938.77 156.86C927.58 162.48 922.4 167.19 918.27 175.5C915.73 180.62 915.25 183.03 915.29 190.25C915.33 197.23 916.16 200.81 918.77 205.31C920.63 208.51 924.68 213.13 927.61 215.39C933.41 219.87 943.08 223.57 951.26 224.46ZM1115.61 257.01C1111 258.43 1103.95 258.34 1099.2 256.81C1090.81 254.09 1083.9 246.92 1081.77 238.73C1080.67 234.53 1080.77 227.84 1081.99 223.89C1083.73 218.26 1088.62 212.05 1093.87 208.81C1097.61 206.49 1102.96 205 1107.52 205C1115.45 205 1121.38 207.48 1126.74 213.02C1130.63 217.05 1133.17 222.04 1134.1 227.48C1134.62 230.5 1134.59 231.8 1133.91 235.79C1132.91 241.64 1131.26 245.12 1127.58 249.11C1124.08 252.9 1119.82 255.71 1115.61 257.01Z" fill="url(#grad)"/></svg>
+    <div class="row"><a href="../../index.html">Claudia Erustes Barba · Diseño de producto digital y marca</a><a href="../../index.html#trabajo">← Volver a proyectos</a></div>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Imagen ampliada">
+  <button type="button" id="close" aria-label="Cerrar">×</button>
+  <img id="vimg" src="" alt="">
+  <p id="vcap" class="mono"></p>
+</dialog>
+<script>
+{
+  const d=document.getElementById('viewer'),vi=document.getElementById('vimg'),vc=document.getElementById('vcap');let last=null;
+  document.querySelectorAll('.zoom').forEach(b=>{
+    const im=b.querySelector('img');b.setAttribute('aria-label','Ampliar: '+(b.dataset.cap||im.alt));
+    b.addEventListener('click',()=>{last=b;vi.src=im.currentSrc||im.src;vi.alt=im.alt;vc.textContent=b.dataset.cap||'';if(d.showModal)d.showModal();});
+  });
+  document.getElementById('close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',()=>{if(last)last.focus();});
+  // ---- Demo del constructor ----
+  const Q=[
+    {k:'p1',t:'¿Cómo notas tu piel a media tarde?',o:['Tirante','Cómoda','Con brillo en algunas zonas','Con brillo en general','No lo tengo claro']},
+    {k:'p2',t:'¿Se te irrita o enrojece con facilidad?',o:['A menudo','A veces','Casi nunca','No lo tengo claro']},
+    {k:'p3',t:'¿Qué te gustaría cuidar primero?',o:['Hidratación','Luminosidad','Textura','Solo lo básico','No lo tengo claro']},
+    {k:'p4',t:'¿Cuánto tiempo quieres dedicarle?',o:['Lo mínimo','Unos minutos','Me gusta dedicarle tiempo']},
+    {k:'p5',t:'¿Usas ya algún producto?',o:['Ninguno','Algunos','Una rutina completa']}
+  ];
+  const dev=document.getElementById('dev');const A={};let i=0,mom='m';
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function ask(f){
+    const q=Q[i];
+    dev.innerHTML=`<p class="mono k">Pregunta ${i+1} de ${Q.length}</p><div class="bar" aria-hidden="true">${Q.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+    <fieldset><legend>${esc(q.t)}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${q.k}" value="${esc(o)}" ${A[q.k]===o?'checked':''}>${esc(o)}</label>`).join('')}</fieldset>
+    <div class="acts">${i>0?'<button type="button" class="btn" id="bk">Atrás</button>':''}<button type="button" class="btn pri" id="nx" ${A[q.k]?'':'disabled'}>${i<Q.length-1?'Siguiente':'Ver mi rutina'}</button></div>
+    <button type="button" class="lnk" id="sk">Saltar esta pregunta</button>`;
+    dev.querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{A[q.k]=r.value;dev.querySelector('#nx').disabled=false;}));
+    dev.querySelector('#nx').addEventListener('click',()=>{i++;i<Q.length?ask(true):result(true);});
+    dev.querySelector('#sk').addEventListener('click',()=>{A[q.k]='No lo tengo claro';i++;i<Q.length?ask(true):result(true);});
+    const bk=dev.querySelector('#bk');if(bk)bk.addEventListener('click',()=>{i--;ask(true);});
+    if(f)dev.querySelector('input').focus();
+  }
+  function result(f,seg){
+    const unsure=Object.values(A).includes('No lo tengo claro')||Object.keys(A).length<Q.length;
+    const minimal=A.p4==='Lo mínimo',basic=A.p3==='Solo lo básico';
+    const serum=!(minimal||basic);
+    const focus=['Hidratación','Luminosidad','Textura'].includes(A.p3)?A.p3.toLowerCase():null;
+    const m=[['Limpiador','Prepara la piel para el resto de pasos.']];
+    if(serum)m.push(['Sérum',focus?`Elegido para cuidar primero la ${focus}.`:'Un paso más, porque quieres dedicarle unos minutos.']);
+    m.push(['Crema','Mantiene la piel cuidada después de limpiarla.'],['Protector solar','Siempre por la mañana.']);
+    const n=[['Limpiador','Retira lo que queda del día.']];if(serum)n.push(m[1]);n.push(['Crema','Cierra la rutina de noche.']);
+    const list=mom==='m'?m:n;
+    const tol=A.p2==='A menudo'||A.p2==='No lo tengo claro';
+    dev.innerHTML=`<p class="mono k">Mi rutina</p><h4 tabindex="-1" style="font:600 24px/32px var(--fd);margin-top:8px">Tu rutina</h4>
+    <p style="font-size:14px;line-height:22px;color:var(--mut)">${unsure?'Ajustada con lo que sabemos. Puedes completar el perfil después.':'Ajustada con lo que nos has contado.'}</p>
+    <div class="seg" role="group" aria-label="Momento del día"><button type="button" aria-pressed="${mom==='m'}" data-m="m">Mañana</button><button type="button" aria-pressed="${mom==='n'}" data-m="n">Noche</button></div>
+    ${list.map((s,j)=>`<div class="stp"><span class="mono">${String(j+1).padStart(2,'0')} · ${mom==='m'?'Mañana':'Noche'}</span><b>${s[0]}</b><small>${s[1]} · MUESTRA</small></div>`).join('')}
+    ${serum?'':`<div class="msg"><span class="mono">Sérum · ahora no lo necesitas</span>${basic?'Has elegido solo lo básico':'Quieres dedicarle lo mínimo'}: tu rutina funciona sin este paso. Puedes añadirlo igualmente.</div>`}
+    ${A.p5==='Una rutina completa'?'<div class="msg"><span class="mono">Ya tienes una rutina</span>Revisa lo que usas antes de comprar: desmarca lo que ya tienes.</div>':''}
+    <div class="msg" style="border-style:solid;background:var(--so);border-color:var(--so)"><span class="mono">Para más adelante · activos</span>${tol?'Te avisaremos antes de empezar cualquier activo: tu piel se irrita con facilidad o no lo tienes claro.':'Cuando tu rutina esté en marcha, añade un activo de uno en uno y con plan.'}<div class="chips"><span>Retinoide</span><span>Exfoliante</span><span>Vitamina C</span><span>Niacinamida</span></div></div>
+    <div class="acts"><button type="button" class="btn" id="rs">Empezar de nuevo</button></div>`;
+    dev.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mom=b.dataset.m;result(false,true);}));
+    if(f)dev.querySelector('h4').focus();if(seg)dev.querySelector('.seg button[aria-pressed=true]').focus();
+    dev.querySelector('#rs').addEventListener('click',()=>{for(const k in A)delete A[k];i=0;mom='m';ask(true);});
+  }
+  ask();
+  const top=document.getElementById('top');const on=()=>top.classList.toggle('on',scrollY>8);addEventListener('scroll',on,{passive:true});on();
+}
+</script>
+</body>
+</html>

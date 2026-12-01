@@ -16,6 +16,7 @@ proyectos/intoxicaciones.html  Guía de intoxicaciones para Dômes Pharma
 proyectos/etiqueta-horsesite.html Etiqueta de producto para Horsesite
 proyectos/merchandising-ue.html  Propuesta de merchandising para la Universidad Europea
 proyectos/uxflow-ai/           Caso de UXFlow AI, con su propio diseño (index.html, img/, fonts/ y design.md)
+proyectos/pauca/               Caso de PAUCA, con el diseño de la marca (index.html, img/, favicon e imagen para compartir)
 imagenes/                      Las imágenes del inicio y de los demás casos
 imagenes/originales/           Retratos que ya no usa la web, por si hacen falta
 documentos/                    Los PDF que se enlazan desde los casos
@@ -50,14 +51,23 @@ Si cambias `--ancho-max`, pruébalo a 1440, 1920 y 2560 px antes de darlo por
 bueno: por debajo de 1500 la página empieza a parecer encajonada y por encima de
 1800 vuelve a soltarse.
 
-## Madrid Habitada y UXFlow AI: páginas con diseño propio
+## Madrid Habitada, UXFlow AI y PAUCA: páginas con diseño propio
 
-Los dos casos viven cada uno en su carpeta, con su HTML, sus estilos, sus
+Los tres casos viven cada uno en su carpeta, con su HTML, sus estilos, sus
 imágenes y, en UXFlow AI, sus fuentes. **No siguen el sistema del porfolio** ni
 la maquetación común de los otros casos: son los rediseños aprobados de cada
 proyecto y se han integrado sin reescribirlos.
 
 Solo se les ha tocado la vuelta al porfolio:
+
+- **PAUCA** (`proyectos/pauca/index.html`): la página reproduce la web de la
+  marca, con su paleta, sus tres familias (Poppins, Bricolage Grotesque e IBM
+  Plex Mono, según el Brand Book) y el aura como único recurso gráfico. Por eso
+  sus rótulos van en IBM Plex Mono en versales, como manda la marca, y no siguen
+  la regla de rótulos del porfolio. «← Proyectos» en la barra y «Volver a
+  proyectos» en el pie llevan a `../../index.html#trabajo`. Incluye una demo en
+  JavaScript del constructor de rutinas, su favicon (la ligadura «au») y su
+  imagen para compartir (`og-image.jpg`).
 
 - **UXFlow AI** (`proyectos/uxflow-ai/index.html`): en la etiqueta `<body>`,
   `data-portfolio-url="../../index.html#trabajo"`. Con eso aparecen
