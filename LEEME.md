@@ -153,7 +153,7 @@ su opacidad.
 los correos reales de los flujos automáticos de International Cosmetic (B2B y
 B2C), Tribujito y Bichobola y, en «Campañas», los envíos semanales de Akon,
 9más5, Canallita, One Dilemma, International Cosmetic, Flippo, Tribujito,
-Vinnalia y Ambvinos (`img/camp-…`), una fila por marca.
+Vinnalia y Ambvinos (la misma empresa, en una sola fila) (`img/camp-…`), una fila por marca.
 
 - `img/`: cada correo en dos tamaños: `nombre.webp` (entero, 600 px de ancho) y
   `nombre-m.webp` (los primeros 1.000 px, para las miniaturas).
