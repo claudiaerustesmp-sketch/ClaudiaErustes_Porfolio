@@ -83,6 +83,23 @@ fuentes se cargan con rutas relativas.
 Las versiones anteriores (la de UXFlow AI y la de Madrid Habitada con su
 prototipo empotrado) ya no forman parte de la web.
 
+## El prototipo de UXFlow AI
+
+Vive en `proyectos/uxflow-ai/prototipo/`, dentro del porfolio: los botones
+«Prototipo» y «Abrir el prototipo» del caso llevan ahí. Es HTML estático, sin
+cuentas ni servicios externos:
+
+- `index.html`: los estilos y la lógica del prototipo.
+- `plantilla.js`: la estructura de las pantallas.
+- `motor.js`: une la plantilla con la lógica.
+- `preact.min.js`: la librería que pinta la interfaz (licencia MIT, en
+  `LICENSE-preact.txt`).
+- La letra Inter se carga desde `proyectos/uxflow-ai/fonts/`.
+
+Los datos son de demostración y se pierden al recargar la página, como en el
+original. Si cambias el diseño del prototipo, hay que volver a generar
+`index.html` y `plantilla.js`.
+
 ## La maquetación de los casos
 
 Los siete casos sueltos de `proyectos/` (todos salvo las carpetas de UXFlow AI
