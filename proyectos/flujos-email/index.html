@@ -113,7 +113,6 @@ p { margin: 0; }
 .flujo__cabeza { display: flex; align-items: baseline; gap: 0.6rem; }
 .codigo { font-family: var(--mono); font-size: 0.8125rem; color: var(--senal); }
 .flujo__nombre { font-weight: 600; font-size: 0.9875rem; line-height: 1.25; }
-.flujo__marcas { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--tinta-2); line-height: 1.35; }
 .leyenda { margin-top: 1.5rem; font-size: 0.875rem; color: var(--tinta-2); }
 @media (max-width: 64rem) {
   .recorrido { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
@@ -248,34 +247,34 @@ p { margin: 0; }
       <ol class="recorrido">
         <li class="etapa"><h3>Se da de alta</h3>
           <ul class="flujos">
-            <li><button type="button" class="flujo" data-ir="ic-b2b-16-registro-b2b-reg1-b2b"><span class="flujo__cabeza"><span class="codigo">REG</span><span class="flujo__nombre">Registro profesional</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
-            <li><button type="button" class="flujo" data-ir="ic-b2b-01-bienvenida-w1-b2b"><span class="flujo__cabeza"><span class="codigo">W</span><span class="flujo__nombre">Bienvenida</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-16-registro-b2b-reg1-b2b"><span class="flujo__cabeza"><span class="codigo">REG</span><span class="flujo__nombre">Registro profesional</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-01-bienvenida-w1-b2b"><span class="flujo__cabeza"><span class="codigo">W</span><span class="flujo__nombre">Bienvenida</span></span></button></li>
           </ul></li>
         <li class="etapa"><h3>Mira sin comprar</h3>
           <ul class="flujos">
-            <li><button type="button" class="flujo" data-ir="ic-b2c-02-navegacion-abandonada-ba1-es"><span class="flujo__cabeza"><span class="codigo">BA</span><span class="flujo__nombre">Navegación abandonada</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C</span></button></li>
-            <li><button type="button" class="flujo" data-ir="tri-pd1-bajada-de-precio"><span class="flujo__cabeza"><span class="codigo">PD</span><span class="flujo__nombre">Bajada de precio</span></span><span class="flujo__marcas">Tribujito</span></button></li>
-            <li><button type="button" class="flujo" data-ir="tri-bis2-recordatorio-24h"><span class="flujo__cabeza"><span class="codigo">BIS</span><span class="flujo__nombre">De nuevo en stock</span></span><span class="flujo__marcas">International Cosmetic B2B, Tribujito</span></button></li>
-            <li><button type="button" class="flujo" data-ir="tri-ls1-ultimas-unidades"><span class="flujo__cabeza"><span class="codigo">LS</span><span class="flujo__nombre">Pocas unidades</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2c-ba1"><span class="flujo__cabeza"><span class="codigo">BA</span><span class="flujo__nombre">Navegación abandonada</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-pd1-bajada-de-precio"><span class="flujo__cabeza"><span class="codigo">PD</span><span class="flujo__nombre">Bajada de precio</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-bis2-recordatorio-24h"><span class="flujo__cabeza"><span class="codigo">BIS</span><span class="flujo__nombre">De nuevo en stock</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-ls1-ultimas-unidades"><span class="flujo__cabeza"><span class="codigo">LS</span><span class="flujo__nombre">Pocas unidades</span></span></button></li>
           </ul></li>
         <li class="etapa"><h3>Deja la compra a medias</h3>
           <ul class="flujos">
-            <li><button type="button" class="flujo" data-ir="tri-ac1-recordatorio-carrito"><span class="flujo__cabeza"><span class="codigo">AC</span><span class="flujo__nombre">Carrito</span></span><span class="flujo__marcas">Tribujito</span></button></li>
-            <li><button type="button" class="flujo" data-ir="ic-b2c-04-checkout-abandonado-co3-es"><span class="flujo__cabeza"><span class="codigo">CO</span><span class="flujo__nombre">Checkout abandonado</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-ac1-recordatorio-carrito"><span class="flujo__cabeza"><span class="codigo">AC</span><span class="flujo__nombre">Carrito</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2c-co3"><span class="flujo__cabeza"><span class="codigo">CO</span><span class="flujo__nombre">Checkout abandonado</span></span></button></li>
           </ul></li>
         <li class="etapa"><h3>Ha comprado</h3>
           <ul class="flujos">
-            <li><button type="button" class="flujo" data-ir="ic-b2b-14-aviso-transferencia-bancaria-tb1-b2b"><span class="flujo__cabeza"><span class="codigo">TB</span><span class="flujo__nombre">Pago por transferencia</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
-            <li><button type="button" class="flujo" data-ir="ic-b2b-06-post-compra-pp1-b2b"><span class="flujo__cabeza"><span class="codigo">PP</span><span class="flujo__nombre">Post-compra</span></span><span class="flujo__marcas">International Cosmetic B2B, Tribujito</span></button></li>
-            <li><button type="button" class="flujo" data-ir="ic-b2b-13-clientes-vip-vip1-b2b"><span class="flujo__cabeza"><span class="codigo">VIP</span><span class="flujo__nombre">Clientes VIP</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-14-aviso-transferencia-bancaria-tb1-b2b"><span class="flujo__cabeza"><span class="codigo">TB</span><span class="flujo__nombre">Pago por transferencia</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-06-post-compra-pp1-b2b"><span class="flujo__cabeza"><span class="codigo">PP</span><span class="flujo__nombre">Post-compra</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-13-clientes-vip-vip1-b2b"><span class="flujo__cabeza"><span class="codigo">VIP</span><span class="flujo__nombre">Clientes VIP</span></span></button></li>
           </ul></li>
         <li class="etapa"><h3>Deja de venir</h3>
           <ul class="flujos">
-            <li><button type="button" class="flujo" data-ir="ic-b2b-07-win-back-wb1-b2b"><span class="flujo__cabeza"><span class="codigo">WB</span><span class="flujo__nombre">Win-back</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C, Tribujito</span></button></li>
-            <li><button type="button" class="flujo" data-ir="tri-re1-que-alegria-verte"><span class="flujo__cabeza"><span class="codigo">RE</span><span class="flujo__nombre">Re-engagement</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-07-win-back-wb1-b2b"><span class="flujo__cabeza"><span class="codigo">WB</span><span class="flujo__nombre">Win-back</span></span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-re1-que-alegria-verte"><span class="flujo__cabeza"><span class="codigo">RE</span><span class="flujo__nombre">Re-engagement</span></span></button></li>
           </ul></li>
       </ol>
-      <p class="leyenda">Trece flujos del catálogo, con las marcas de esta página que los usan. Pulsa uno para ver un correo.</p>
+      <p class="leyenda">Trece flujos del catálogo. Pulsa uno para ver un correo de ejemplo.</p>
     </div>
   </section>
 
@@ -295,8 +294,8 @@ p { margin: 0; }
   <figcaption><strong>International Cosmetic B2B</strong> Lo nuevo desde tu último pedido</figcaption>
 </figure>
 <figure class="entero">
-  <button type="button" class="entero__abrir" data-full="img/ic-b2c-07-win-back-wb1-es.webp" data-alto="2485" data-desc="International Cosmetic B2C: «Ha pasado un tiempo…»">
-    <img src="img/ic-b2c-07-win-back-wb1-es.webp" width="600" height="2485" loading="lazy" decoding="async" alt="Correo completo de International Cosmetic B2C: «Ha pasado un tiempo…»">
+  <button type="button" class="entero__abrir" data-full="img/ic-b2c-wb1.webp" data-alto="2485" data-desc="International Cosmetic B2C: «Ha pasado un tiempo…»">
+    <img src="img/ic-b2c-wb1.webp" width="600" height="2485" loading="lazy" decoding="async" alt="Correo completo de International Cosmetic B2C: «Ha pasado un tiempo…»">
   </button>
   <figcaption><strong>International Cosmetic B2C</strong> Ha pasado un tiempo…</figcaption>
 </figure>
@@ -427,59 +426,95 @@ p { margin: 0; }
 </li>
         </ul>
         <p class="nota"><strong>Los productos son bloques dinámicos.</strong> En el diseño aparecen como «Nombre del producto»; Klaviyo los rellena al enviar cada correo.</p>
+        <p class="nota"><strong>En español y en inglés.</strong> Como pedía la marca, cada correo de International Cosmetic se hizo también en inglés. Aquí se muestran en español.</p>
       </div>
 
       <div class="grupo">
-        <h3 class="grupo__titulo">International Cosmetic B2C <span>7 correos</span></h3>
+        <h3 class="grupo__titulo">International Cosmetic B2C <span>12 correos</span></h3>
         <ul class="galeria">
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-02-navegacion-abandonada-ba1-es.webp" data-alto="2577" data-desc="International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»">
-    <img src="img/ic-b2c-02-navegacion-abandonada-ba1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-ba1.webp" data-alto="2577" data-desc="International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»">
+    <img src="img/ic-b2c-ba1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
     <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»</span>
   </button>
   <p class="correo__pie"><span class="codigo">BA1</span> Navegación abandonada<span class="correo__titular">¿Le echamos otro vistazo?</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-04-checkout-abandonado-co3-es.webp" data-alto="2792" data-desc="International Cosmetic B2C, Checkout abandonado CO3: «Your routine is still waiting»">
-    <img src="img/ic-b2c-04-checkout-abandonado-co3-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
-    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Checkout abandonado CO3: «Your routine is still waiting»</span>
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-ba2.webp" data-alto="3155" data-desc="International Cosmetic B2C, Navegación abandonada BA2: «Opiniones de nuestras beautyfricks»">
+    <img src="img/ic-b2c-ba2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Navegación abandonada BA2: «Opiniones de nuestras beautyfricks»</span>
   </button>
-  <p class="correo__pie"><span class="codigo">CO3</span> Checkout abandonado<span class="correo__titular">Your routine is still waiting</span></p>
+  <p class="correo__pie"><span class="codigo">BA2</span> Navegación abandonada<span class="correo__titular">Opiniones de nuestras beautyfricks</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-08-low-stock-ls1-es.webp" data-alto="2191" data-desc="International Cosmetic B2C, Pocas unidades LS1: «Selling out!»">
-    <img src="img/ic-b2c-08-low-stock-ls1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
-    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Pocas unidades LS1: «Selling out!»</span>
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-co3.webp" data-alto="2792" data-desc="International Cosmetic B2C, Checkout abandonado CO3: «Tu rutina sigue esperándote»">
+    <img src="img/ic-b2c-co3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Checkout abandonado CO3: «Tu rutina sigue esperándote»</span>
   </button>
-  <p class="correo__pie"><span class="codigo">LS1</span> Pocas unidades<span class="correo__titular">Selling out!</span></p>
+  <p class="correo__pie"><span class="codigo">CO3</span> Checkout abandonado<span class="correo__titular">Tu rutina sigue esperándote</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-13-clientes-vip-vip3-es.webp" data-alto="1985" data-desc="International Cosmetic B2C, Clientes VIP VIP3: «Your opinion is gold»">
-    <img src="img/ic-b2c-13-clientes-vip-vip3-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
-    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP3: «Your opinion is gold»</span>
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-ls1.webp" data-alto="2191" data-desc="International Cosmetic B2C, Pocas unidades LS1: «¡Se está agotando!»">
+    <img src="img/ic-b2c-ls1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Pocas unidades LS1: «¡Se está agotando!»</span>
   </button>
-  <p class="correo__pie"><span class="codigo">VIP3</span> Clientes VIP<span class="correo__titular">Your opinion is gold</span></p>
+  <p class="correo__pie"><span class="codigo">LS1</span> Pocas unidades<span class="correo__titular">¡Se está agotando!</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-13-clientes-vip-vip5-es.webp" data-alto="2306" data-desc="International Cosmetic B2C, Clientes VIP VIP5: «There’s still time»">
-    <img src="img/ic-b2c-13-clientes-vip-vip5-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
-    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP5: «There’s still time»</span>
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-vip3.webp" data-alto="1985" data-desc="International Cosmetic B2C, Clientes VIP VIP3: «Tu opinión vale oro»">
+    <img src="img/ic-b2c-vip3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP3: «Tu opinión vale oro»</span>
   </button>
-  <p class="correo__pie"><span class="codigo">VIP5</span> Clientes VIP<span class="correo__titular">There’s still time</span></p>
+  <p class="correo__pie"><span class="codigo">VIP3</span> Clientes VIP<span class="correo__titular">Tu opinión vale oro</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-07-win-back-wb1-es.webp" data-alto="2485" data-desc="International Cosmetic B2C, Win-back WB1: «Ha pasado un tiempo…»">
-    <img src="img/ic-b2c-07-win-back-wb1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-vip4.webp" data-alto="2391" data-desc="International Cosmetic B2C, Clientes VIP VIP4: «¿Nos enseñas tu rutina?»">
+    <img src="img/ic-b2c-vip4-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP4: «¿Nos enseñas tu rutina?»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP4</span> Clientes VIP<span class="correo__titular">¿Nos enseñas tu rutina?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-vip5.webp" data-alto="2306" data-desc="International Cosmetic B2C, Clientes VIP VIP5: «Aún estás a tiempo»">
+    <img src="img/ic-b2c-vip5-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP5: «Aún estás a tiempo»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP5</span> Clientes VIP<span class="correo__titular">Aún estás a tiempo</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-vip6.webp" data-alto="2306" data-desc="International Cosmetic B2C, Clientes VIP VIP6: «¡Últimas horas!»">
+    <img src="img/ic-b2c-vip6-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP6: «¡Últimas horas!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP6</span> Clientes VIP<span class="correo__titular">¡Últimas horas!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-wb1.webp" data-alto="2485" data-desc="International Cosmetic B2C, Win-back WB1: «Ha pasado un tiempo…»">
+    <img src="img/ic-b2c-wb1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
     <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Win-back WB1: «Ha pasado un tiempo…»</span>
   </button>
   <p class="correo__pie"><span class="codigo">WB1</span> Win-back<span class="correo__titular">Ha pasado un tiempo…</span></p>
 </li>
 <li class="correo">
-  <button type="button" class="correo__abrir" data-full="img/ic-b2c-10-re-engagement-re1-es.webp" data-alto="1874" data-desc="International Cosmetic B2C, Re-engagement RE1: «Welcome back»">
-    <img src="img/ic-b2c-10-re-engagement-re1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
-    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Re-engagement RE1: «Welcome back»</span>
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-wb2.webp" data-alto="2128" data-desc="International Cosmetic B2C, Win-back WB2: «Tu piel cambia, tu rutina también»">
+    <img src="img/ic-b2c-wb2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Win-back WB2: «Tu piel cambia, tu rutina también»</span>
   </button>
-  <p class="correo__pie"><span class="codigo">RE1</span> Re-engagement<span class="correo__titular">Welcome back</span></p>
+  <p class="correo__pie"><span class="codigo">WB2</span> Win-back<span class="correo__titular">Tu piel cambia, tu rutina también</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-re1.webp" data-alto="1874" data-desc="International Cosmetic B2C, Re-engagement RE1: «Bienvenida de vuelta»">
+    <img src="img/ic-b2c-re1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Re-engagement RE1: «Bienvenida de vuelta»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">RE1</span> Re-engagement<span class="correo__titular">Bienvenida de vuelta</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-re2.webp" data-alto="1985" data-desc="International Cosmetic B2C, Re-engagement RE2: «Los favoritos del momento»">
+    <img src="img/ic-b2c-re2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Re-engagement RE2: «Los favoritos del momento»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">RE2</span> Re-engagement<span class="correo__titular">Los favoritos del momento</span></p>
 </li>
         </ul>
       </div>
