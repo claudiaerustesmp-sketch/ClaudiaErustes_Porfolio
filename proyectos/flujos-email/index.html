@@ -155,6 +155,18 @@ p { margin: 0; }
 .nota { margin-top: 1.75rem; padding: 1rem 1.2rem; background: var(--papel-2); border-radius: 8px; font-size: 0.9375rem; color: var(--tinta-2); max-width: 44rem; }
 .nota strong { color: var(--tinta); font-weight: 600; }
 
+/* Campañas: una fila por marca */
+.marca > * { min-width: 0; }
+.marca { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); padding: 1.75rem 0; border-top: 1px solid var(--linea); }
+.marca:last-child { border-bottom: 1px solid var(--linea); }
+.marca h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
+.marca__sector { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--tinta-2); }
+.marca__rasgo { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--tinta-2); max-width: 20rem; }
+.tira { min-width: 0; margin: 0; padding: 0 0 0.75rem; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 8.5rem; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.tira .correo { scroll-snap-align: start; position: relative; }
+.tira .correo__pie { font-size: 0.8125rem; }
+@media (max-width: 52rem) { .marca { grid-template-columns: minmax(0, 1fr); } .tira { grid-auto-columns: 7.5rem; } }
+
 /* Mi papel */
 .papel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: p; }
 .papel li { border-top: 2px solid var(--tinta); padding-top: 0.9rem; }
@@ -195,7 +207,8 @@ p { margin: 0; }
     <ul class="barra__indice">
       <li><a href="#catalogo">El catálogo</a></li>
       <li><a href="#un-flujo">Un flujo, tres marcas</a></li>
-      <li><a href="#marcas">Las marcas</a></li>
+      <li><a href="#marcas">Los flujos</a></li>
+      <li><a href="#campanas">Campañas</a></li>
       <li><a href="#mi-papel">Mi papel</a></li>
     </ul>
     <a class="barra__contacto" href="../../index.html#contacto">Contacto</a>
@@ -207,12 +220,12 @@ p { margin: 0; }
     <div class="envoltura portada__rejilla">
       <div>
         <h1>Flujos de email para ecommerce</h1>
-        <p class="portada__frase">Un catálogo de flujos automáticos que he creado y adapto a cada marca: qué correos necesita, qué cuenta cada uno y cómo se ve.</p>
+        <p class="portada__frase">Un catálogo de flujos automáticos que he creado y adapto a cada marca, y las campañas que diseño cada semana.</p>
         <a class="portada__accion" href="#catalogo">Ver el catálogo</a>
         <dl class="ficha">
-          <div><dt>Marcas</dt><dd>International Cosmetic, Tribujito y Bichobola</dd></div>
+          <div><dt>Marcas</dt><dd>Diez, de cosmética, moda, deporte, mascotas, vino y productos infantiles</dd></div>
           <div><dt>Contexto</dt><dd>Freelance con Migraciones.io, agencia Shopify. Desde 2025</dd></div>
-          <div><dt>Mi papel</dt><dd>Catálogo de flujos, contenido de cada correo, diseño y sistema de cada marca</dd></div>
+          <div><dt>Mi papel</dt><dd>Catálogo de flujos, campañas semanales, contenido y diseño de cada correo</dd></div>
           <div><dt>Herramientas</dt><dd>Figma. Los flujos se envían con Klaviyo</dd></div>
         </dl>
       </div>
@@ -305,7 +318,7 @@ p { margin: 0; }
   <section class="seccion" id="marcas" aria-labelledby="t-marcas">
     <div class="envoltura">
       <div class="seccion__cabeza">
-        <h2 id="t-marcas">Las marcas y sus correos.</h2>
+        <h2 id="t-marcas">Los flujos de cada marca.</h2>
         <div class="seccion__texto">
           <p>International Cosmetic distribuye marcas de dermocosmética y vende a dos públicos: farmacias y centros (B2B) y clientas finales (B2C). Cada público tiene sus flujos.</p>
         </div>
@@ -660,6 +673,602 @@ p { margin: 0; }
     </div>
   </section>
 
+  <section class="seccion" id="campanas" aria-labelledby="t-campanas">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <h2 id="t-campanas">Cada semana, una campaña.</h2>
+        <div class="seccion__texto">
+          <p>Primero diseño el sistema de cada marca; después, con él, los envíos de cada semana. En cada uno propongo el orden de los bloques, que aprueba el cliente, y lo diseño pensando primero en el móvil.</p>
+        </div>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Akon</h3>
+          <p class="marca__sector">Material de entrenamiento. 15 correos</p>
+          <p class="marca__rasgo">Negro y rojo, sin medias tintas. El rojo nunca decora: marca el descuento o la acción.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Akon">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-10-junio-1.webp" data-alto="7006" data-desc="Akon: «Nace Xybrid»">
+    <img src="img/camp-akon-10-junio-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Nace Xybrid»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Nace Xybrid</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-10-junio.webp" data-alto="5670" data-desc="Akon: «Discos bumper»">
+    <img src="img/camp-akon-10-junio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Discos bumper»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Discos bumper</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-18-junio.webp" data-alto="5463" data-desc="Akon: «La mentalidad fuerza vs. cardio está caducada»">
+    <img src="img/camp-akon-18-junio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «La mentalidad fuerza vs. cardio está caducada»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">La mentalidad fuerza vs. cardio está caducada</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-20-mayo.webp" data-alto="6244" data-desc="Akon: «Entrenar en casa ya no necesita excusas»">
+    <img src="img/camp-akon-20-mayo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Entrenar en casa ya no necesita excusas»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Entrenar en casa ya no necesita excusas</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-22-junio.webp" data-alto="5672" data-desc="Akon: «Un verdadero vikingo cuida los detalles»">
+    <img src="img/camp-akon-22-junio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Un verdadero vikingo cuida los detalles»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Un verdadero vikingo cuida los detalles</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-27-mayo.webp" data-alto="5355" data-desc="Akon: «¿Por qué tu barra puede doblarse pero nunca romperse?»">
+    <img src="img/camp-akon-27-mayo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «¿Por qué tu barra puede doblarse pero nunca romperse?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Por qué tu barra puede doblarse pero nunca romperse?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-5-junio.webp" data-alto="6634" data-desc="Akon: «El verano no tiene por qué reiniciar tu fuerza»">
+    <img src="img/camp-akon-5-junio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «El verano no tiene por qué reiniciar tu fuerza»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El verano no tiene por qué reiniciar tu fuerza</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-blog.webp" data-alto="4529" data-desc="Akon: «La camilla no hace milagros. La tensión mecánica, sí»">
+    <img src="img/camp-akon-blog-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «La camilla no hace milagros. La tensión mecánica, sí»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">La camilla no hace milagros. La tensión mecánica, sí</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-cobra-race.webp" data-alto="3743" data-desc="Akon: «Sal de tu zona de confort»">
+    <img src="img/camp-akon-cobra-race-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Sal de tu zona de confort»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sal de tu zona de confort</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-gente-que-ha-comprado-xybrid.webp" data-alto="3803" data-desc="Akon: «Ha nacido Xybrid Experience, con un 20% de descuento»">
+    <img src="img/camp-akon-gente-que-ha-comprado-xybrid-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Ha nacido Xybrid Experience, con un 20% de descuento»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Ha nacido Xybrid Experience, con un 20% de descuento</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-hunter.webp" data-alto="4986" data-desc="Akon: «El atleta moderno no elige»">
+    <img src="img/camp-akon-hunter-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «El atleta moderno no elige»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El atleta moderno no elige</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-madrid-5.webp" data-alto="2690" data-desc="Akon: «Madrid está moviendo demasiado acero»">
+    <img src="img/camp-akon-madrid-5-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Madrid está moviendo demasiado acero»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Madrid está moviendo demasiado acero</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-ventilador.webp" data-alto="2906" data-desc="Akon: «La fisiología no miente»">
+    <img src="img/camp-akon-ventilador-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «La fisiología no miente»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">La fisiología no miente</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-xybrid-experience.webp" data-alto="3247" data-desc="Akon: «Ha nacido Xybrid Experience»">
+    <img src="img/camp-akon-xybrid-experience-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Ha nacido Xybrid Experience»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Ha nacido Xybrid Experience</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-akon-material-outlet.webp" data-alto="3129" data-desc="Akon: «Hasta 30% de descuento»">
+    <img src="img/camp-akon-material-outlet-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Akon: «Hasta 30% de descuento»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hasta 30% de descuento</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>9más5</h3>
+          <p class="marca__sector">Moda. 14 correos</p>
+          <p class="marca__rasgo">Todo es cálido y redondo, y el negro se reserva para una sola cosa: el botón.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de 9más5">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-2.webp" data-alto="3818" data-desc="9más5: «Últimas 24 horas»">
+    <img src="img/camp-9mas5-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Últimas 24 horas»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Últimas 24 horas</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-4.webp" data-alto="3796" data-desc="9más5: «Lo que dicen de nosotras»">
+    <img src="img/camp-9mas5-4-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Lo que dicen de nosotras»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Lo que dicen de nosotras</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-5.webp" data-alto="4121" data-desc="9más5: «¿Te lo vas a perder?»">
+    <img src="img/camp-9mas5-5-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «¿Te lo vas a perder?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Te lo vas a perder?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-6.webp" data-alto="4616" data-desc="9más5: «Los más vendidos de este mes»">
+    <img src="img/camp-9mas5-6-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Los más vendidos de este mes»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Los más vendidos de este mes</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-10-encuentro-en-las-tablas.webp" data-alto="3230" data-desc="9más5: «Encuentro en Las Tablas»">
+    <img src="img/camp-9mas5-email-10-encuentro-en-las-tablas-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Encuentro en Las Tablas»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Encuentro en Las Tablas</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-2-11-11.webp" data-alto="3304" data-desc="9más5: «11 del 11»">
+    <img src="img/camp-9mas5-email-2-11-11-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «11 del 11»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">11 del 11</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-3.webp" data-alto="3348" data-desc="9más5: «Black Friday: apúntate a la waitlist»">
+    <img src="img/camp-9mas5-email-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Black Friday: apúntate a la waitlist»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Black Friday: apúntate a la waitlist</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-5-black-friday-tarjeta-regalo-70.webp" data-alto="3532" data-desc="9más5: «Black Friday: una tarjeta regalo de 70 €»">
+    <img src="img/camp-9mas5-email-5-black-friday-tarjeta-regalo-70-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Black Friday: una tarjeta regalo de 70 €»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Black Friday: una tarjeta regalo de 70 €</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-9-black-friday-25-en-toda-la-web.webp" data-alto="3001" data-desc="9más5: «Black Friday: 25% en toda la web»">
+    <img src="img/camp-9mas5-email-9-black-friday-25-en-toda-la-web-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Black Friday: 25% en toda la web»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Black Friday: 25% en toda la web</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-1.webp" data-alto="2948" data-desc="9más5: «Tus favoritos, con descuento»">
+    <img src="img/camp-9mas5-email-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Tus favoritos, con descuento»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Tus favoritos, con descuento</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-2.webp" data-alto="3220" data-desc="9más5: «Manual de supervivencia para el calor»">
+    <img src="img/camp-9mas5-email-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Manual de supervivencia para el calor»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Manual de supervivencia para el calor</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-3.webp" data-alto="3348" data-desc="9más5: «Lo que dicen de nosotras»">
+    <img src="img/camp-9mas5-email-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «Lo que dicen de nosotras»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Lo que dicen de nosotras</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-4.webp" data-alto="4502" data-desc="9más5: «30% extra en artículos seleccionados»">
+    <img src="img/camp-9mas5-email-4-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «30% extra en artículos seleccionados»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">30% extra en artículos seleccionados</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-9mas5-email-5.webp" data-alto="3751" data-desc="9más5: «¡No vamos de ruta!»">
+    <img src="img/camp-9mas5-email-5-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: 9más5: «¡No vamos de ruta!»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¡No vamos de ruta!</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Canallita</h3>
+          <p class="marca__sector">Moda. 8 correos</p>
+          <p class="marca__rasgo">Marino, blanco y una grotesca en negrita. Una línea del texto resaltada hace de titular.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Canallita">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-chollos.webp" data-alto="2861" data-desc="Canallita: «Última llamada»">
+    <img src="img/camp-canallita-chollos-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Última llamada»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Última llamada</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-han-vuelto.webp" data-alto="4056" data-desc="Canallita: «Han vuelto»">
+    <img src="img/camp-canallita-han-vuelto-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Han vuelto»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Han vuelto</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-hijo-prodigo.webp" data-alto="3789" data-desc="Canallita: «Hijo pródigo»">
+    <img src="img/camp-canallita-hijo-prodigo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Hijo pródigo»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hijo pródigo</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-julio.webp" data-alto="4269" data-desc="Canallita: «Julio ha llegado»">
+    <img src="img/camp-canallita-julio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Julio ha llegado»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Julio ha llegado</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-julio-acaba.webp" data-alto="5372" data-desc="Canallita: «Julio acaba»">
+    <img src="img/camp-canallita-julio-acaba-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Julio acaba»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Julio acaba</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-make-espana-great-again.webp" data-alto="3622" data-desc="Canallita: «Make España great again»">
+    <img src="img/camp-canallita-make-espana-great-again-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Make España great again»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Make España great again</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-manual-de-estilo.webp" data-alto="4315" data-desc="Canallita: «Manual de estilo de vacaciones»">
+    <img src="img/camp-canallita-manual-de-estilo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Manual de estilo de vacaciones»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Manual de estilo de vacaciones</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-canallita-nuevas-camisas-lino-algodon.webp" data-alto="2854" data-desc="Canallita: «Nuevas camisas lino-algodón»">
+    <img src="img/camp-canallita-nuevas-camisas-lino-algodon-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Canallita: «Nuevas camisas lino-algodón»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Nuevas camisas lino-algodón</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>One Dilemma</h3>
+          <p class="marca__sector">Moda. 8 correos</p>
+          <p class="marca__rasgo">Collage de fotos, estrellas y rosa. Incluye la secuencia completa de un sorteo.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de One Dilemma">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-combos-looks.webp" data-alto="3118" data-desc="One Dilemma: «Mezcla, combina, repite»">
+    <img src="img/camp-onedilemma-combos-looks-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Mezcla, combina, repite»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Mezcla, combina, repite</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-faldas.webp" data-alto="2336" data-desc="One Dilemma: «Dos faldas. Un dilemma»">
+    <img src="img/camp-onedilemma-faldas-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Dos faldas. Un dilemma»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Dos faldas. Un dilemma</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-pink-jeans.webp" data-alto="2608" data-desc="One Dilemma: «New pink jeans»">
+    <img src="img/camp-onedilemma-pink-jeans-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «New pink jeans»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">New pink jeans</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-ibz-1.webp" data-alto="3302" data-desc="One Dilemma: «Sorteo Ibiza: no podemos contarte demasiado»">
+    <img src="img/camp-onedilemma-ibz-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Sorteo Ibiza: no podemos contarte demasiado»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sorteo Ibiza: no podemos contarte demasiado</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-correo-2-dia-9-sorteo-ibiza.webp" data-alto="3480" data-desc="One Dilemma: «Sorteo Ibiza: día 9»">
+    <img src="img/camp-onedilemma-correo-2-dia-9-sorteo-ibiza-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Sorteo Ibiza: día 9»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sorteo Ibiza: día 9</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-correo-3-dia-11-push-sorteo-ibiza.webp" data-alto="3173" data-desc="One Dilemma: «Sorteo Ibiza: your seat is still available»">
+    <img src="img/camp-onedilemma-correo-3-dia-11-push-sorteo-ibiza-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Sorteo Ibiza: your seat is still available»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sorteo Ibiza: your seat is still available</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-correo-4-dia-13-ultimo-dia-sorteo-ibiza.webp" data-alto="3512" data-desc="One Dilemma: «Sorteo Ibiza: último día»">
+    <img src="img/camp-onedilemma-correo-4-dia-13-ultimo-dia-sorteo-ibiza-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Sorteo Ibiza: último día»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sorteo Ibiza: último día</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-onedilemma-correo-5-dia-14-descuento.webp" data-alto="2643" data-desc="One Dilemma: «Sorteo Ibiza: la recompensa»">
+    <img src="img/camp-onedilemma-correo-5-dia-14-descuento-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: One Dilemma: «Sorteo Ibiza: la recompensa»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Sorteo Ibiza: la recompensa</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>International Cosmetic</h3>
+          <p class="marca__sector">Cosmética. 7 correos</p>
+          <p class="marca__rasgo">Vende marcas de terceros: el sistema fija la estructura y el color lo pone el producto.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de International Cosmetic">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-domingo.webp" data-alto="4986" data-desc="International Cosmetic: «¿Caída capilar o cuero cabelludo sensible?»">
+    <img src="img/camp-ic-domingo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «¿Caída capilar o cuero cabelludo sensible?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Caída capilar o cuero cabelludo sensible?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-domingo-2.webp" data-alto="4828" data-desc="International Cosmetic: «¿Cabello seco, apagado o encrespado?»">
+    <img src="img/camp-ic-domingo-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «¿Cabello seco, apagado o encrespado?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Cabello seco, apagado o encrespado?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-domingo-esp.webp" data-alto="6200" data-desc="International Cosmetic: «Centella asiática»">
+    <img src="img/camp-ic-domingo-esp-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «Centella asiática»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Centella asiática</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-lunes.webp" data-alto="3548" data-desc="International Cosmetic: «¡Comienzan las rebajas de verano!»">
+    <img src="img/camp-ic-lunes-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «¡Comienzan las rebajas de verano!»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¡Comienzan las rebajas de verano!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-lunes-2.webp" data-alto="3609" data-desc="International Cosmetic: «El solar que no parece solar»">
+    <img src="img/camp-ic-lunes-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «El solar que no parece solar»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El solar que no parece solar</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-sabadog.webp" data-alto="3604" data-desc="International Cosmetic: «La nueva generación del antiaging coreano»">
+    <img src="img/camp-ic-sabadog-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «La nueva generación del antiaging coreano»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">La nueva generación del antiaging coreano</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ic-sabado.webp" data-alto="3837" data-desc="International Cosmetic: «Las rebajas ya están activas»">
+    <img src="img/camp-ic-sabado-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic: «Las rebajas ya están activas»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Las rebajas ya están activas</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Flippo</h3>
+          <p class="marca__sector">Alimentación para mascotas. 6 correos</p>
+          <p class="marca__rasgo">Tonos crema y fotografía de producto con su perro.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Flippo">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-frame-1707481265.webp" data-alto="2616" data-desc="Flippo: «20% off para empezar»">
+    <img src="img/camp-flippo-frame-1707481265-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «20% off para empezar»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">20% off para empezar</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-descansa-en-agosto.webp" data-alto="2685" data-desc="Flippo: «En agosto todo el mundo desconecta»">
+    <img src="img/camp-flippo-descansa-en-agosto-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «En agosto todo el mundo desconecta»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">En agosto todo el mundo desconecta</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-primera-de-septiembre.webp" data-alto="3151" data-desc="Flippo: «Hay algo en septiembre»">
+    <img src="img/camp-flippo-primera-de-septiembre-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «Hay algo en septiembre»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hay algo en septiembre</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-salmon-1.webp" data-alto="2790" data-desc="Flippo: «Un extra que tu perro va a querer repetir»">
+    <img src="img/camp-flippo-salmon-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «Un extra que tu perro va a querer repetir»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Un extra que tu perro va a querer repetir</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-mundial-1.webp" data-alto="4609" data-desc="Flippo: «Mañana arranca el Mundial»">
+    <img src="img/camp-flippo-mundial-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «Mañana arranca el Mundial»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Mañana arranca el Mundial</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-flippo-espana-gano-no-suscriptores.webp" data-alto="2822" data-desc="Flippo: «Hoy celebramos todos»">
+    <img src="img/camp-flippo-espana-gano-no-suscriptores-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Flippo: «Hoy celebramos todos»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hoy celebramos todos</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Tribujito</h3>
+          <p class="marca__sector">Productos infantiles. 7 correos</p>
+          <p class="marca__rasgo">Las campañas de temporada, con el mismo sistema que sus flujos.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Tribujito">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-calzado.webp" data-alto="3836" data-desc="Tribujito: «Todo el verano libres»">
+    <img src="img/camp-tribujito-calzado-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «Todo el verano libres»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Todo el verano libres</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-transicion-al-verano.webp" data-alto="5132" data-desc="Tribujito: «El temido cambio de armario»">
+    <img src="img/camp-tribujito-transicion-al-verano-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «El temido cambio de armario»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El temido cambio de armario</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-victoria-lona.webp" data-alto="2776" data-desc="Tribujito: «Para saltar, correr y explorar»">
+    <img src="img/camp-tribujito-victoria-lona-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «Para saltar, correr y explorar»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Para saltar, correr y explorar</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-vuelta-al-cole.webp" data-alto="2657" data-desc="Tribujito: «Una nueva etapa a punto de empezar»">
+    <img src="img/camp-tribujito-vuelta-al-cole-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «Una nueva etapa a punto de empezar»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Una nueva etapa a punto de empezar</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-empezo-el-cole.webp" data-alto="3002" data-desc="Tribujito: «Pequeños gestos, más autonomía»">
+    <img src="img/camp-tribujito-empezo-el-cole-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «Pequeños gestos, más autonomía»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Pequeños gestos, más autonomía</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-volver-a-las-aulas.webp" data-alto="3530" data-desc="Tribujito: «Pequeñas manos, grandes pasos»">
+    <img src="img/camp-tribujito-volver-a-las-aulas-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «Pequeñas manos, grandes pasos»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Pequeñas manos, grandes pasos</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-tribujito-canastilla.webp" data-alto="3375" data-desc="Tribujito: «La canastilla perfecta existe»">
+    <img src="img/camp-tribujito-canastilla-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito: «La canastilla perfecta existe»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">La canastilla perfecta existe</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Vinnalia</h3>
+          <p class="marca__sector">Vinos y destilados. 4 correos</p>
+          <p class="marca__rasgo">Serif con aire y fotografía a sangre, como una carta de vinos.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Vinnalia">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-vinnalia-glenfiddich-16.webp" data-alto="3296" data-desc="Vinnalia: «Distintos oficios, mismo instinto»">
+    <img src="img/camp-vinnalia-glenfiddich-16-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Vinnalia: «Distintos oficios, mismo instinto»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Distintos oficios, mismo instinto</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-vinnalia-licinia-2020.webp" data-alto="2420" data-desc="Vinnalia: «El vino de Madrid»">
+    <img src="img/camp-vinnalia-licinia-2020-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Vinnalia: «El vino de Madrid»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El vino de Madrid</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-vinnalia-malabrigo.webp" data-alto="2653" data-desc="Vinnalia: «Hay vinos que se venden solos»">
+    <img src="img/camp-vinnalia-malabrigo-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Vinnalia: «Hay vinos que se venden solos»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hay vinos que se venden solos</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-vinnalia-14-agosto.webp" data-alto="4175" data-desc="Vinnalia: «Día internacional del ron»">
+    <img src="img/camp-vinnalia-14-agosto-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Vinnalia: «Día internacional del ron»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Día internacional del ron</span></p>
+</li>
+        </ul>
+      </div>
+      <div class="marca">
+        <div>
+          <h3>Ambvinos</h3>
+          <p class="marca__sector">Vinos y destilados. 3 correos</p>
+          <p class="marca__rasgo">Titulares en serif sobre fotografía oscura, ligados a fechas y acontecimientos.</p>
+        </div>
+        <ul class="tira" tabindex="0" aria-label="Correos de Ambvinos">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ambvinos-el-mago.webp" data-alto="4694" data-desc="Ambvinos: «El enólogo del que todo el mundo habla»">
+    <img src="img/camp-ambvinos-el-mago-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Ambvinos: «El enólogo del que todo el mundo habla»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">El enólogo del que todo el mundo habla</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ambvinos-espana-vs-arabia.webp" data-alto="4996" data-desc="Ambvinos: «Hoy juega España»">
+    <img src="img/camp-ambvinos-espana-vs-arabia-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Ambvinos: «Hoy juega España»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Hoy juega España</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/camp-ambvinos-tequila.webp" data-alto="4199" data-desc="Ambvinos: «Día internacional del tequila»">
+    <img src="img/camp-ambvinos-tequila-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Ambvinos: «Día internacional del tequila»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Día internacional del tequila</span></p>
+</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion" id="mi-papel" aria-labelledby="t-papel">
     <div class="envoltura">
       <div class="seccion__cabeza">
@@ -667,8 +1276,8 @@ p { margin: 0; }
       </div>
       <ul class="papel">
         <li><h3>El catálogo</h3><p>Los flujos posibles, cada uno con su código y su momento del recorrido.</p></li>
-        <li><h3>Los flujos de cada marca</h3><p>Cuáles necesita y cuántos correos lleva cada uno.</p></li>
-        <li><h3>El contenido</h3><p>Qué cuenta cada correo y en qué orden van los bloques.</p></li>
+        <li><h3>Los flujos de cada marca</h3><p>Cuáles necesita, cuántos correos lleva cada uno y qué cuenta cada correo.</p></li>
+        <li><h3>Las campañas</h3><p>El envío de cada semana: el orden de los bloques y la pieza, entregada troceada con sus zonas clicables.</p></li>
         <li><h3>El diseño</h3><p>El sistema de cada marca y cada correo, pensado primero para móvil.</p></li>
       </ul>
     </div>
@@ -676,7 +1285,7 @@ p { margin: 0; }
 
   <section class="cierre">
     <div class="envoltura cierre__fila">
-      <p>Un mismo mapa para todas las marcas; una voz distinta en cada una.</p>
+      <p>Un mismo método para todas las marcas; una voz distinta en cada una.</p>
       <div class="cierre__enlaces">
         <a class="boton" href="../../index.html#trabajo">Volver a proyectos</a>
         <a class="boton boton--lleno" href="../../index.html#contacto">Contacto</a>
