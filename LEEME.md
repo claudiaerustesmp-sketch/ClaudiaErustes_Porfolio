@@ -7,7 +7,8 @@ Web personal en HTML y CSS, sin dependencias ni compilación. Se publica tal cua
 ```
 index.html                     Inicio: perfil, proyectos, otras piezas, trayectoria y contacto
 404.html                       Página de error
-proyectos/sistema-multimarca.html  Caso de estudio
+proyectos/flujos-email/        Caso de flujos de email, con su propio diseño (index.html, img/ y fonts/)
+proyectos/sistema-multimarca.html  Redirige al caso de flujos de email (era el caso anterior)
 proyectos/haerentia.html       Caso de estudio
 proyectos/madrid-habitada/     Caso de Madrid Habitada, con su propio diseño (index.html, CSS, img/ y la memoria en PDF)
 proyectos/eurest.html          Piezas impresas para Eurest
@@ -140,27 +141,28 @@ sección, ficha, datos) van en la misma letra que el texto, un paso más
 pequeños, en minúscula y sin espaciar. Nada de mayúsculas espaciadas. Los
 títulos van en minúscula con la inicial en mayúscula, también los del
 inicio. La única excepción es tu nombre en la portada del inicio, que hace de
-logotipo, y las reproducciones de marca de Sistema multimarca, que copian
-cómo es cada marca.
+logotipo.
 
 Al pasar el ratón por una ficha del inicio solo cambia de color el título; las
 imágenes se quedan quietas. Al pulsar cualquier enlace o botón baja un poco
 su opacidad.
 
-## Sistema multimarca: sin capturas
+## Flujos de email
 
-`proyectos/sistema-multimarca.html` **no lleva ninguna imagen de los envíos**. La
-portada (los siete sistemas en franjas) y las piezas de cada marca —tipografía,
-botón y componentes— están hechas en HTML y CSS dentro de la propia página: las
-clases `.vista`, `.rp` y `.r-…`, una por marca. Usan los colores de cada marca y
-tipografías de Google Fonts parecidas a las originales, cargadas solo en esta
-página. Donde el original lleva una foto hay un bloque de color.
+`proyectos/flujos-email/` sustituye al antiguo caso «Sistema multimarca». Enseña
+los correos reales de los flujos automáticos de International Cosmetic (B2B y
+B2C), Tribujito y Bichobola.
 
-Si tienes los nombres reales de las tipografías y los valores exactos de color,
-se cambian en ese bloque de CSS y en el enlace a Google Fonts de la cabecera.
+- `img/`: cada correo en dos tamaños: `nombre.webp` (entero, 600 px de ancho) y
+  `nombre-m.webp` (los primeros 1.000 px, para las miniaturas).
+- Los textos de cada correo (código, flujo y titular) están en el propio
+  `index.html`. Al pulsar una miniatura o un flujo del catálogo se abre el correo
+  entero.
+- Para añadir un correo: exporta el PNG a 600 px de ancho, crea las dos
+  versiones con el mismo nombre y copia una tarjeta `<li class="correo">` de la
+  galería.
 
-La única captura que queda de este trabajo es la de su ficha en el inicio,
-`imagenes/mailing-portada.jpg`.
+La antigua dirección `proyectos/sistema-multimarca.html` lleva a la nueva.
 
 ## La paleta
 
@@ -192,8 +194,8 @@ Ningún color va escrito a mano fuera de las variables. Además de las de arriba
 --c-…           colores de la capa de los casos (barra, visor, sombras)
 ```
 
-Las excepciones son las muestras de paleta de cada caso y las reproducciones de
-marca de Sistema multimarca, que llevan los colores de cada proyecto.
+Las excepciones son las muestras de paleta de cada caso, que llevan los colores
+de cada proyecto.
 
 ## Publicar en GitHub Pages
 

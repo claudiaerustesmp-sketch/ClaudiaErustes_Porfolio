@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujos de email para ecommerce · Claudia Erustes Barba</title>
+<meta name="description" content="Caso de estudio: un catálogo propio de flujos automáticos de email, adaptado a International Cosmetic, Tribujito y Bichobola. Claudia Erustes Barba.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Flujos de email para ecommerce · Claudia Erustes Barba">
+<meta property="og:description" content="Un catálogo propio de flujos automáticos de email, adaptado a tres marcas de ecommerce.">
+<meta property="og:url" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/flujos-email/">
+<meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/mailing-portada.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --papel: #F3F0EA;
+  --papel-2: #E9E4DA;
+  --blanco: #FCFBF8;
+  --tinta: #1C1B18;
+  --tinta-2: #5A564D;
+  --linea: #D4CDBF;
+  --senal: #A8401C;
+  --oscuro: #1C1B18;
+  --sobre-oscuro: #F3F0EA;
+  --sobre-oscuro-2: #B9B2A5;
+  --sombra: rgba(28, 27, 24, 0.14);
+  --velo: rgba(20, 19, 17, 0.88);
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ancho: 76rem;
+  --margen: clamp(1rem, 4vw, 3rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.envoltura { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen); }
+:focus-visible { outline: 2px solid var(--senal); outline-offset: 3px; }
+.saltar { position: absolute; left: var(--margen); top: -4rem; background: var(--tinta); color: var(--papel); padding: 0.6rem 1rem; z-index: 30; text-decoration: none; }
+.saltar:focus-visible { top: 0.5rem; }
+
+/* Barra */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--papel); border-bottom: 1px solid var(--linea); }
+.barra__fila { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; }
+.barra a { text-decoration: none; font-size: 0.9375rem; }
+.barra__nombre { font-weight: 600; }
+.barra__volver { color: var(--tinta-2); }
+.barra__indice { display: flex; gap: 1.25rem; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.barra__indice a { color: var(--tinta-2); }
+.barra__indice a[aria-current="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.barra a:hover { color: var(--tinta); }
+.barra__contacto { padding: 0.45rem 0.9rem; border: 1px solid var(--tinta); border-radius: 999px; }
+.barra__contacto:hover { background: var(--tinta); color: var(--papel) !important; }
+@media (max-width: 60rem) { .barra__indice { display: none; } .barra__contacto { margin-left: auto; } }
+@media (max-width: 26rem) { .barra__volver { display: none; } }
+
+/* Portada */
+.portada { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); }
+.portada__rejilla { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.portada h1 { font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4.4rem); }
+.portada__frase { margin-top: 1.4rem; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.4; color: var(--tinta-2); max-width: 30rem; }
+.portada__accion { display: inline-flex; margin-top: 2rem; padding: 0.8rem 1.4rem; background: var(--tinta); color: var(--papel); border-radius: 999px; text-decoration: none; font-weight: 600; }
+.portada__accion:hover { background: var(--senal); }
+.ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); font-size: 0.9375rem; }
+.ficha dt { color: var(--tinta-2); font-size: 0.875rem; }
+.ficha dd { margin: 0.15rem 0 0; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); align-items: start; }
+.trio img { border-radius: 6px; box-shadow: 0 18px 40px -18px var(--sombra); }
+.trio img:nth-child(2) { margin-top: 3rem; }
+.trio img:nth-child(3) { margin-top: 1.5rem; }
+@media (max-width: 52rem) {
+  .portada__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .trio img:nth-child(2) { margin-top: 1.5rem; }
+  .trio img:nth-child(3) { margin-top: 0.75rem; }
+}
+
+/* Secciones */
+.seccion { padding: clamp(3.5rem, 7vw, 6.5rem) 0; border-top: 1px solid var(--linea); }
+.seccion__cabeza { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.seccion h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); }
+.seccion__texto { color: var(--tinta-2); max-width: 34rem; }
+.seccion__texto p + p { margin-top: 0.8rem; }
+@media (max-width: 52rem) { .seccion__cabeza { grid-template-columns: minmax(0, 1fr); } }
+
+/* Catálogo */
+.recorrido { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--tinta); }
+.etapa { padding: 1rem 1rem 0 0; }
+.etapa + .etapa { padding-left: 1rem; border-left: 1px solid var(--linea); }
+.etapa h3 { font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1.2; min-height: 2.8rem; }
+.flujos { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.flujo { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; padding: 0.7rem 0.8rem; cursor: pointer; }
+.flujo:hover { border-color: var(--tinta); }
+.flujo:active { opacity: 0.8; }
+.flujo__cabeza { display: flex; align-items: baseline; gap: 0.6rem; }
+.codigo { font-family: var(--mono); font-size: 0.8125rem; color: var(--senal); }
+.flujo__nombre { font-weight: 600; font-size: 0.9875rem; line-height: 1.25; }
+.flujo__marcas { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--tinta-2); line-height: 1.35; }
+.leyenda { margin-top: 1.5rem; font-size: 0.875rem; color: var(--tinta-2); }
+@media (max-width: 64rem) {
+  .recorrido { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+  .etapa, .etapa + .etapa { padding: 1rem 1rem 0 0; border-left: 0; }
+  .etapa h3 { min-height: 0; }
+}
+@media (max-width: 30rem) { .recorrido { grid-template-columns: minmax(0, 1fr); } }
+
+/* Un flujo, tres marcas: banda oscura */
+.oscura { background: var(--oscuro); color: var(--sobre-oscuro); border-top: 0; }
+.oscura .seccion__texto { color: var(--sobre-oscuro-2); }
+.comparar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.25rem); align-items: start; }
+.entero { margin: 0; }
+.entero__abrir, .correo__abrir { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; overflow: hidden; }
+.entero__abrir:active, .correo__abrir:active { opacity: 0.85; }
+.oscura :focus-visible { outline-color: var(--sobre-oscuro); }
+.entero figcaption { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--sobre-oscuro-2); }
+.entero figcaption strong { display: block; color: var(--sobre-oscuro); font-weight: 600; }
+.diferencias { margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.25rem); border-top: 1px solid rgba(243, 240, 234, 0.2); }
+.diferencias li { padding-top: 1rem; color: var(--sobre-oscuro-2); font-size: 0.9875rem; }
+.diferencias strong { color: var(--sobre-oscuro); font-weight: 600; }
+@media (max-width: 52rem) {
+  .comparar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .entero { scroll-snap-align: start; }
+  .diferencias { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Galerías */
+.grupo + .grupo { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.grupo__titulo { display: flex; align-items: baseline; gap: 0.75rem; font-size: 1.35rem; letter-spacing: -0.01em; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--linea); }
+.grupo__titulo span { font-size: 0.9375rem; font-weight: 400; color: var(--tinta-2); letter-spacing: 0; }
+.galeria { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 1.75rem 1.1rem; }
+.correo__abrir img { aspect-ratio: 3 / 5; width: 100%; object-fit: cover; object-position: top; box-shadow: 0 10px 26px -16px var(--sombra); transition: transform 0.2s ease; }
+.correo__abrir:hover img { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .correo__abrir img { transition: none; } .correo__abrir:hover img { transform: none; } }
+.correo__pie { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.35; }
+.correo__pie .codigo { margin-right: 0.35rem; }
+.correo__titular { display: block; color: var(--tinta-2); margin-top: 0.15rem; }
+.nota { margin-top: 1.75rem; padding: 1rem 1.2rem; background: var(--papel-2); border-radius: 8px; font-size: 0.9375rem; color: var(--tinta-2); max-width: 44rem; }
+.nota strong { color: var(--tinta); font-weight: 600; }
+
+/* Mi papel */
+.papel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.papel li { border-top: 2px solid var(--tinta); padding-top: 0.9rem; }
+.papel h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.2; }
+.papel p { margin-top: 0.5rem; color: var(--tinta-2); font-size: 0.9875rem; }
+@media (max-width: 60rem) { .papel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .papel { grid-template-columns: minmax(0, 1fr); } }
+
+.cierre { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--linea); }
+.cierre__fila { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.cierre p { font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); font-weight: 600; letter-spacing: -0.015em; max-width: 36rem; line-height: 1.2; }
+.cierre__enlaces { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.boton { display: inline-flex; padding: 0.75rem 1.25rem; border-radius: 999px; border: 1px solid var(--tinta); text-decoration: none; font-weight: 600; }
+.boton--lleno { background: var(--tinta); color: var(--papel); }
+.boton:hover { background: var(--senal); border-color: var(--senal); color: var(--papel); }
+
+/* Visor */
+.visor { width: min(100vw, 44rem); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 auto; padding: 0; border: 0; background: transparent; color: var(--sobre-oscuro); }
+.visor::backdrop { background: var(--velo); }
+.visor__marco { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.visor__barra { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; }
+.visor__desc { flex: 1; min-width: 0; font-size: 0.9375rem; }
+.visor button.ctrl { font: inherit; font-size: 0.9375rem; color: var(--sobre-oscuro); background: transparent; border: 1px solid rgba(243, 240, 234, 0.4); border-radius: 999px; padding: 0.45rem 0.85rem; cursor: pointer; }
+.visor button.ctrl:hover { background: var(--sobre-oscuro); color: var(--tinta); }
+.visor button.ctrl:focus-visible { outline-color: var(--sobre-oscuro); }
+.visor__lienzo { overflow-y: auto; overscroll-behavior: contain; padding: 0 1rem 2rem; }
+.visor__lienzo img { margin: 0 auto; width: 100%; max-width: 600px; border-radius: 4px; }
+@media (max-width: 30rem) { .visor__ant, .visor__sig { display: none; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="envoltura barra__fila">
+    <a class="barra__nombre" href="../../index.html">Claudia Erustes Barba</a>
+    <a class="barra__volver" href="../../index.html#trabajo">Proyectos</a>
+    <ul class="barra__indice">
+      <li><a href="#catalogo">El catálogo</a></li>
+      <li><a href="#un-flujo">Un flujo, tres marcas</a></li>
+      <li><a href="#marcas">Las marcas</a></li>
+      <li><a href="#mi-papel">Mi papel</a></li>
+    </ul>
+    <a class="barra__contacto" href="../../index.html#contacto">Contacto</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada">
+    <div class="envoltura portada__rejilla">
+      <div>
+        <h1>Flujos de email para ecommerce</h1>
+        <p class="portada__frase">Un catálogo de flujos automáticos que he creado y adapto a cada marca: qué correos necesita, qué cuenta cada uno y cómo se ve.</p>
+        <a class="portada__accion" href="#catalogo">Ver el catálogo</a>
+        <dl class="ficha">
+          <div><dt>Marcas</dt><dd>International Cosmetic, Tribujito y Bichobola</dd></div>
+          <div><dt>Contexto</dt><dd>Freelance con Migraciones.io, agencia Shopify. Desde 2025</dd></div>
+          <div><dt>Mi papel</dt><dd>Catálogo de flujos, contenido de cada correo, diseño y sistema de cada marca</dd></div>
+          <div><dt>Herramientas</dt><dd>Figma. Los flujos se envían con Klaviyo</dd></div>
+        </dl>
+      </div>
+      <div class="trio">
+        <img src="img/ic-b2b-01-bienvenida-w1-b2b-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo de bienvenida al canal profesional de International Cosmetic">
+        <img src="img/tri-re1-que-alegria-verte-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo «¡Qué ilusión volver a verte!» de Tribujito">
+        <img src="img/bic-email-2-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo «Nuestra historia» de Bichobola">
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="catalogo" aria-labelledby="t-catalogo">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <h2 id="t-catalogo">Un catálogo, ordenado por el recorrido del cliente.</h2>
+        <div class="seccion__texto">
+          <p>Cada flujo tiene un código y un momento. Cuando entra una marca decido cuáles necesita y cuántos correos lleva cada uno; después los diseño con su sistema.</p>
+        </div>
+      </div>
+      <ol class="recorrido">
+        <li class="etapa"><h3>Se da de alta</h3>
+          <ul class="flujos">
+            <li><button type="button" class="flujo" data-ir="ic-b2b-16-registro-b2b-reg1-b2b"><span class="flujo__cabeza"><span class="codigo">REG</span><span class="flujo__nombre">Registro profesional</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-01-bienvenida-w1-b2b"><span class="flujo__cabeza"><span class="codigo">W</span><span class="flujo__nombre">Bienvenida</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
+          </ul></li>
+        <li class="etapa"><h3>Mira sin comprar</h3>
+          <ul class="flujos">
+            <li><button type="button" class="flujo" data-ir="ic-b2c-02-navegacion-abandonada-ba1-es"><span class="flujo__cabeza"><span class="codigo">BA</span><span class="flujo__nombre">Navegación abandonada</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C</span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-pd1-bajada-de-precio"><span class="flujo__cabeza"><span class="codigo">PD</span><span class="flujo__nombre">Bajada de precio</span></span><span class="flujo__marcas">Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-bis2-recordatorio-24h"><span class="flujo__cabeza"><span class="codigo">BIS</span><span class="flujo__nombre">De nuevo en stock</span></span><span class="flujo__marcas">International Cosmetic B2B, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-ls1-ultimas-unidades"><span class="flujo__cabeza"><span class="codigo">LS</span><span class="flujo__nombre">Pocas unidades</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+          </ul></li>
+        <li class="etapa"><h3>Deja la compra a medias</h3>
+          <ul class="flujos">
+            <li><button type="button" class="flujo" data-ir="tri-ac1-recordatorio-carrito"><span class="flujo__cabeza"><span class="codigo">AC</span><span class="flujo__nombre">Carrito</span></span><span class="flujo__marcas">Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2c-04-checkout-abandonado-co3-es"><span class="flujo__cabeza"><span class="codigo">CO</span><span class="flujo__nombre">Checkout abandonado</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+          </ul></li>
+        <li class="etapa"><h3>Ha comprado</h3>
+          <ul class="flujos">
+            <li><button type="button" class="flujo" data-ir="ic-b2b-14-aviso-transferencia-bancaria-tb1-b2b"><span class="flujo__cabeza"><span class="codigo">TB</span><span class="flujo__nombre">Pago por transferencia</span></span><span class="flujo__marcas">International Cosmetic B2B</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-06-post-compra-pp1-b2b"><span class="flujo__cabeza"><span class="codigo">PP</span><span class="flujo__nombre">Post-compra</span></span><span class="flujo__marcas">International Cosmetic B2B, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="ic-b2b-13-clientes-vip-vip1-b2b"><span class="flujo__cabeza"><span class="codigo">VIP</span><span class="flujo__nombre">Clientes VIP</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C</span></button></li>
+          </ul></li>
+        <li class="etapa"><h3>Deja de venir</h3>
+          <ul class="flujos">
+            <li><button type="button" class="flujo" data-ir="ic-b2b-07-win-back-wb1-b2b"><span class="flujo__cabeza"><span class="codigo">WB</span><span class="flujo__nombre">Win-back</span></span><span class="flujo__marcas">International Cosmetic B2B y B2C, Tribujito</span></button></li>
+            <li><button type="button" class="flujo" data-ir="tri-re1-que-alegria-verte"><span class="flujo__cabeza"><span class="codigo">RE</span><span class="flujo__nombre">Re-engagement</span></span><span class="flujo__marcas">International Cosmetic B2C, Tribujito</span></button></li>
+          </ul></li>
+      </ol>
+      <p class="leyenda">Trece flujos del catálogo, con las marcas de esta página que los usan. Pulsa uno para ver un correo.</p>
+    </div>
+  </section>
+
+  <section class="seccion oscura" id="un-flujo" aria-labelledby="t-un-flujo">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <h2 id="t-un-flujo">El mismo flujo, tres públicos.</h2>
+        <div class="seccion__texto">
+          <p>El primer correo de win-back, para quien hace tiempo que no compra. El objetivo es el mismo; lo que se ofrece para que vuelva cambia con cada público.</p>
+        </div>
+      </div>
+      <div class="comparar">
+<figure class="entero">
+  <button type="button" class="entero__abrir" data-full="img/ic-b2b-07-win-back-wb1-b2b.webp" data-alto="3363" data-desc="International Cosmetic B2B: «Lo nuevo desde tu último pedido»">
+    <img src="img/ic-b2b-07-win-back-wb1-b2b.webp" width="600" height="3363" loading="lazy" decoding="async" alt="Correo completo de International Cosmetic B2B: «Lo nuevo desde tu último pedido»">
+  </button>
+  <figcaption><strong>International Cosmetic B2B</strong> Lo nuevo desde tu último pedido</figcaption>
+</figure>
+<figure class="entero">
+  <button type="button" class="entero__abrir" data-full="img/ic-b2c-07-win-back-wb1-es.webp" data-alto="2485" data-desc="International Cosmetic B2C: «Ha pasado un tiempo…»">
+    <img src="img/ic-b2c-07-win-back-wb1-es.webp" width="600" height="2485" loading="lazy" decoding="async" alt="Correo completo de International Cosmetic B2C: «Ha pasado un tiempo…»">
+  </button>
+  <figcaption><strong>International Cosmetic B2C</strong> Ha pasado un tiempo…</figcaption>
+</figure>
+<figure class="entero">
+  <button type="button" class="entero__abrir" data-full="img/tri-wb1-novedades-para-los-peques.webp" data-alto="2589" data-desc="Tribujito: «¡Cómo han crecido!»">
+    <img src="img/tri-wb1-novedades-para-los-peques.webp" width="600" height="2589" loading="lazy" decoding="async" alt="Correo completo de Tribujito: «¡Cómo han crecido!»">
+  </button>
+  <figcaption><strong>Tribujito</strong> ¡Cómo han crecido!</figcaption>
+</figure>
+      </div>
+      <ul class="diferencias">
+        <li><strong>Farmacias y centros.</strong> Lanzamientos con precio de compra (PVL) y precio recomendado (PVPR), para reponer.</li>
+        <li><strong>Clientas de la tienda.</strong> Novedades para su rutina, por si se le han terminado los productos.</li>
+        <li><strong>Familias.</strong> Juguetes por etapas, porque el niño ya no tiene la edad de la última compra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="marcas" aria-labelledby="t-marcas">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <h2 id="t-marcas">Las marcas y sus correos.</h2>
+        <div class="seccion__texto">
+          <p>International Cosmetic distribuye marcas de dermocosmética y vende a dos públicos: farmacias y centros (B2B) y clientas finales (B2C). Cada público tiene sus flujos.</p>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <h3 class="grupo__titulo">International Cosmetic B2B <span>14 correos</span></h3>
+        <ul class="galeria">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-16-registro-b2b-reg1-b2b.webp" data-alto="2474" data-desc="International Cosmetic B2B, Registro profesional REG1: «Bienvenido a International Cosmetic profesional»">
+    <img src="img/ic-b2b-16-registro-b2b-reg1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Registro profesional REG1: «Bienvenido a International Cosmetic profesional»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">REG1</span> Registro profesional<span class="correo__titular">Bienvenido a International Cosmetic profesional</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-16-registro-b2b-reg2-b2b.webp" data-alto="2287" data-desc="International Cosmetic B2B, Registro profesional REG2: «Elige tus primeras referencias»">
+    <img src="img/ic-b2b-16-registro-b2b-reg2-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Registro profesional REG2: «Elige tus primeras referencias»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">REG2</span> Registro profesional<span class="correo__titular">Elige tus primeras referencias</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-01-bienvenida-w1-b2b.webp" data-alto="2476" data-desc="International Cosmetic B2B, Bienvenida W1: «Bienvenido al canal profesional»">
+    <img src="img/ic-b2b-01-bienvenida-w1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Bienvenida W1: «Bienvenido al canal profesional»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">W1</span> Bienvenida<span class="correo__titular">Bienvenido al canal profesional</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-01-bienvenida-w2-b2b.webp" data-alto="2560" data-desc="International Cosmetic B2B, Bienvenida W2: «Más que un distribuidor»">
+    <img src="img/ic-b2b-01-bienvenida-w2-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Bienvenida W2: «Más que un distribuidor»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">W2</span> Bienvenida<span class="correo__titular">Más que un distribuidor</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-01-bienvenida-w3-b2b.webp" data-alto="2400" data-desc="International Cosmetic B2B, Bienvenida W3: «Tu cuenta profesional activa»">
+    <img src="img/ic-b2b-01-bienvenida-w3-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Bienvenida W3: «Tu cuenta profesional activa»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">W3</span> Bienvenida<span class="correo__titular">Tu cuenta profesional activa</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-02-navegacion-abandonada-ba1-b2b.webp" data-alto="2524" data-desc="International Cosmetic B2B, Navegación abandonada BA1: «El producto que estabas consultando»">
+    <img src="img/ic-b2b-02-navegacion-abandonada-ba1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Navegación abandonada BA1: «El producto que estabas consultando»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">BA1</span> Navegación abandonada<span class="correo__titular">El producto que estabas consultando</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-05-back-in-stock-bis1-b2b.webp" data-alto="2696" data-desc="International Cosmetic B2B, De nuevo en stock BIS1: «De nuevo en stock»">
+    <img src="img/ic-b2b-05-back-in-stock-bis1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, De nuevo en stock BIS1: «De nuevo en stock»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">BIS1</span> De nuevo en stock<span class="correo__titular">De nuevo en stock</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-14-aviso-transferencia-bancaria-tb1-b2b.webp" data-alto="2358" data-desc="International Cosmetic B2B, Transferencia bancaria TB1: «Completa el pago por transferencia»">
+    <img src="img/ic-b2b-14-aviso-transferencia-bancaria-tb1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Transferencia bancaria TB1: «Completa el pago por transferencia»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">TB1</span> Transferencia bancaria<span class="correo__titular">Completa el pago por transferencia</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-06-post-compra-pp1-b2b.webp" data-alto="2639" data-desc="International Cosmetic B2B, Post-compra PP1: «Gracias por tu pedido»">
+    <img src="img/ic-b2b-06-post-compra-pp1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Post-compra PP1: «Gracias por tu pedido»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">PP1</span> Post-compra<span class="correo__titular">Gracias por tu pedido</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-06-post-compra-pp2-b2b.webp" data-alto="2498" data-desc="International Cosmetic B2B, Post-compra PP2: «Saca el máximo partido a tu pedido»">
+    <img src="img/ic-b2b-06-post-compra-pp2-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Post-compra PP2: «Saca el máximo partido a tu pedido»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">PP2</span> Post-compra<span class="correo__titular">Saca el máximo partido a tu pedido</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-06-post-compra-pp3-b2b.webp" data-alto="2795" data-desc="International Cosmetic B2B, Post-compra PP3: «Que no te falte stock»">
+    <img src="img/ic-b2b-06-post-compra-pp3-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Post-compra PP3: «Que no te falte stock»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">PP3</span> Post-compra<span class="correo__titular">Que no te falte stock</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-13-clientes-vip-vip1-b2b.webp" data-alto="2568" data-desc="International Cosmetic B2B, Clientes VIP VIP1: «Gracias por ser partner preferente»">
+    <img src="img/ic-b2b-13-clientes-vip-vip1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Clientes VIP VIP1: «Gracias por ser partner preferente»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP1</span> Clientes VIP<span class="correo__titular">Gracias por ser partner preferente</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-07-win-back-wb1-b2b.webp" data-alto="3363" data-desc="International Cosmetic B2B, Win-back WB1: «Lo nuevo desde tu último pedido»">
+    <img src="img/ic-b2b-07-win-back-wb1-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Win-back WB1: «Lo nuevo desde tu último pedido»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">WB1</span> Win-back<span class="correo__titular">Lo nuevo desde tu último pedido</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2b-07-win-back-wb2-b2b.webp" data-alto="2248" data-desc="International Cosmetic B2B, Win-back WB2: «Estamos para ayudarte»">
+    <img src="img/ic-b2b-07-win-back-wb2-b2b-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2B, Win-back WB2: «Estamos para ayudarte»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">WB2</span> Win-back<span class="correo__titular">Estamos para ayudarte</span></p>
+</li>
+        </ul>
+        <p class="nota"><strong>Los productos son bloques dinámicos.</strong> En el diseño aparecen como «Nombre del producto»; Klaviyo los rellena al enviar cada correo.</p>
+      </div>
+
+      <div class="grupo">
+        <h3 class="grupo__titulo">International Cosmetic B2C <span>7 correos</span></h3>
+        <ul class="galeria">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-02-navegacion-abandonada-ba1-es.webp" data-alto="2577" data-desc="International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»">
+    <img src="img/ic-b2c-02-navegacion-abandonada-ba1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">BA1</span> Navegación abandonada<span class="correo__titular">¿Le echamos otro vistazo?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-04-checkout-abandonado-co3-es.webp" data-alto="2792" data-desc="International Cosmetic B2C, Checkout abandonado CO3: «Your routine is still waiting»">
+    <img src="img/ic-b2c-04-checkout-abandonado-co3-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Checkout abandonado CO3: «Your routine is still waiting»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">CO3</span> Checkout abandonado<span class="correo__titular">Your routine is still waiting</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-08-low-stock-ls1-es.webp" data-alto="2191" data-desc="International Cosmetic B2C, Pocas unidades LS1: «Selling out!»">
+    <img src="img/ic-b2c-08-low-stock-ls1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Pocas unidades LS1: «Selling out!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">LS1</span> Pocas unidades<span class="correo__titular">Selling out!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-13-clientes-vip-vip3-es.webp" data-alto="1985" data-desc="International Cosmetic B2C, Clientes VIP VIP3: «Your opinion is gold»">
+    <img src="img/ic-b2c-13-clientes-vip-vip3-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP3: «Your opinion is gold»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP3</span> Clientes VIP<span class="correo__titular">Your opinion is gold</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-13-clientes-vip-vip5-es.webp" data-alto="2306" data-desc="International Cosmetic B2C, Clientes VIP VIP5: «There’s still time»">
+    <img src="img/ic-b2c-13-clientes-vip-vip5-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Clientes VIP VIP5: «There’s still time»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">VIP5</span> Clientes VIP<span class="correo__titular">There’s still time</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-07-win-back-wb1-es.webp" data-alto="2485" data-desc="International Cosmetic B2C, Win-back WB1: «Ha pasado un tiempo…»">
+    <img src="img/ic-b2c-07-win-back-wb1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Win-back WB1: «Ha pasado un tiempo…»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">WB1</span> Win-back<span class="correo__titular">Ha pasado un tiempo…</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/ic-b2c-10-re-engagement-re1-es.webp" data-alto="1874" data-desc="International Cosmetic B2C, Re-engagement RE1: «Welcome back»">
+    <img src="img/ic-b2c-10-re-engagement-re1-es-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: International Cosmetic B2C, Re-engagement RE1: «Welcome back»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">RE1</span> Re-engagement<span class="correo__titular">Welcome back</span></p>
+</li>
+        </ul>
+      </div>
+
+      <div class="grupo">
+        <h3 class="grupo__titulo">Tribujito <span>Juguetes infantiles. 11 correos</span></h3>
+        <ul class="galeria">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-ac1-recordatorio-carrito.webp" data-alto="3357" data-desc="Tribujito, Carrito AC1: «Se han quedado esperándote»">
+    <img src="img/tri-ac1-recordatorio-carrito-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Carrito AC1: «Se han quedado esperándote»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">AC1</span> Carrito<span class="correo__titular">Se han quedado esperándote</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-ac2-prueba-social-familias.webp" data-alto="3002" data-desc="Tribujito, Carrito AC2: «Lo que dicen otras familias»">
+    <img src="img/tri-ac2-prueba-social-familias-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Carrito AC2: «Lo que dicen otras familias»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">AC2</span> Carrito<span class="correo__titular">Lo que dicen otras familias</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-co3-ultimo-aviso.webp" data-alto="2523" data-desc="Tribujito, Checkout CO3: «Último aviso para tu carrito»">
+    <img src="img/tri-co3-ultimo-aviso-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Checkout CO3: «Último aviso para tu carrito»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">CO3</span> Checkout<span class="correo__titular">Último aviso para tu carrito</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-pd1-bajada-de-precio.webp" data-alto="2791" data-desc="Tribujito, Bajada de precio PD1: «¡Ha bajado de precio!»">
+    <img src="img/tri-pd1-bajada-de-precio-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Bajada de precio PD1: «¡Ha bajado de precio!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">PD1</span> Bajada de precio<span class="correo__titular">¡Ha bajado de precio!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-bis2-recordatorio-24h.webp" data-alto="2883" data-desc="Tribujito, De nuevo en stock BIS2: «¡Está volando!»">
+    <img src="img/tri-bis2-recordatorio-24h-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, De nuevo en stock BIS2: «¡Está volando!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">BIS2</span> De nuevo en stock<span class="correo__titular">¡Está volando!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-ls1-ultimas-unidades.webp" data-alto="2725" data-desc="Tribujito, Pocas unidades LS1: «¡Quedan muy pocas unidades!»">
+    <img src="img/tri-ls1-ultimas-unidades-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Pocas unidades LS1: «¡Quedan muy pocas unidades!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">LS1</span> Pocas unidades<span class="correo__titular">¡Quedan muy pocas unidades!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-pp3-upsell-siguiente-juguete.webp" data-alto="2883" data-desc="Tribujito, Post-compra PP3: «El siguiente paso en su juego»">
+    <img src="img/tri-pp3-upsell-siguiente-juguete-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Post-compra PP3: «El siguiente paso en su juego»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">PP3</span> Post-compra<span class="correo__titular">El siguiente paso en su juego</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-wb1-novedades-para-los-peques.webp" data-alto="2589" data-desc="Tribujito, Win-back WB1: «¡Cómo han crecido!»">
+    <img src="img/tri-wb1-novedades-para-los-peques-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Win-back WB1: «¡Cómo han crecido!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">WB1</span> Win-back<span class="correo__titular">¡Cómo han crecido!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-wb2-incentivo-vuelta.webp" data-alto="2943" data-desc="Tribujito, Win-back WB2: «Te echamos de menos»">
+    <img src="img/tri-wb2-incentivo-vuelta-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Win-back WB2: «Te echamos de menos»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">WB2</span> Win-back<span class="correo__titular">Te echamos de menos</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-re1-que-alegria-verte.webp" data-alto="2943" data-desc="Tribujito, Re-engagement RE1: «¡Qué ilusión volver a verte!»">
+    <img src="img/tri-re1-que-alegria-verte-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Re-engagement RE1: «¡Qué ilusión volver a verte!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">RE1</span> Re-engagement<span class="correo__titular">¡Qué ilusión volver a verte!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/tri-re2-incentivo-vuelta.webp" data-alto="2605" data-desc="Tribujito, Re-engagement RE2: «¡Celebramos tu vuelta!»">
+    <img src="img/tri-re2-incentivo-vuelta-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Tribujito, Re-engagement RE2: «¡Celebramos tu vuelta!»</span>
+  </button>
+  <p class="correo__pie"><span class="codigo">RE2</span> Re-engagement<span class="correo__titular">¡Celebramos tu vuelta!</span></p>
+</li>
+        </ul>
+      </div>
+
+      <div class="grupo">
+        <h3 class="grupo__titulo">Bichobola <span>Productos personalizables. 14 correos</span></h3>
+        <ul class="galeria">
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-2.webp" data-alto="2942" data-desc="Bichobola: «Nuestra historia»">
+    <img src="img/bic-email-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Nuestra historia»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Nuestra historia</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-3.webp" data-alto="2276" data-desc="Bichobola: «¡Tu 10% está a punto de volar!»">
+    <img src="img/bic-email-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¡Tu 10% está a punto de volar!»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¡Tu 10% está a punto de volar!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-1.webp" data-alto="1375" data-desc="Bichobola: «Tu regalito de bienvenida está a punto de caducar»">
+    <img src="img/bic-email-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Tu regalito de bienvenida está a punto de caducar»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Tu regalito de bienvenida está a punto de caducar</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-1-3.webp" data-alto="1291" data-desc="Bichobola: «¿Te has enamorado a primera vista?»">
+    <img src="img/bic-email-1-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¿Te has enamorado a primera vista?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Te has enamorado a primera vista?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-2-2.webp" data-alto="1489" data-desc="Bichobola: «Te damos un empujoncito para que te decidas»">
+    <img src="img/bic-email-2-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Te damos un empujoncito para que te decidas»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Te damos un empujoncito para que te decidas</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-1-2.webp" data-alto="2242" data-desc="Bichobola: «Te has dejado algo precioso en el carrito»">
+    <img src="img/bic-email-1-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Te has dejado algo precioso en el carrito»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Te has dejado algo precioso en el carrito</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-2-1.webp" data-alto="2009" data-desc="Bichobola: «¿Dudas?»">
+    <img src="img/bic-email-2-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¿Dudas?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Dudas?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-3-1.webp" data-alto="2032" data-desc="Bichobola: «Última oportunidad»">
+    <img src="img/bic-email-3-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Última oportunidad»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Última oportunidad</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-3-2.webp" data-alto="1327" data-desc="Bichobola: «Tu regalo está a punto de desaparecer»">
+    <img src="img/bic-email-3-2-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Tu regalo está a punto de desaparecer»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Tu regalo está a punto de desaparecer</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-1-4.webp" data-alto="1676" data-desc="Bichobola: «¡Mil gracias por formar parte de la familia Bichobola!»">
+    <img src="img/bic-email-1-4-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¡Mil gracias por formar parte de la familia Bichobola!»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¡Mil gracias por formar parte de la familia Bichobola!</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-2-4.webp" data-alto="1276" data-desc="Bichobola: «¿Qué te han parecido tus cositas bonitas?»">
+    <img src="img/bic-email-2-4-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¿Qué te han parecido tus cositas bonitas?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Qué te han parecido tus cositas bonitas?</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-2-3.webp" data-alto="1997" data-desc="Bichobola: «Lo que más gusta a nuestra familia Bichobola»">
+    <img src="img/bic-email-2-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Lo que más gusta a nuestra familia Bichobola»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Lo que más gusta a nuestra familia Bichobola</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-3-3.webp" data-alto="1558" data-desc="Bichobola: «Te echamos de menos (y te traemos un regalito)»">
+    <img src="img/bic-email-3-3-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «Te echamos de menos (y te traemos un regalito)»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">Te echamos de menos (y te traemos un regalito)</span></p>
+</li>
+<li class="correo">
+  <button type="button" class="correo__abrir" data-full="img/bic-email-1-1.webp" data-alto="1691" data-desc="Bichobola: «¿Seguimos en contacto?»">
+    <img src="img/bic-email-1-1-m.webp" width="600" height="1000" loading="lazy" decoding="async" alt="">
+    <span class="sr-only">Ver el correo completo: Bichobola: «¿Seguimos en contacto?»</span>
+  </button>
+  <p class="correo__pie"><span class="correo__titular">¿Seguimos en contacto?</span></p>
+</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="mi-papel" aria-labelledby="t-papel">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <h2 id="t-papel">Qué hago yo.</h2>
+      </div>
+      <ul class="papel">
+        <li><h3>El catálogo</h3><p>Los flujos posibles, cada uno con su código y su momento del recorrido.</p></li>
+        <li><h3>Los flujos de cada marca</h3><p>Cuáles necesita y cuántos correos lleva cada uno.</p></li>
+        <li><h3>El contenido</h3><p>Qué cuenta cada correo y en qué orden van los bloques.</p></li>
+        <li><h3>El diseño</h3><p>El sistema de cada marca y cada correo, pensado primero para móvil.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="envoltura cierre__fila">
+      <p>Un mismo mapa para todas las marcas; una voz distinta en cada una.</p>
+      <div class="cierre__enlaces">
+        <a class="boton" href="../../index.html#trabajo">Volver a proyectos</a>
+        <a class="boton boton--lleno" href="../../index.html#contacto">Contacto</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="visor" aria-labelledby="visor-desc">
+  <div class="visor__marco">
+    <div class="visor__barra">
+      <p class="visor__desc" id="visor-desc"></p>
+      <button type="button" class="ctrl visor__ant">Anterior</button>
+      <button type="button" class="ctrl visor__sig">Siguiente</button>
+      <button type="button" class="ctrl visor__cerrar">Cerrar</button>
+    </div>
+    <div class="visor__lienzo" tabindex="0" aria-label="Correo completo"></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var visor = document.querySelector('.visor');
+  var lienzo = visor.querySelector('.visor__lienzo');
+  var desc = visor.querySelector('.visor__desc');
+  var botones = Array.prototype.slice.call(document.querySelectorAll('.correo__abrir, .entero__abrir'));
+  var actual = -1, origen = null;
+
+  function mostrar(i) {
+    actual = (i + botones.length) % botones.length;
+    var b = botones[actual];
+    lienzo.textContent = '';
+    var img = document.createElement('img');
+    img.src = b.getAttribute('data-full');
+    img.width = 600; img.height = +b.getAttribute('data-alto');
+    img.alt = 'Correo completo. ' + b.getAttribute('data-desc');
+    lienzo.appendChild(img);
+    lienzo.scrollTop = 0;
+    desc.textContent = b.getAttribute('data-desc');
+  }
+  function abrir(b) {
+    origen = b;
+    mostrar(botones.indexOf(b));
+    if (typeof visor.showModal === 'function') visor.showModal(); else visor.setAttribute('open', '');
+    visor.querySelector('.visor__cerrar').focus();
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { abrir(b); }); });
+  visor.querySelector('.visor__ant').addEventListener('click', function () { mostrar(actual - 1); });
+  visor.querySelector('.visor__sig').addEventListener('click', function () { mostrar(actual + 1); });
+  visor.querySelector('.visor__cerrar').addEventListener('click', function () { visor.close(); });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { mostrar(actual + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { mostrar(actual - 1); e.preventDefault(); }
+  });
+  visor.addEventListener('close', function () { lienzo.textContent = ''; if (origen) origen.focus(); });
+
+  // Catálogo: cada flujo abre un correo de ejemplo.
+  document.querySelectorAll('.flujo').forEach(function (f) {
+    f.addEventListener('click', function () {
+      var src = 'img/' + f.getAttribute('data-ir') + '.webp';
+      var b = botones.filter(function (x) { return x.getAttribute('data-full') === src; })[0];
+      if (b) abrir(b);
+    });
+  });
+
+  // Índice: sección activa.
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll('.barra__indice a'));
+  var secciones = enlaces.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function marcar() {
+    var y = window.scrollY + 140, cur = -1;
+    secciones.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    enlaces.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', marcar, { passive: true }); marcar();
+})();
+</script>
+</body>
+</html>
