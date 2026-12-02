@@ -74,13 +74,13 @@ p { margin: 0; }
 @media (max-width: 26rem) { .barra__volver { display: none; } }
 
 /* Portada */
-.portada { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); }
+.portada { padding: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem); }
 .portada__rejilla { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
 .portada h1 { font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4.4rem); }
 .portada__frase { margin-top: 1.4rem; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.4; color: var(--tinta-2); max-width: 30rem; }
 .portada__accion { display: inline-flex; margin-top: 2rem; padding: 0.8rem 1.4rem; background: var(--tinta); color: var(--papel); border-radius: 999px; text-decoration: none; font-weight: 600; }
 .portada__accion:hover { background: var(--senal); }
-.ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); font-size: 0.9375rem; }
+.ficha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); font-size: 0.9375rem; }
 .ficha dt { color: var(--tinta-2); font-size: 0.875rem; }
 .ficha dd { margin: 0.15rem 0 0; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); align-items: start; }
@@ -88,10 +88,18 @@ p { margin: 0; }
 .trio img:nth-child(2) { margin-top: 3rem; }
 .trio img:nth-child(3) { margin-top: 1.5rem; }
 @media (max-width: 52rem) {
+  .ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portada__rejilla { grid-template-columns: minmax(0, 1fr); }
   .trio img:nth-child(2) { margin-top: 1.5rem; }
   .trio img:nth-child(3) { margin-top: 0.75rem; }
 }
+
+/* Marcas */
+.logos { margin-top: clamp(2rem, 4vw, 3rem); }
+.logos__titulo { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--tinta-2); margin-bottom: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.logos__lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem 2rem; align-items: center; justify-items: start; }
+.logos__lista img { width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+@media (max-width: 40rem) { .logos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } .logos__lista img { max-height: 2.4rem; } }
 
 /* Secciones */
 .seccion { padding: clamp(3.5rem, 7vw, 6.5rem) 0; border-top: 1px solid var(--linea); }
@@ -221,18 +229,35 @@ p { margin: 0; }
         <h1>Flujos de email para ecommerce</h1>
         <p class="portada__frase">Un catálogo de flujos automáticos que he creado y adapto a cada marca, y las campañas que diseño cada semana.</p>
         <a class="portada__accion" href="#catalogo">Ver el catálogo</a>
-        <dl class="ficha">
-          <div><dt>Marcas</dt><dd>Nueve, de cosmética, moda, deporte, mascotas, vino y productos infantiles</dd></div>
-          <div><dt>Contexto</dt><dd>Freelance con Migraciones.io, agencia Shopify. Desde 2025</dd></div>
-          <div><dt>Mi papel</dt><dd>Catálogo de flujos, campañas semanales, contenido y diseño de cada correo</dd></div>
-          <div><dt>Herramientas</dt><dd>Figma. Los flujos se envían con Klaviyo</dd></div>
-        </dl>
       </div>
       <div class="trio">
         <img src="img/ic-b2b-01-bienvenida-w1-b2b-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo de bienvenida al canal profesional de International Cosmetic">
         <img src="img/tri-re1-que-alegria-verte-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo «¡Qué ilusión volver a verte!» de Tribujito">
         <img src="img/bic-email-2-m.webp" width="600" height="1000" fetchpriority="high" alt="Inicio del correo «Nuestra historia» de Bichobola">
       </div>
+    </div>
+    <div class="envoltura logos">
+      <h2 class="logos__titulo">Marcas con las que he trabajado</h2>
+      <ul class="logos__lista">
+          <li><img src="img/logos/logo-international-cosmetic.png" width="265" height="47" style="height: 1.71rem" alt="International Cosmetic"></li>
+          <li><img src="img/logos/logo-tribujito.png" width="402" height="99" style="height: 2.02rem" alt="Tribujito"></li>
+          <li><img src="img/logos/logo-bichobola.png" width="404" height="68" style="height: 1.67rem" alt="Bichobola"></li>
+          <li><img src="img/logos/logo-akon.png" width="331" height="70" style="height: 1.87rem" alt="Akon"></li>
+          <li><img src="img/logos/logo-9mas5.png" width="233" height="120" style="height: 2.92rem" alt="9más5"></li>
+          <li><img src="img/logos/logo-canallita.png" width="224" height="46" style="height: 1.84rem" alt="Canallita"></li>
+          <li><img src="img/logos/logo-one-dilemma.png" width="440" height="94" style="height: 1.88rem" alt="One Dilemma"></li>
+          <li><img src="img/logos/logo-flippo.png" width="170" height="60" style="height: 2.41rem" alt="Flippo"></li>
+          <li><img src="img/logos/logo-vinnalia.png" width="224" height="120" style="height: 2.97rem" alt="Vinnalia"></li>
+          <li><img src="img/logos/logo-ambvinos.png" width="228" height="73" style="height: 2.30rem" alt="Ambvinos"></li>
+      </ul>
+    </div>
+    <div class="envoltura">
+      <dl class="ficha">
+        <div><dt>Marcas</dt><dd>Nueve, de cosmética, moda, deporte, mascotas, vino y productos infantiles</dd></div>
+        <div><dt>Contexto</dt><dd>Freelance con Migraciones.io, agencia Shopify. Desde 2025</dd></div>
+        <div><dt>Mi papel</dt><dd>Catálogo de flujos, campañas semanales, contenido y diseño de cada correo</dd></div>
+        <div><dt>Herramientas</dt><dd>Figma. Los flujos se envían con Klaviyo</dd></div>
+      </dl>
     </div>
   </section>
 
