@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claudia Erustes Barba · Diseño de producto digital UX/UI en Madrid</title>
-<meta name="description" content="Diseñadora de producto digital con máster en UX/UI. Investigación, arquitectura de la información, interfaz y sistemas de diseño. Madrid.">
+<title>Claudia Erustes Barba · Product Designer · UX/UI en Madrid</title>
+<meta name="description" content="Product Designer y UX/UI Designer. Diseño productos digitales combinando estrategia, usabilidad e identidad visual, con base en marketing y diseño gráfico. Madrid.">
 
 <script>document.documentElement.className += " js";</script>
 
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Claudia Erustes Barba">
-<meta property="og:title" content="Claudia Erustes Barba · Diseño de producto digital UX/UI en Madrid">
-<meta property="og:description" content="Diseñadora de producto digital con máster en UX/UI. Investigación, arquitectura de la información, interfaz y sistemas de diseño. Madrid.">
+<meta property="og:title" content="Claudia Erustes Barba · Product Designer · UX/UI en Madrid">
+<meta property="og:description" content="Product Designer y UX/UI Designer. Diseño productos digitales combinando estrategia, usabilidad e identidad visual, con base en marketing y diseño gráfico. Madrid.">
 <meta property="og:image" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/imagenes/og-claudia-erustes.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -266,6 +266,45 @@ a { color: inherit; }
   font-size: var(--t-m);
   line-height: 1.35;
   color: var(--tinta);
+}
+
+
+/* ---------- Portada: rol, frase, acciones y muestras ---------- */
+.nowrap { white-space: nowrap; }
+.portada { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
+.portada__firma { margin: 0 0 1rem; font-size: var(--t-s); color: var(--gris); }
+.portada__rol {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(2.5rem, 1rem + 5.6vw, 6.5rem);
+  line-height: 0.95; letter-spacing: -0.035em;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  overflow-wrap: break-word; min-width: 0;
+}
+.portada__texto { grid-column: 1 / 8; }
+.portada__texto .portada__frase { font-size: var(--t-xl); }
+.portada__apoyo { margin: 1rem 0 0; font-size: var(--t-l); line-height: 1.45; color: var(--gris); max-width: 38rem; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+.boton {
+  display: inline-flex; align-items: baseline; gap: 0.5rem;
+  padding: 0.7rem 1.2rem; border: 1px solid var(--tinta); border-radius: 999px;
+  font-size: var(--t-m); font-weight: 500; color: var(--tinta); text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.boton:hover { background: var(--tinta); color: var(--papel); }
+.boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.boton--lleno { background: var(--tinta); color: var(--papel); }
+.boton--lleno:hover { background: var(--acento); border-color: var(--acento); }
+.boton__nota { font-size: var(--t-nota); opacity: 0.7; }
+.portada__muestras { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; }
+.portada__muestras li { grid-column: span 3; }
+.portada__muestras a { display: block; text-decoration: none; color: var(--tinta); }
+.portada__muestras img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--papel-hond); }
+.portada__muestras span { display: block; margin-top: 0.5rem; font-size: var(--t-xs); font-weight: 500; }
+.portada__muestras a:hover span { color: var(--acento); }
+@media (max-width: 44rem) {
+  .portada__texto { grid-column: 1 / -1; }
+  .portada__oficios { margin-top: 1.5rem; }
+  .portada__muestras li { grid-column: span 6; }
 }
 
 /* ---------- Encabezado de sección ---------- */
@@ -654,11 +693,11 @@ a:active { opacity: 0.72; }
 
 <header class="barra marco">
   <a class="barra__firma" href="index.html">Claudia Erustes Barba</a>
-  <span class="barra__rol">Diseñadora gráfica y de producto</span>
+  <span class="barra__rol">Product Designer · UX/UI</span>
   <nav class="barra__menu" aria-label="Principal">
+    <a href="#trabajo" data-rotulo="diseño de producto">Proyectos</a>
+    <a href="#experiencia" data-rotulo="experiencia profesional">Experiencia</a>
     <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
-    <a href="#trabajo" data-rotulo="mi trabajo">Trabajo</a>
-    <a href="#otros" data-rotulo="diseño gráfico y visual">Otros</a>
     <a href="#contacto" data-rotulo="contacto">Contacto</a>
   </nav>
   <span class="barra__avance" aria-hidden="true"></span>
@@ -668,66 +707,42 @@ a:active { opacity: 0.72; }
 
   <!-- ============ PORTADA ============ -->
   <section class="portada marco">
-    <h1 class="portada__nombre">Claudia <br>Erustes Barba</h1>
+    <p class="portada__firma">Claudia Erustes Barba</p>
+    <h1 class="portada__rol">Product Designer <span class="nowrap">· UX/UI</span></h1>
 
     <div class="rejilla">
-      <p class="portada__frase">
-        Diseño productos digitales, de la investigación a la interfaz. Y la
-        marca que los envuelve, también.
-      </p>
-
-      <ul class="portada__oficios">
-        <li>Diseñadora gráfica</li>
-        <li>Diseñadora de producto digital</li>
-        <li>Diseñadora UX/UI</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ SOBRE MÍ ============ -->
-  <section class="seccion marco" id="sobre">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">perfil</p>
-      <h2 class="seccion__titulo">Sobre mí</h2>
-      <p class="seccion__cuenta">Leganés, Madrid</p>
-    </div>
-
-    <div class="sobre rejilla revela">
-      <div class="sobre__texto">
-        <p>
-          Llegué al diseño de producto por el camino largo: marketing y
-          publicidad primero, después el grado de diseño gráfico y multimedia,
-          y el máster de UX/UI al final. Puesto en fila parece un plan. No lo
-          era: cada salto salió de querer entender la parte que me faltaba
-          para que una idea llegara entera hasta quien la usa.
-        </p>
-        <p>
-          Desde 2020 trabajo por mi cuenta con pequeñas empresas, casi siempre
-          sin equipo de diseño detrás. Eso significa decidirlo todo: qué
-          información va primero, cómo se navega, qué pasa cuando algo falla y
-          también qué aspecto tiene. Diseñar sin poder delegar ninguna de esas
-          capas es lo que me enseñó a pensar en sistemas.
-        </p>
-        <p>
-          Soy de Leganés y sigo aquí. Ahora busco un sitio donde trabajar
-          acompañada: discutir decisiones a diario, validar con usuarios de
-          forma continua y no ser la única que revisa las cosas antes de que
-          salgan.
+      <div class="portada__texto">
+        <p class="portada__frase">Diseño productos digitales combinando estrategia, usabilidad e identidad visual.</p>
+        <p class="portada__apoyo">Mi formación en marketing y diseño gráfico me permite abordar cada proyecto desde una perspectiva integral, conectando las necesidades de las personas con los objetivos de negocio.</p>
+        <p class="portada__acciones">
+          <a class="boton boton--lleno" href="#trabajo">Ver proyectos</a>
+          <a class="boton" href="cv-claudia-erustes.pdf" download>Descargar CV <span class="boton__nota">PDF</span></a>
         </p>
       </div>
 
-      <figure class="sobre__retrato">
-        <img src="imagenes/claudia-retrato.jpg" alt="Retrato de Claudia Erustes Barba" loading="lazy" decoding="async">
-      </figure>
+      <ul class="portada__oficios">
+        <li>Diseño de producto y UX/UI</li>
+        <li>Identidad visual y diseño gráfico</li>
+        <li>Email y ecommerce para marcas reales</li>
+        <li>Leganés, Madrid · presencial o en remoto</li>
+      </ul>
     </div>
 
+    <ul class="portada__muestras rejilla" aria-label="Proyectos destacados">
+      <li><a href="proyectos/pauca/index.html"><img src="imagenes/pauca-portada.jpg" alt="" width="1600" height="900"><span>PAUCA</span></a></li>
+      <li><a href="proyectos/paw-match/index.html"><img src="imagenes/paw-match-portada.jpg" alt="" width="1600" height="900"><span>PAW MATCH</span></a></li>
+      <li><a href="proyectos/uxflow-ai/index.html"><img src="imagenes/uxflow-portada.jpg" alt="" width="1600" height="900"><span>UXFlow AI</span></a></li>
+      <li><a href="proyectos/madrid-habitada/index.html"><img src="imagenes/madrid-habitada-portada.jpg" alt="" width="1600" height="901"><span>Madrid Habitada</span></a></li>
+    </ul>
   </section>
 
-  <!-- ============ TRABAJO ============ -->
+
+  <!-- ============ DISEÑO DE PRODUCTO ============ -->
   <section class="seccion marco" id="trabajo">
     <div class="seccion__cabeza rejilla filete revela">
-      <h2 class="seccion__titulo">Mi trabajo</h2>
-      <p class="seccion__cuenta">01 a 06</p>
+      <p class="seccion__rotulo">proyectos</p>
+      <h2 class="seccion__titulo">Diseño de producto</h2>
+      <p class="seccion__cuenta">01 a 04</p>
     </div>
 
       <article class="proyecto rejilla revela filete">
@@ -757,29 +772,6 @@ a:active { opacity: 0.72; }
         <p class="proyecto__indice">02</p>
 
         <figure class="proyecto__medio">
-          <img src="imagenes/madrid-habitada-portada.jpg" alt="Dos móviles en una terraza de barrio con el inicio de Madrid Habitada y la ficha de Café Athenea, junto al logotipo" width="1600" height="901" loading="lazy" decoding="async">
-        </figure>
-
-        <h3 class="proyecto__titulo"><a href="proyectos/madrid-habitada/index.html">Madrid Habitada</a></h3>
-
-        <div class="proyecto__meta">
-          <div><span class="dato">tipo</span><span class="valor">App móvil · Trabajo de fin de máster</span></div>
-          <div><span class="dato">mi papel</span><span class="valor">Investigación, arquitectura, interfaz y crecimiento</span></div>
-          <div><span class="dato">año</span><span class="valor">2026</span></div>
-        </div>
-
-        <div class="proyecto__texto">
-          <p>Diseño completo de una app para redescubrir Madrid por barrio, momento
-            del día y afinidad. De la investigación al sistema de
-            diseño y al plan de validación.</p>
-          <a class="entrar" href="proyectos/madrid-habitada/index.html">Ver el caso completo</a>
-        </div>
-      </article>
-
-      <article class="proyecto rejilla revela filete">
-        <p class="proyecto__indice">03</p>
-
-        <figure class="proyecto__medio">
           <img src="imagenes/paw-match-portada.jpg" alt="Pantallas de PAW MATCH en diagonal: la bienvenida rosa en el centro, el onboarding, la ficha de Lira con su foto, la revisión antes de enviar y el mensaje enviado" width="1600" height="900" loading="lazy" decoding="async">
         </figure>
 
@@ -800,7 +792,7 @@ a:active { opacity: 0.72; }
       </article>
 
       <article class="proyecto rejilla revela filete">
-        <p class="proyecto__indice">04</p>
+        <p class="proyecto__indice">03</p>
 
         <figure class="proyecto__medio">
           <img src="imagenes/uxflow-portada.jpg" alt="Portátil con el dashboard de UXFlow AI junto a las pantallas de Revisión IA e Informe Strategy" width="1600" height="900" loading="lazy" decoding="async">
@@ -821,6 +813,38 @@ a:active { opacity: 0.72; }
           <a class="entrar" href="proyectos/uxflow-ai/index.html">Ver el caso completo</a>
         </div>
       </article>
+
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">04</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/madrid-habitada-portada.jpg" alt="Dos móviles en una terraza de barrio con el inicio de Madrid Habitada y la ficha de Café Athenea, junto al logotipo" width="1600" height="901" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/madrid-habitada/index.html">Madrid Habitada</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">App móvil · Trabajo de fin de máster</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Investigación, arquitectura, interfaz y crecimiento</span></div>
+          <div><span class="dato">año</span><span class="valor">2026</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Diseño completo de una app para redescubrir Madrid por barrio, momento
+            del día y afinidad. De la investigación al sistema de
+            diseño y al plan de validación.</p>
+          <a class="entrar" href="proyectos/madrid-habitada/index.html">Ver el caso completo</a>
+        </div>
+      </article>
+  </section>
+
+  <!-- ============ EXPERIENCIA PROFESIONAL ============ -->
+  <section class="seccion marco" id="experiencia">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">trabajo para clientes</p>
+      <h2 class="seccion__titulo">Experiencia profesional</h2>
+      <p class="seccion__cuenta">Desde 2020</p>
+    </div>
 
       <article class="proyecto rejilla revela filete">
         <p class="proyecto__indice">05</p>
@@ -844,38 +868,6 @@ a:active { opacity: 0.72; }
           <a class="entrar" href="proyectos/flujos-email/">Ver el caso completo</a>
         </div>
       </article>
-
-      <article class="proyecto rejilla revela filete">
-        <p class="proyecto__indice">06</p>
-
-        <figure class="proyecto__medio">
-          <img src="imagenes/haerentia-portada.jpg" alt="Piezas de Haerentia: el manual abierto por la pulsera Catalina, el catálogo Ecos Collection, la caja con la flor, una lámina de producto y la tarjeta del Manual de la Artesana" loading="lazy" decoding="async">
-        </figure>
-
-        <h3 class="proyecto__titulo"><a href="proyectos/haerentia.html">Haerentia</a></h3>
-
-        <div class="proyecto__meta">
-          <div><span class="dato">tipo</span><span class="valor">Marca y servicio · Trabajo de fin de grado</span></div>
-          <div><span class="dato">mi papel</span><span class="valor">Investigación, diseño de información e identidad</span></div>
-          <div><span class="dato">año</span><span class="valor">2025</span></div>
-        </div>
-
-        <div class="proyecto__texto">
-          <p>Una marca de joyería que emplea y forma a mujeres que han sufrido
-            violencia de género. El sistema que lo hace posible, del manual de
-            aprendizaje al modelo de negocio.</p>
-          <a class="entrar" href="proyectos/haerentia.html">Ver el caso completo</a>
-        </div>
-      </article>
-  </section>
-
-  <!-- ============ OTROS TRABAJOS ============ -->
-  <section class="seccion marco" id="otros">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">diseño gráfico y visual</p>
-      <h2 class="seccion__titulo">Otras piezas</h2>
-      <p class="seccion__cuenta">05</p>
-    </div>
 
     <div class="otros rejilla revela escalona">
         <figure class="otro">
@@ -902,6 +894,26 @@ a:active { opacity: 0.72; }
           <p>Cartelería y recetario para Eurest, la marca de Compass Group para empresas e industria.</p>
           <p><a class="entrar" href="proyectos/eurest.html">Ver las piezas</a></p>
         </figure>
+    </div>
+  </section>
+
+  <!-- ============ MARCA Y DISEÑO VISUAL ============ -->
+  <section class="seccion marco" id="marca">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">proyectos académicos</p>
+      <h2 class="seccion__titulo">Marca y diseño visual</h2>
+      <p class="seccion__cuenta">03</p>
+    </div>
+
+    <div class="otros rejilla revela escalona">
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/haerentia.html">
+            <img src="imagenes/haerentia-portada.jpg" alt="Piezas de Haerentia: el manual abierto por la pulsera Catalina, el catálogo Ecos Collection, la caja con la flor y una lámina de producto" loading="lazy" decoding="async">
+          </a>
+          <h3><a href="proyectos/haerentia.html">Haerentia · Marca y servicio</a></h3>
+          <p>Marca de joyería que emplea y forma a mujeres que han sufrido violencia de género, con un manual de aprendizaje visual. Trabajo de fin de grado.</p>
+          <p><a class="entrar" href="proyectos/haerentia.html">Ver el caso completo</a></p>
+        </figure>
         <figure class="otro">
           <a class="otro__marco" href="proyectos/design-thinking.html">
             <img src="imagenes/otros-design-thinking.jpg" alt="Cartel de la campaña «Madrileño, el Mediterráneo se muere» en un andén de metro" width="1200" height="900" loading="lazy" decoding="async">
@@ -921,6 +933,44 @@ a:active { opacity: 0.72; }
     </div>
   </section>
 
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="seccion marco" id="sobre">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">perfil</p>
+      <h2 class="seccion__titulo">Sobre mí</h2>
+      <p class="seccion__cuenta">Leganés, Madrid</p>
+    </div>
+
+    <div class="sobre rejilla revela">
+      <div class="sobre__texto">
+        <p>
+          Me formé en marketing y publicidad, después en diseño gráfico y
+          multimedia, y completé el máster de UX/UI. Esa combinación define
+          cómo trabajo: entiendo qué necesita comunicar una marca, cómo se
+          construye su identidad y cómo convertirlo en un producto que la gente
+          entiende y usa.
+        </p>
+        <p>
+          Trabajo como diseñadora freelance desde 2020. Desde 2025 diseño con
+          Migraciones.io, una agencia Shopify, para marcas de ecommerce de
+          cosmética, moda, deporte, mascotas, vino y productos infantiles.
+          Antes hice prácticas de diseño gráfico en Compass Group, para Eurest,
+          y trabajé como técnica de marketing y publicidad en JustEasy Digital
+          Agency.
+        </p>
+        <p>
+          Me adapto con rapidez a marcas y sectores muy distintos, y cuido por
+          igual lo visual y lo funcional. Busco incorporarme a un equipo de
+          diseño de producto, en Madrid o en remoto.
+        </p>
+      </div>
+
+      <figure class="sobre__retrato">
+        <img src="imagenes/claudia-retrato.jpg" alt="Retrato de Claudia Erustes Barba" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+  </section>
 
   <!-- ============ TRAYECTORIA ============ -->
   <section class="seccion marco" id="trayectoria" data-rotulo="currículum">
