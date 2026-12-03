@@ -21,8 +21,8 @@ window.addEventListener('pageshow', function (e) {
   if (e.persisted) window.scrollTo(0, 0);
 });
 
-/* Caso aparte: los visores que meten la web dentro de un iframe (la vista
-   previa de Claude, por ejemplo). Ahí el que se desplaza es el marco de fuera,
+/* Caso aparte: los visores que meten la web dentro de un iframe (una vista
+   previa integrada, por ejemplo). Ahí el que se desplaza es el marco de fuera,
    la página de dentro siempre está en y=0 y no puede mover al de fuera: son
    orígenes distintos. Lo único que sí lo arrastra es el foco, porque el
    navegador trae a la vista lo que se enfoca aunque esté dentro de un marco.
