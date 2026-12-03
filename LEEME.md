@@ -18,6 +18,7 @@ proyectos/etiqueta-horsesite.html Etiqueta de producto para Horsesite
 proyectos/merchandising-ue.html  Propuesta de merchandising para la Universidad Europea
 proyectos/uxflow-ai/           Caso de UXFlow AI, con su propio diseño (index.html, img/, fonts/ y design.md)
 proyectos/pauca/               Caso de PAUCA, con el diseño de la marca (index.html, img/, favicon e imagen para compartir)
+proyectos/paw-match/           Caso de PAW MATCH, con el diseño de la app (index.html, img/, logo, favicon e imagen para compartir)
 imagenes/                      Las imágenes del inicio y de los demás casos
 imagenes/originales/           Retratos que ya no usa la web, por si hacen falta
 documentos/                    Los PDF que se enlazan desde los casos
@@ -52,9 +53,9 @@ Si cambias `--ancho-max`, pruébalo a 1440, 1920 y 2560 px antes de darlo por
 bueno: por debajo de 1500 la página empieza a parecer encajonada y por encima de
 1800 vuelve a soltarse.
 
-## Madrid Habitada, UXFlow AI y PAUCA: páginas con diseño propio
+## Madrid Habitada, UXFlow AI, PAUCA y PAW MATCH: páginas con diseño propio
 
-Los tres casos viven cada uno en su carpeta, con su HTML, sus estilos, sus
+Los cuatro casos viven cada uno en su carpeta, con su HTML, sus estilos, sus
 imágenes y, en UXFlow AI, sus fuentes. **No siguen el sistema del porfolio** ni
 la maquetación común de los otros casos: son los rediseños aprobados de cada
 proyecto y se han integrado sin reescribirlos.
@@ -69,6 +70,15 @@ Solo se les ha tocado la vuelta al porfolio:
   proyectos» en el pie llevan a `../../index.html#trabajo`. Incluye una demo en
   JavaScript del constructor de rutinas, su favicon (la ligadura «au») y su
   imagen para compartir (`og-image.jpg`).
+
+- **PAW MATCH** (`proyectos/paw-match/index.html`): la página usa la marca de
+  la app: crema y blanco de fondo, el rosa de marca `#F654A7` para la portada y
+  el cierre, el rosa de acción `#BB1B6D` para enlaces y botones, y Rubik y Nunito
+  desde Google Fonts. El logo (`logo.svg`) y la huella (`huella.svg`, también
+  favicon) salen tal cual del archivo de Figma. Las pantallas de `img/` están a
+  doble resolución (780 × 1688). «Proyectos» en la barra y «Volver a
+  proyectos» en el cierre llevan a `../../index.html#trabajo`; el siguiente
+  proyecto es UXFlow AI. Al pulsar una pantalla se amplía en un visor.
 
 - **UXFlow AI** (`proyectos/uxflow-ai/index.html`): en la etiqueta `<body>`,
   `data-portfolio-url="../../index.html#trabajo"`. Con eso aparecen
