@@ -7,7 +7,7 @@
   <meta name="description" content="Caso de estudio de diseño UX/UI: una app para redescubrir Madrid desde el barrio y el día a día. Investigación, diseño de la app, prototipo y plan de crecimiento. Proyecto final del Máster en UX/UI Design, Universidad Europea.">
   <meta name="author" content="Claudia Erustes">
   <link rel="canonical" href="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/madrid-habitada/">
-  <meta name="theme-color" content="#211e1b">
+  <meta name="theme-color" content="#F3E6D3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Claudia Erustes · Portfolio UX/UI">
@@ -25,7 +25,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/portada-calle.webp" media="(min-width: 60.0625rem)">
   <link rel="stylesheet" href="estilos.css">
-<style>:root{color-scheme:dark}</style>
+<style>
+:root { color-scheme: light;
+  --color-paper: oklch(92.6% 0.027 78); --color-paper-2: oklch(89.5% 0.03 76); --color-paper-3: oklch(86% 0.033 74);
+  --color-ink: oklch(27% 0.006 60); --color-ink-2: oklch(36% 0.01 55); --color-muted: oklch(45% 0.015 50);
+  --color-rule: oklch(80% 0.03 70); --color-accent: oklch(44.5% 0.115 28); --color-accent-ink: oklch(97% 0.01 78);
+  --color-focus: oklch(44.5% 0.115 28); }
+.portada, #prototipo { color-scheme: dark;
+  --color-paper: oklch(21.5% 0.009 58); --color-paper-2: oklch(26% 0.01 58); --color-paper-3: oklch(31.5% 0.011 58);
+  --color-ink: oklch(92.6% 0.027 78); --color-ink-2: oklch(85% 0.024 74); --color-muted: oklch(74% 0.02 68);
+  --color-rule: oklch(37% 0.013 60); --color-accent: oklch(70% 0.13 42); --color-accent-ink: oklch(20% 0.01 50); --color-focus: oklch(72% 0.17 42);
+  background: var(--color-paper); color: var(--color-ink); }
+#prototipo { padding-block: var(--space-3xl); box-shadow: 0 0 0 100vmax var(--color-paper); clip-path: inset(0 -100vmax); }
+</style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -39,7 +51,6 @@
         <ul class="cabecera__enlaces">
           <li><a href="../../index.html#trabajo">Proyectos</a></li>
           <li><a href="memoria-madrid-habitada.pdf" target="_blank" rel="noopener">Memoria en PDF</a></li>
-          <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
     </header>
@@ -74,13 +85,12 @@
         <span class="ruta__progreso" aria-hidden="true"></span>
         <ol class="ruta__lista">
           <li><a href="#resumen" aria-current="location"><span class="ruta__num">01</span><span class="ruta__nombre">El caso en dos minutos</span></a></li>
-          <li><a href="#solucion"><span class="ruta__num">02</span><span class="ruta__nombre">La app</span></a></li>
-          <li><a href="#hallazgos"><span class="ruta__num">03</span><span class="ruta__nombre">Del hallazgo a la decisión</span></a></li>
+          <li><a href="#hallazgos"><span class="ruta__num">02</span><span class="ruta__nombre">Del hallazgo a la decisión</span></a></li>
+          <li><a href="#solucion"><span class="ruta__num">03</span><span class="ruta__nombre">La app</span></a></li>
           <li><a href="#arquitectura"><span class="ruta__num">04</span><span class="ruta__nombre">Arquitectura y sistema</span></a></li>
           <li><a href="#prototipo"><span class="ruta__num">05</span><span class="ruta__nombre">Prototipo</span></a></li>
           <li><a href="#growth"><span class="ruta__num">06</span><span class="ruta__nombre">Crecimiento</span></a></li>
           <li><a href="#aprendizajes"><span class="ruta__num">07</span><span class="ruta__nombre">Aprendizajes</span></a></li>
-          <li><a href="#contacto"><span class="ruta__num">08</span><span class="ruta__nombre">Contacto</span></a></li>
         </ol>
         <p class="ruta__actual" aria-hidden="true">El caso en dos minutos</p>
       </div>
@@ -105,49 +115,6 @@
             <div><dt>Duración</dt><dd>Un curso académico</dd></div>
             <div><dt>Herramientas</dt><dd>Figma; HTML, CSS y JavaScript. Con IA: Stitch para la base del prototipo, Seedream para todas las imágenes y asistencia de IA como apoyo</dd></div>
           </dl>
-        </div>
-      </section>
-
-      <!-- 02 · La app -->
-      <section class="capitulo" id="solucion" aria-labelledby="app-t">
-        <header class="capitulo__cabecera">
-          <h2 id="app-t">Seis decisiones, en&nbsp;pantalla</h2>
-          <p class="capitulo__entradilla">La&nbsp;propuesta de&nbsp;valor se&nbsp;traduce en&nbsp;seis decisiones de&nbsp;diseño que&nbsp;funcionan a&nbsp;la&nbsp;vez como&nbsp;prioridades y&nbsp;como&nbsp;restricciones.</p>
-        </header>
-
-        <div class="escenario">
-          <figure class="escenario__movil">
-            <img src="img/app-inicio.webp" width="560" height="1148" loading="lazy" alt="Pantalla de inicio: saludo al barrio de Carabanchel, resumen del barrio hoy y un lugar cercano">
-            <figcaption><strong>Inicio.</strong> Tres bloques y&nbsp;nada más.</figcaption>
-          </figure>
-          <figure class="escenario__movil escenario__movil--alto">
-            <img src="img/app-explorar.webp" width="560" height="1148" loading="lazy" alt="Pantalla Explorar: filtros por intención y lugares afines con la razón por la que encajan">
-            <figcaption><strong>Explorar.</strong> Filtros por&nbsp;intención, no&nbsp;por&nbsp;categoría.</figcaption>
-          </figure>
-          <figure class="escenario__movil">
-            <img src="img/app-ficha.webp" width="560" height="1148" loading="lazy" alt="Ficha de Café Athenea con por qué encaja contigo y su papel en el barrio">
-            <figcaption><strong>Ficha.</strong> Por&nbsp;qué encaja y&nbsp;qué papel tiene en&nbsp;el&nbsp;barrio.</figcaption>
-          </figure>
-        </div>
-
-        <div class="decisiones">
-          <article><h3>Baja carga cognitiva</h3><p>Pocas opciones visibles y navegación breve. El inicio evita el feed infinito.</p></article>
-          <article><h3>Filtros suaves</h3><p>«Cerca de mí», «tranquilo», «con historia», «para ir andando». Nunca «más popular».</p></article>
-          <article><h3>Mapa discreto</h3><p>Apoya la ubicación sin convertir la app en una guía de rutas turísticas.</p></article>
-          <article><h3>Guardados privados</h3><p>Una memoria personal de la ciudad, sin obligación de publicar, valorar ni compartir.</p></article>
-          <article><h3>Fichas contextuales</h3><p>Explican el papel del lugar en el barrio y por qué encaja contigo, no qué puntuación tiene.</p></article>
-          <article><h3>Sin&nbsp;ranking turístico</h3><p>Se ordena por cercanía, utilidad, afinidad y relación con el barrio. Es una ausencia deliberada.</p></article>
-        </div>
-
-        <div class="detalles-app">
-          <figure>
-            <img src="img/detalle-lugar.webp" width="700" height="380" loading="lazy" alt="Detalle de un resultado de Explorar: Café Athenea con la etiqueta «Encaja contigo: tranquilo y a 4 min»">
-            <figcaption>Cada resultado dice por&nbsp;qué está ahí.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/detalle-encaja.webp" width="700" height="562" loading="lazy" alt="Detalle de la ficha: bloque «Por qué encaja contigo» y «Su papel en el barrio»">
-            <figcaption>El&nbsp;contexto sustituye a&nbsp;la&nbsp;puntuación.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -189,39 +156,6 @@
           </table>
         </div>
 
-        <div class="personas" id="personas">
-          <div class="personas__cabecera">
-            <h3>Tres formas de&nbsp;habitar Madrid</h3>
-            <p>Arquetipos ficticios construidos a partir de los tres perfiles de la investigación. Cada uno aporta un verbo que funciona como criterio de diseño.</p>
-          </div>
-          <div class="personas__lista">
-            <article class="persona">
-              <img src="img/persona-1.webp" width="960" height="1200" loading="lazy" alt="Retrato de María Luengo en un bar de barrio">
-              <p class="persona__verbo">Proteger</p>
-              <h4>María Luengo</h4>
-              <p class="persona__meta">Residente arraigada<br>36 años, administrativa<br>Carabanchel</p>
-              <p>Necesita proteger sus rutinas y sus espacios de confianza frente a la masificación.</p>
-              <blockquote>«Quiero seguir yendo a&nbsp;mis sitios sin&nbsp;que&nbsp;se&nbsp;llenen de&nbsp;gente que&nbsp;los&nbsp;descubrió en&nbsp;Instagram.»</blockquote>
-            </article>
-            <article class="persona">
-              <img src="img/persona-2.webp" width="960" height="1200" loading="lazy" alt="Retrato de Javier Rodríguez caminando por una calle de Chamberí">
-              <p class="persona__verbo">Desconectar</p>
-              <h4>Javier Rodríguez</h4>
-              <p class="persona__meta">Usuario crítico con la saturación digital<br>42 años, informático<br>Chamberí</p>
-              <p>Usa el móvil de forma funcional. Rechaza las notificaciones constantes, el scroll infinito y los rankings; prefiere ver primero lo esencial.</p>
-              <blockquote>«No&nbsp;necesito más&nbsp;notificaciones; necesito saber adónde ir hoy.»</blockquote>
-            </article>
-            <article class="persona">
-              <img src="img/persona-3.webp" width="960" height="1200" loading="lazy" alt="Retrato de Claudia Sánchez en una plaza de Aluche">
-              <p class="persona__verbo">Orientar</p>
-              <h4>Claudia Sánchez</h4>
-              <p class="persona__meta">Residente reciente<br>25 años, diseñadora gráfica<br>Aluche</p>
-              <p>Aún está aprendiendo a habitar Madrid. Necesita orientarse de forma progresiva, sin rutas cerradas.</p>
-              <blockquote>«Me mudé hace seis meses y&nbsp;no&nbsp;quiero que&nbsp;mi&nbsp;única referencia sean las&nbsp;rutas de&nbsp;siempre.»</blockquote>
-            </article>
-          </div>
-        </div>
-
         <div class="experimento" id="validacion">
           <div class="experimento__texto">
             <h3>Una&nbsp;decisión puesta a&nbsp;prueba</h3>
@@ -248,57 +182,40 @@
           </div>
         </div>
 
-        <div class="profundo">
-          <details class="desplegable" id="proceso">
-            <summary>Cómo se&nbsp;trabajó: las&nbsp;cinco fases del&nbsp;doble diamante</summary>
-            <ol class="fases">
-              <li><h4>Descubrir</h4><p>Definición de tres perfiles de residentes y estudio de la competencia por función: Google Maps, Instagram, Fever, Madrid Secreto, Time Out y Tripadvisor, con Fever como caso de referencia por ser una plataforma nacida en Madrid.</p><p class="fases__entregables">Perfiles y necesidades, comparativa con otras apps, panel de referencias visuales.</p></li>
-              <li><h4>Definir</h4><p>La investigación se resume en seis patrones comunes, tres perfiles con su necesidad principal, un mapa de empatía, el recorrido del usuario y un análisis DAFO. El reto pasó de «una forma distinta de explorar la ciudad» a «una app que reparta mejor la atención entre los barrios».</p><p class="fases__entregables">Perfiles de usuario, mapa de empatía, recorrido del usuario, propuesta de valor, seis principios UX/UI.</p></li>
-              <li><h4>Idear y&nbsp;diseñar</h4><p>Una estructura de contenidos de pocos niveles, un mapa del sitio, bocetos de las pantallas clave y un sistema de diseño completo: marca, color, tipografía, iconos y componentes. Esta web pasó de Figma a HTML.</p><p class="fases__entregables">Mapa del sitio, bocetos de pantalla, sistema de diseño, prototipo de papel.</p></li>
-              <li><h4>Validar</h4><p>Diseño de una prueba A/B de la pantalla Explorar y del recorrido de crecimiento, con un objetivo, una medida y un riesgo para cada etapa.</p><p class="fases__entregables">Prueba A/B, recorrido de crecimiento, objetivos medibles.</p></li>
-              <li><h4>Impacto y&nbsp;cierre</h4><p>Un indicador principal propio, una lista de pruebas priorizada, una hoja de ruta de seis semanas y unos límites que protegen la idea central.</p><p class="fases__entregables">Indicador principal (RCS), lista de pruebas priorizada, hoja de ruta de seis semanas.</p></li>
-            </ol>
-          </details>
+        </section>
 
-          <details class="desplegable">
-            <summary>Marco teórico: cinco ideas que&nbsp;sostienen el&nbsp;proyecto</summary>
-            <dl class="definiciones">
-              <div><dt>Contexto urbano</dt><dd>La globalización, los barrios convertidos en negocio y la pérdida de vivienda para los vecinos.</dd></div>
-              <div><dt>Presión turística</dt><dd>La ciudad se reorganiza para priorizar el ocio, el dinero y el consumo.</dd></div>
-              <div><dt>Mediación digital</dt><dd>Los rankings, las cifras y los algoritmos deciden hacia dónde va la gente.</dd></div>
-              <div><dt>Vida cotidiana</dt><dd>Sentirse de un barrio nace de la rutina, de repetir recorridos y de la familiaridad.</dd></div>
-              <div><dt>Derecho a la ciudad</dt><dd>Poder usar y tener voz sobre el espacio donde vives, cada día.</dd></div>
-            </dl>
-          </details>
+      <!-- 02 · La app -->
+      <section class="capitulo" id="solucion" aria-labelledby="app-t">
+        <header class="capitulo__cabecera">
+          <h2 id="app-t">Seis decisiones, en&nbsp;pantalla</h2>
+          <p class="capitulo__entradilla">La&nbsp;propuesta de&nbsp;valor se&nbsp;traduce en&nbsp;seis decisiones de&nbsp;diseño que&nbsp;funcionan a&nbsp;la&nbsp;vez como&nbsp;prioridades y&nbsp;como&nbsp;restricciones.</p>
+        </header>
 
-          <details class="desplegable">
-            <summary>Cinco hallazgos del&nbsp;análisis</summary>
-            <ol class="hallazgos">
-              <li><strong>La tecnología nunca es neutral.</strong> Decide qué zonas reciben más gente y cuáles quedan en segundo plano.</li>
-              <li><strong>La popularidad se alimenta a sí misma.</strong> Cuanto más se ve un lugar, más gente va y más se llena.</li>
-              <li><strong>Ser muy visible cambia un lugar.</strong> Un sitio muy compartido acaba usándose, y viéndose, de otra manera.</li>
-              <li><strong>Sentirse de un sitio se construye repitiendo.</strong> El vínculo nace de la rutina y de ir conociéndolo poco a poco.</li>
-              <li><strong>El diseño puede cambiar las cosas.</strong> Modificar cifras, algoritmos e incentivos cambia cómo se vive la ciudad.</li>
-            </ol>
-          </details>
-
-          <details class="desplegable">
-            <summary>Posicionamiento: Fever frente a&nbsp;Madrid&nbsp;Habitada</summary>
-            <div class="tabla-envoltorio">
-              <table class="tabla">
-                <caption>Fever, nacida en Madrid en 2014, como caso de referencia del estudio de la competencia</caption>
-                <thead><tr><th scope="col">Dimensión</th><th scope="col">Fever</th><th scope="col">Madrid Habitada</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Relación con la ciudad</th><td>Ciudad como experiencia consumible</td><td>Ciudad como espacio vivido</td></tr>
-                  <tr><th scope="row">Rol de la tecnología</th><td>Tecnología protagonista</td><td>Tecnología discreta</td></tr>
-                  <tr><th scope="row">Propuesta</th><td>Ocio y novedad</td><td>Vínculo emocional y pertenencia</td></tr>
-                  <tr><th scope="row">Escala</th><td>Escalabilidad global</td><td>Escala local y barrial</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
+        <div class="escenario">
+          <figure class="escenario__movil">
+            <img src="img/app-inicio.webp" width="560" height="1148" loading="lazy" alt="Pantalla de inicio: saludo al barrio de Carabanchel, resumen del barrio hoy y un lugar cercano">
+            <figcaption><strong>Inicio.</strong> Tres bloques y&nbsp;nada más.</figcaption>
+          </figure>
+          <figure class="escenario__movil escenario__movil--alto">
+            <img src="img/app-explorar.webp" width="560" height="1148" loading="lazy" alt="Pantalla Explorar: filtros por intención y lugares afines con la razón por la que encajan">
+            <figcaption><strong>Explorar.</strong> Filtros por&nbsp;intención, no&nbsp;por&nbsp;categoría.</figcaption>
+          </figure>
+          <figure class="escenario__movil">
+            <img src="img/app-ficha.webp" width="560" height="1148" loading="lazy" alt="Ficha de Café Athenea con por qué encaja contigo y su papel en el barrio">
+            <figcaption><strong>Ficha.</strong> Por&nbsp;qué encaja y&nbsp;qué papel tiene en&nbsp;el&nbsp;barrio.</figcaption>
+          </figure>
         </div>
-      </section>
+
+        <div class="decisiones">
+          <article><h3>Baja carga cognitiva</h3><p>Pocas opciones visibles y navegación breve. El inicio evita el feed infinito.</p></article>
+          <article><h3>Filtros suaves</h3><p>«Cerca de mí», «tranquilo», «con historia», «para ir andando». Nunca «más popular».</p></article>
+          <article><h3>Mapa discreto</h3><p>Apoya la ubicación sin convertir la app en una guía de rutas turísticas.</p></article>
+          <article><h3>Guardados privados</h3><p>Una memoria personal de la ciudad, sin obligación de publicar, valorar ni compartir.</p></article>
+          <article><h3>Fichas contextuales</h3><p>Explican el papel del lugar en el barrio y por qué encaja contigo, no qué puntuación tiene.</p></article>
+          <article><h3>Sin&nbsp;ranking turístico</h3><p>Se ordena por cercanía, utilidad, afinidad y relación con el barrio. Es una ausencia deliberada.</p></article>
+        </div>
+
+        </section>
 
       <!-- 04 · Arquitectura y sistema -->
       <section class="capitulo" id="arquitectura" aria-labelledby="sistema-t">
@@ -318,30 +235,6 @@
           </ol>
         </div>
 
-        <figure class="bocetos">
-          <img src="img/wireframes.webp" width="1200" height="384" loading="lazy" alt="Bocetos de baja fidelidad de inicio, mi barrio, guardados, explorar, momentos y ficha de lugar">
-          <figcaption>Bocetos de&nbsp;las&nbsp;pantallas principales, de&nbsp;la&nbsp;bienvenida a&nbsp;la&nbsp;ficha de&nbsp;lugar.</figcaption>
-        </figure>
-
-        <details class="desplegable">
-          <summary>Estructura completa de&nbsp;secciones</summary>
-          <div class="tabla-envoltorio">
-            <table class="tabla">
-              <caption>Arquitectura de la información: cinco secciones y el perfil</caption>
-              <thead><tr><th scope="col">Sección</th><th scope="col">Contenido</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Inicio</th><td>Resumen del barrio, lugar cercano y sugerencia del día</td></tr>
-                <tr><th scope="row">Mi barrio</th><td>Lugares, historias y comunidad</td></tr>
-                <tr><th scope="row">Explorar</th><td>Búsqueda, filtros de afinidad, mapa de apoyo y lugares afines</td></tr>
-                <tr><th scope="row">Momentos</th><td>Mañana, tarde y noche</td></tr>
-                <tr><th scope="row">Guardados</th><td>Lugares, historias, recorridos y listas personales</td></tr>
-                <tr><th scope="row">Perfil</th><td>Barrio principal, preferencias, nivel de acompañamiento, notificaciones y privacidad</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="nota">Cada sección responde a un patrón de la investigación: el barrio como forma de organizar todo, los gustos de cada persona en lugar del ranking, el momento del día en que se usa la ciudad y una memoria personal que no se hace pública.</p>
-        </details>
-
         <div class="sistema" id="identidad">
           <div class="sistema__cabecera">
             <h3>El&nbsp;sistema de&nbsp;la&nbsp;app</h3>
@@ -357,30 +250,6 @@
             <li style="--muestra: var(--color-azul)"><span class="paleta__color"></span><strong>Azul sombra</strong><span>#2F3A45<br>Capa digital</span></li>
           </ul>
 
-          <div class="componentes" aria-label="Componentes de la app reproducidos en código">
-            <div class="componentes__lienzo">
-              <p class="componentes__muestra-titulo">Cada barrio tiene su propio ritmo.</p>
-              <ul class="app-chips" aria-label="Filtros por intención">
-                <li class="app-chip app-chip--activo">Para ir sin prisa</li>
-                <li class="app-chip">Para desconectar</li>
-                <li class="app-chip app-chip--oliva">Tranquilo</li>
-                <li class="app-chip app-chip--oliva">Para ir andando</li>
-              </ul>
-              <p class="app-afinidad">Encaja contigo: tranquilo y a 4 min</p>
-              <div class="app-botones">
-                <span class="app-boton">Guardar en mis lugares</span>
-                <span class="app-boton app-boton--blanco">Cómo llegar</span>
-              </div>
-              <ul class="app-tabs" aria-label="Barra de navegación de la app">
-                <li class="app-tab app-tab--activa">Inicio</li><li class="app-tab">Mi barrio</li><li class="app-tab">Explorar</li><li class="app-tab">Momentos</li><li class="app-tab">Guardados</li>
-              </ul>
-            </div>
-            <figure class="componentes__detalle">
-              <img src="img/detalle-acompanamiento.webp" width="700" height="390" loading="lazy" alt="Ajuste del nivel de acompañamiento: discreto, equilibrado o guiado">
-              <figcaption>El&nbsp;nivel de&nbsp;acompañamiento lo&nbsp;decide la&nbsp;persona: discreto, equilibrado o&nbsp;guiado.</figcaption>
-            </figure>
-          </div>
-
           <div class="tipo">
             <p class="tipo__muestra">Aa</p>
             <div>
@@ -389,13 +258,8 @@
             </div>
           </div>
 
-          <div class="criterio">
-            <img src="img/bar.webp" width="1000" height="1333" loading="lazy" alt="Bar de barrio en la calle Martín de los Heros">
-            <img src="img/kiosko.webp" width="1000" height="1250" loading="lazy" alt="Kiosco de prensa en una plaza de Madrid">
-            <img src="img/plaza.webp" width="1000" height="1250" loading="lazy" alt="Plaza de barrio de Madrid a primera hora">
-            <p>Criterio fotográfico: a pie de calle, con luz natural y nunca la postal turística. Todas las imágenes del proyecto están generadas con IA.</p>
           </div>
-        </div>
+        <p class="nota">Todas las imágenes del proyecto están generadas con IA.</p>
       </section>
 
       <!-- 05 · Prototipo -->
@@ -1013,46 +877,6 @@
           </dl>
         </div>
 
-        <h3 class="encarte__sub">Seis etapas, con&nbsp;un&nbsp;objetivo cada una</h3>
-        <ol class="embudo">
-          <li class="etapa" style="--w: 100%; --bg: var(--embudo-1);">
-            <span class="etapa__num" aria-hidden="true">1</span>
-            <div><span class="etapa__nombre">Adquisición</span><p class="etapa__pregunta">¿Descubre la&nbsp;app?</p></div>
-            <p class="etapa__medida">Visitas cualificadas y cuántas personas piden probarla.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>8 de cada 100 piden acceso, con coste casi nulo</p>
-          </li>
-          <li class="etapa" style="--w: 94%; --bg: var(--embudo-2);">
-            <span class="etapa__num" aria-hidden="true">2</span>
-            <div><span class="etapa__nombre">Activación</span><p class="etapa__pregunta">¿La&nbsp;prueba?</p></div>
-            <p class="etapa__medida">Cuántas llegan a su primera recomendación y cuánto tardan.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>6 de cada 10, en menos de 3 minutos</p>
-          </li>
-          <li class="etapa" style="--w: 88%; --bg: var(--embudo-3);">
-            <span class="etapa__num" aria-hidden="true">3</span>
-            <div><span class="etapa__nombre">Conversión</span><p class="etapa__pregunta">¿Conecta con&nbsp;un&nbsp;lugar?</p></div>
-            <p class="etapa__medida">Cuántas guardan un lugar afín o inician una ruta.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>6 de cada 10, con afinidad de 4/5 o más</p>
-          </li>
-          <li class="etapa" style="--w: 82%; --bg: var(--embudo-4);">
-            <span class="etapa__num" aria-hidden="true">4</span>
-            <div><span class="etapa__nombre">Retención</span><p class="etapa__pregunta">¿Vuelve?</p></div>
-            <p class="etapa__medida">Retorno a 7 y a 30 días, y acciones de conexión por usuario.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>1 de cada 4 vuelve la primera semana</p>
-          </li>
-          <li class="etapa" style="--w: 76%; --bg: var(--embudo-5);">
-            <span class="etapa__num" aria-hidden="true">5</span>
-            <div><span class="etapa__nombre">Recomendación</span><p class="etapa__pregunta">¿Invita a&nbsp;un&nbsp;vecino?</p></div>
-            <p class="etapa__medida">Invitaciones entre vecinos y cuántas traen un residente activo.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>2 de cada 10 invitan y 1 de cada 4 invitados se queda</p>
-          </li>
-          <li class="etapa" style="--w: 70%; --bg: var(--embudo-6);">
-            <span class="etapa__num" aria-hidden="true">6</span>
-            <div><span class="etapa__nombre">Sostenibilidad</span><p class="etapa__pregunta">¿Se&nbsp;puede&nbsp;sostener?</p></div>
-            <p class="etapa__medida">Disposición a apoyar el proyecto, medida en entrevistas.</p>
-            <p class="etapa__objetivo"><span class="etapa__rotulo">Objetivo: </span>sostenerlo sin dañar la experiencia</p>
-          </li>
-        </ol>
-
         <h3 class="encarte__sub">Cuatro reglas que&nbsp;ningún experimento puede romper</h3>
         <ul class="reglas">
           <li><span class="regla__cifra">4/5</span>Valoración mínima de lo bien que encaja la recomendación</li>
@@ -1061,44 +885,7 @@
           <li><span class="regla__cifra">&lt;60&nbsp;s</span>Hasta la primera&nbsp;sugerencia</li>
         </ul>
 
-        <h3 class="encarte__sub">Seis semanas para&nbsp;ponerlo en&nbsp;marcha</h3>
-        <p class="nota">Los códigos (A1, B3…) son las pruebas de la tabla ICE, en el desplegable del final del capítulo.</p>
-        <ol class="semanas">
-          <li><span class="semana__cuando">Semana 1</span><h4>Preparación</h4><p>Preparar la medición, definir la muestra y los límites, y publicar esta página.</p><p class="semana__pruebas">Pruebas: A1</p></li>
-          <li><span class="semana__cuando">Semanas 2 y 3</span><h4>Activación y&nbsp;conversión</h4><p>Reducir la fricción de entrada y explicar mejor la afinidad.</p><p class="semana__pruebas">Pruebas: B3, B1 y B2</p></li>
-          <li><span class="semana__cuando">Semana 4</span><h4>Revisión y&nbsp;decisión</h4><p>Si la parte central del recorrido funciona, se amplía; si no, se corrige.</p><p class="semana__pruebas">Lectura de A1, B1, B3 y B2</p></li>
-          <li><span class="semana__cuando">Semana 5</span><h4>Retorno</h4><p>Recomendación semanal discreta y guardados como memoria personal.</p><p class="semana__pruebas">Prueba: C1</p></li>
-          <li><span class="semana__cuando">Semana 6</span><h4>Boca a&nbsp;boca y&nbsp;sostenibilidad</h4><p>Invitaciones entre vecinos, señal de sostenibilidad y documentación de aprendizajes.</p><p class="semana__pruebas">Pruebas: A2 y D1</p></li>
-        </ol>
-
-        <details class="desplegable">
-          <summary>Objetivo SMART, hipótesis y&nbsp;orden de&nbsp;las&nbsp;pruebas</summary>
-          <p class="nota-larga"><strong>Objetivo SMART (4 semanas).</strong> Validar con un mínimo de 40 residentes en Madrid que al menos el 60&nbsp;% encuentra y guarda un lugar afín o inicia una ruta cotidiana en menos de 3 minutos, con una valoración media mínima de 4/5 en claridad, utilidad y afinidad percibida.</p>
-          <ol class="hipotesis">
-            <li><strong>H1.</strong> Si en el primer contacto queda claro que aquí no hay rankings, se registrarán más personas realmente interesadas.</li>
-            <li><strong>H2.</strong> Si se puede empezar a usar la app sin registrarse, más gente llegará a su primera recomendación.</li>
-            <li><strong>H3.</strong> Si cada ficha explica por qué un lugar encaja contigo, más gente lo guardará.</li>
-            <li><strong>H4.</strong> Si se puede guardar un lugar sin registro previo, aumentará la acción principal: guardar.</li>
-            <li><strong>H5.</strong> Si la app envía como mucho una recomendación por semana, más gente volverá a usarla.</li>
-            <li><strong>H6.</strong> Si cada usuario puede invitar a un vecino y crear colecciones privadas, llegarán nuevos residentes por el boca a boca.</li>
-          </ol>
-          <div class="tabla-envoltorio">
-            <table class="tabla tabla--ice">
-              <caption>Pruebas puntuadas del 1 al 10 por impacto, confianza y facilidad (ICE). Se hace primero la que más puntúa.</caption>
-              <thead><tr><th scope="col">Prueba</th><th scope="col">Qué cambia</th><th scope="col">Etapa</th><th scope="col" class="num">ICE</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">B3</th><td>Guardar un lugar sin registrarse antes</td><td>Conversión</td><td class="num">8,3</td></tr>
-                <tr><th scope="row">B1</th><td>Bienvenida progresiva sin registro previo</td><td>Activación</td><td class="num">8,0</td></tr>
-                <tr><th scope="row">A1</th><td>Página de presentación con mensaje diferencial (A/B)</td><td>Adquisición</td><td class="num">8,0</td></tr>
-                <tr><th scope="row">B2</th><td>Fichas que explican la afinidad</td><td>Conversión</td><td class="num">7,7</td></tr>
-                <tr><th scope="row">C1</th><td>Recomendación semanal discreta</td><td>Retención</td><td class="num">7,3</td></tr>
-                <tr><th scope="row">A2</th><td>Invitación entre vecinos y colecciones privadas</td><td>Recomendación</td><td class="num">6,3</td></tr>
-                <tr><th scope="row">D1</th><td>Prueba de sostenibilidad del modelo</td><td>Sostenibilidad</td><td class="num">5,7</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </section>
+        </section>
 
       <!-- 07 · Aprendizajes -->
       <section class="capitulo" id="aprendizajes" aria-labelledby="aprende-t">
@@ -1113,37 +900,11 @@
           <article><h3>Diseñar para&nbsp;que&nbsp;la&nbsp;gente cierre la&nbsp;app</h3><p>Aquí el éxito es que encuentres lo que buscas y salgas a la calle. Quité más cosas de las que añadí.</p></article>
         </div>
         <p class="cierre-personal">Diseñar para&nbsp;los&nbsp;barrios que&nbsp;nunca salen en&nbsp;las&nbsp;listas de&nbsp;moda ha&nbsp;sido la&nbsp;parte del&nbsp;máster con&nbsp;la&nbsp;que&nbsp;más&nbsp;me he identificado.</p>
-        <details class="desplegable">
-          <summary>Próximos pasos del&nbsp;proyecto</summary>
-          <ul class="lista-simple">
-            <li>Ejecutar las pruebas prioritarias (B3, B1, A1, B2 y C1) sobre el prototipo y esta página.</li>
-            <li>Medir el indicador principal y cuánta gente vuelve a usar la app durante el periodo de pruebas.</li>
-            <li>Completar el sistema de diseño: cómo se comporta cada elemento, comprobarlo y ajustarlo.</li>
-            <li>Mejorar poco a poco la bienvenida y las fichas de cada lugar, según lo aprendido en cada prueba.</li>
-            <li>Reunir en un documento las reglas de crecimiento que funcionan, coherentes con los valores del proyecto.</li>
-          </ul>
-        </details>
+        <p class="nota-larga"><strong>Siguiente paso.</strong> Ejecutar las pruebas prioritarias sobre el prototipo y medir el indicador principal durante el periodo de pruebas.</p>
       </section>
 
       <!-- 08 · Contacto -->
-      <section class="capitulo contacto" id="contacto" aria-labelledby="contacto-t">
-        <img class="contacto__foto" src="img/claudia-erustes.webp" width="760" height="1013" loading="lazy" alt="Retrato de Claudia Erustes">
-        <div class="contacto__texto">
-          <h2 id="contacto-t">Hablemos de&nbsp;diseño</h2>
-          <p>Soy Claudia Erustes, diseñadora gráfica y multimedia especializada en UX/UI. Madrid Habitada es mi Trabajo Fin de Máster en UX/UI Design por la Universidad Europea.</p>
-          <ul class="contacto__datos">
-            <li><span>Email</span><a href="mailto:claudia.erustesmp@gmail.com">claudia.erustesmp@gmail.com</a></li>
-            <li><span>Teléfono</span><a href="tel:+34615947127">615 947 127</a></li>
-            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/claudia-erustes-barba" target="_blank" rel="noopener">claudia-erustes-barba</a></li>
-            <li><span>Memoria</span><a href="memoria-madrid-habitada.pdf" target="_blank" rel="noopener">Memoria del proyecto en PDF</a></li>
-            <!-- Portfolio: activar cuando esté publicado
-            <li><span>Portfolio</span><a href="URL-DEL-PORTFOLIO">Ver el resto de mi trabajo</a></li> -->
-          </ul>
-          <div class="portada__acciones">
-            <a class="boton" href="mailto:claudia.erustesmp@gmail.com">Escríbeme</a>
-          </div>
-        </div>
-      </section>
+      
 
     </main>
   </div>
@@ -1153,8 +914,6 @@
     <p>Madrid Habitada. Trabajo Fin de Máster de Claudia Erustes, Máster en UX/UI Design, Universidad Europea, 2026. Todas las imágenes del proyecto están generadas con IA (Seedream). Tipografía Plus Jakarta Sans. Iconos Lucide.</p>
     <ul class="pie__indice" aria-label="Accesos directos">
       <li><a href="#problema">El reto</a></li>
-      <li><a href="#proceso">Proceso</a></li>
-      <li><a href="#personas">Personas</a></li>
       <li><a href="#identidad">Identidad</a></li>
       <li><a href="#validacion">Prueba A/B</a></li>
     </ul>
