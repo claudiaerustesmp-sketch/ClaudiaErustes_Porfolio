@@ -301,6 +301,14 @@ a { color: inherit; }
 .portada__muestras img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--papel-hond); }
 .portada__muestras span { display: block; margin-top: 0.5rem; font-size: var(--t-xs); font-weight: 500; }
 .portada__muestras a:hover span { color: var(--acento); }
+@media (max-width: 30rem) {
+  .barra { flex-wrap: wrap; row-gap: 0.375rem; }
+  .barra__menu { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 22.5rem) {
+  .portada { padding-top: 1.25rem; }
+  .portada__acciones { margin-top: 1.25rem; }
+}
 @media (max-width: 44rem) {
   .portada__texto { grid-column: 1 / -1; }
   .portada__oficios { margin-top: 1.5rem; }
@@ -699,6 +707,7 @@ a:active { opacity: 0.72; }
     <a href="#experiencia" data-rotulo="experiencia profesional">Experiencia</a>
     <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
     <a href="#contacto" data-rotulo="contacto">Contacto</a>
+    <a href="cv-claudia-erustes.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
   <span class="barra__avance" aria-hidden="true"></span>
 </header>
@@ -858,13 +867,13 @@ a:active { opacity: 0.72; }
         <div class="proyecto__meta">
           <div><span class="dato">tipo</span><span class="valor">Trabajo de cliente</span></div>
           <div><span class="dato">mi papel</span><span class="valor">Catálogo de flujos, campañas, contenido y diseño de cada correo</span></div>
-          <div><span class="dato">año</span><span class="valor">Desde 2025</span></div>
+          <div><span class="dato">año</span><span class="valor">2025–2026</span></div>
         </div>
 
         <div class="proyecto__texto">
-          <p>Un catálogo de flujos automáticos de email que he creado y adapto
-            a cada marca, y las campañas que diseño cada semana para nueve
-            marcas de ecommerce.</p>
+          <p>Un catálogo de flujos automáticos de email que creé y adapté
+            a cada marca, y las campañas que diseñé cada semana para diez
+            marcas de ecommerce de nueve empresas.</p>
           <a class="entrar" href="proyectos/flujos-email/">Ver el caso completo</a>
         </div>
       </article>
@@ -951,8 +960,10 @@ a:active { opacity: 0.72; }
           entiende y usa.
         </p>
         <p>
-          Trabajo como diseñadora freelance desde 2020. Desde 2025 diseño con
-          Migraciones.io, una agencia Shopify, para marcas de ecommerce de
+          Entre 2020 y 2026 trabajé como diseñadora freelance. La colaboración
+          más continuada fue con el equipo de Migraciones.io: primero con sus
+          fundadores, cuando trabajaban por su cuenta, y desde 2025 con la
+          agencia Shopify que constituyeron, para marcas de ecommerce de
           cosmética, moda, deporte, mascotas, vino y productos infantiles.
           Antes hice prácticas de diseño gráfico en Compass Group, para Eurest,
           y trabajé como técnica de marketing y publicidad en JustEasy Digital
@@ -984,8 +995,8 @@ a:active { opacity: 0.72; }
         <p class="tabla__clave">experiencia</p>
         <div class="tabla__valor">
           <ul>
-            <li>Diseñadora freelance <span>Por cuenta propia, desde 2020</span></li>
-            <li>Diseño gráfico y de producto digital <span><a href="https://migraciones.io/">Migraciones.io</a>, agencia Shopify, desde 2025</span></li>
+            <li>Diseñadora freelance <span>Por cuenta propia, 2020–2026</span></li>
+            <li>Diseño gráfico y de producto digital <span><a href="https://migraciones.io/">Migraciones.io</a>, agencia Shopify, 2020–2026 (como agencia desde 2025)</span></li>
             <li>Prácticas de diseño gráfico <span>Compass Group, 2025</span></li>
             <li>Técnica en marketing y publicidad <span>JustEasy Digital Agency, 2020</span></li>
           </ul>
@@ -1008,7 +1019,7 @@ a:active { opacity: 0.72; }
         <p class="tabla__clave">en mi trabajo</p>
         <div class="tabla__valor tabla__valor--capacidades">
           <ul>
-            <li>Diseño de email para ecommerce <span>Flujos automáticos y campañas para nueve marcas, pensados primero para el móvil</span></li>
+            <li>Diseño de email para ecommerce <span>Flujos automáticos y campañas para diez marcas, pensados primero para el móvil</span></li>
             <li>Sistemas visuales por marca <span>Un sistema para cada cliente, aplicado envío a envío</span></li>
             <li>Entrega para montaje <span>Piezas troceadas con sus zonas clicables</span></li>
             <li>Identidad, editorial y gráfica <span>Guía clínica, etiquetado de producto y cartelería para clientes</span></li>
