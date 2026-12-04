@@ -131,6 +131,11 @@ figure figcaption{font-size:14px;line-height:1.5;color:var(--sec);margin-top:12p
 .fila--desliza>figure{scroll-snap-align:start}
 @media (max-width:700px){.fila:not(.fila--desliza):not(.fila--fija){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);max-width:760px;margin:clamp(48px,6vw,72px) auto 0}
+.comparativa{margin:clamp(48px,6vw,72px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(24px,4vw,56px);max-width:1100px}
+.comparativa .antes-despues{margin:16px 0 0;max-width:none}
+.comparativa__tit{font-size:15px;line-height:1.45;max-width:34em}
+.comparativa__tit b{display:block;font-size:17px;margin-bottom:4px}
+@media (max-width:760px){.comparativa{grid-template-columns:minmax(0,1fr)}}
 .marca-ad{display:inline-block;font:700 13px/1 var(--fb);padding:7px 12px;border-radius:999px;margin-bottom:12px}
 .marca-ad--antes{background:var(--arena);color:var(--sec)}
 .marca-ad--desp{background:var(--rosa-tinte);color:var(--rosa-texto)}
@@ -333,9 +338,35 @@ h3.sub{font-size:22px;margin:clamp(48px,6vw,72px) 0 16px}
       </div>
     </div>
 
-    <div class="antes-despues revela">
-      <figure><span class="marca-ad marca-ad--antes">Antes</span><div class="orig"><img src="img/orig-tarjeta.webp" alt="Tarjeta original con cuatro recortes de la foto del perro." width="786" height="1704" loading="lazy" decoding="async"></div></figure>
-      <figure><span class="marca-ad marca-ad--desp">Después</span><div class="tel"><img src="img/d1.webp" alt="Tarjeta nueva de Lira: su día a día, el requisito de la protectora y lo que no se sabe, sin foto." width="780" height="1688" loading="lazy" decoding="async"></div></figure>
+    <div class="comparativa revela">
+      <div class="comparativa__par">
+        <p class="comparativa__tit"><b>Presentar al perro</b>La foto mandaba; ahora cada perro se presenta por su día a día.</p>
+        <div class="antes-despues">
+          <figure><span class="marca-ad marca-ad--antes">Antes</span><div class="orig"><img src="img/orig-tarjeta.webp" alt="Tarjeta original con cuatro recortes de la foto del perro." width="786" height="1704" loading="lazy" decoding="async"></div></figure>
+          <figure><span class="marca-ad marca-ad--desp">Después</span><div class="tel"><img src="img/d1.webp" alt="Tarjeta nueva de Lira: su día a día, el requisito de la protectora y lo que no se sabe, sin foto." width="780" height="1688" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
+      <div class="comparativa__par">
+        <p class="comparativa__tit"><b>Preferencias</b>24 etiquetas mezclaban perro y hogar; ahora no hay cuestionario y cada tarjeta separa lo que se sabe de lo que no.</p>
+        <div class="antes-despues">
+          <figure><span class="marca-ad marca-ad--antes">Antes</span><div class="orig"><img src="img/orig-intereses.webp" alt="Pantalla original de intereses con 24 etiquetas." width="786" height="1704" loading="lazy" decoding="async"></div></figure>
+          <figure><span class="marca-ad marca-ad--desp">Después</span><div class="tel"><img src="img/o2.webp" alt="Onboarding nuevo: «Sabrás qué se sabe y qué no»." width="780" height="1688" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
+      <div class="comparativa__par">
+        <p class="comparativa__tit"><b>Del match al contacto</b>«¡MATCH!» no significaba nada concreto; ahora el contacto es un mensaje claro que se revisa antes de enviar.</p>
+        <div class="antes-despues">
+          <figure><span class="marca-ad marca-ad--antes">Antes</span><div class="orig"><img src="img/orig-match.webp" alt="Pantalla original de «¡MATCH!»." width="646" height="402" loading="lazy" decoding="async"></div></figure>
+          <figure><span class="marca-ad marca-ad--desp">Después</span><div class="tel"><img src="img/w3.webp" alt="Formulario nuevo para contactar con la protectora." width="780" height="1688" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
+      <div class="comparativa__par">
+        <p class="comparativa__tit"><b>Guardados</b>Favoritos mostraba edad y ubicación; ahora Guardados avisa si el estado del perro ha cambiado.</p>
+        <div class="antes-despues">
+          <figure><span class="marca-ad marca-ad--antes">Antes</span><div class="orig"><img src="img/orig-favoritos.webp" alt="Favoritos original con edad, ubicación y estado." width="786" height="1704" loading="lazy" decoding="async"></div></figure>
+          <figure><span class="marca-ad marca-ad--desp">Después</span><div class="tel"><img src="img/d3.webp" alt="Guardados nuevo: Nilo, en proceso de adopción, con el aviso del cambio." width="780" height="1688" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
