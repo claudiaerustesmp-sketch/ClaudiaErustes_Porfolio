@@ -633,6 +633,10 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
 .sig-caso a:hover .sig-t { text-decoration-color: currentColor; }
 .sig-caso a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .sig-caso .sig-c { font-size: 0.875rem; opacity: 0.75; }
+
+.sig-caso .sig-contacto { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 32px 0 0; font-size: 0.9375rem; }
+.sig-caso > .sig-contacto:first-child { margin-top: 0; }
+.sig-caso .sig-contacto a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 40rem) { .sig-caso ul { grid-template-columns: minmax(0, 1fr); } .sig-caso li:last-child { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .sig-caso .sig-t { transition: none; } }
 </style>
@@ -744,8 +748,7 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     </dl><p class="v-cta"><a class="btn" data-proto href="prototipo/">Abrir el prototipo</a></p></div>
 </section>
 
-
-<nav class="sig-caso" aria-label="Otros proyectos"><ul><li><a href="../paw-match/"><span class="sig-k">Proyecto anterior</span><span class="sig-t">PAW MATCH</span><span class="sig-c">Diseño de producto</span></a></li><li><a href="../madrid-habitada/"><span class="sig-k">Siguiente proyecto</span><span class="sig-t">Madrid Habitada</span><span class="sig-c">Diseño de producto</span></a></li></ul></nav>
+<nav class="sig-caso" aria-label="Otros proyectos y contacto"><ul><li><a href="../paw-match/"><span class="sig-k">Proyecto anterior</span><span class="sig-t">PAW MATCH</span><span class="sig-c">Diseño de producto</span></a></li><li><a href="../madrid-habitada/"><span class="sig-k">Siguiente proyecto</span><span class="sig-t">Madrid Habitada</span><span class="sig-c">Diseño de producto</span></a></li></ul><p class="sig-contacto"><a href="mailto:claudia.erustesmp@gmail.com">Escríbeme</a><a href="../../cv-claudia-erustes.pdf" target="_blank" rel="noopener">Descargar CV</a></p></nav>
 </main>
 
 <footer class="foot">
