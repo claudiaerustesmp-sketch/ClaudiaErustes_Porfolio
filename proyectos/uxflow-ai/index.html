@@ -577,6 +577,51 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
 @media (max-width: 40rem) { .viewer-cap { font-size: var(--text-data); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .viewer-bar button { padding-inline: var(--space-sm); } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+
+.v-sec { padding-block: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.v-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); max-width: 60rem; }
+.v-head h2 { font-size: var(--text-section); line-height: 1.05; letter-spacing: -0.025em; max-width: 20ch; overflow-wrap: break-word; min-width: 0; }
+.v-n { font-weight: 600; color: var(--color-accent); }
+.v-lede { font-size: 1.1875rem; line-height: 1.55; color: var(--color-ink-2); max-width: 60ch; }
+.v-note { font-size: var(--text-note); line-height: 1.5; color: var(--color-muted); max-width: 70ch; }
+.v-tira { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-2xl); padding: 0; list-style: none; }
+.v-tira a { display: grid; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: 2px solid var(--color-accent); color: var(--color-ink); text-decoration: none; font-weight: 600; }
+.v-tira a:hover { color: var(--color-accent); }
+.v-tira a:focus-visible, .v-tira a:hover { outline-offset: 4px; }
+.v-tira .num { color: var(--color-accent); font-size: var(--text-note); }
+.v-paso { display: grid; gap: var(--space-lg); margin-bottom: var(--space-3xl); scroll-margin-top: calc(var(--bar-height) + var(--space-lg)); }
+.v-paso-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-lg); align-items: baseline; max-width: 60rem; }
+.v-paso h3 { font-size: var(--text-title); line-height: 1.15; display: flex; gap: var(--space-sm); align-items: baseline; }
+.v-paso h3 .num { color: var(--color-accent); font-size: var(--text-note); }
+.v-paso-t p { color: var(--color-ink-2); }
+.v-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); padding: 0; list-style: none; }
+.v-card { display: grid; gap: var(--space-sm); align-content: start; }
+.v-card h3 { font-size: var(--text-title); line-height: 1.15; margin-top: var(--space-sm); }
+.v-card p { color: var(--color-ink-2); font-size: var(--text-note); line-height: 1.55; }
+.v-crop .plate { margin: 0; }
+.v-crop .plate img { aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover; object-position: var(--pos); }
+.v-crop[style*="contain"] img { object-fit: contain; background: var(--color-paper); }
+.v-sec > .container:last-child .v-head { margin-bottom: 0; }
+.v-crop figcaption:empty, .v-wide figcaption:empty { display: none; }
+.v-tabla { width: 100%; border-collapse: collapse; margin-bottom: var(--space-3xl); }
+.v-tabla th, .v-tabla td { text-align: left; vertical-align: top; padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.v-tabla thead th { font-size: var(--text-note); color: var(--color-muted); font-weight: 600; border-bottom-color: var(--color-ink); }
+.v-tabla tbody th { font-weight: 600; width: 40%; }
+.v-tabla tbody th .num { display: inline-block; width: 2.25rem; color: var(--color-accent); }
+.v-tabla td { color: var(--color-ink-2); }
+.v-ba { row-gap: var(--space-xl); }
+.v-ba > .blk-side { grid-column: 1 / -1; max-width: 60rem; }
+.v-ba > .blk-main { grid-column: 1 / -1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.v-cta { margin-top: var(--space-xl); }
+@media (max-width: 48rem) {
+  .v-tira { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-paso-t { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .v-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .v-tabla, .v-tabla tbody, .v-tabla tr, .v-tabla th, .v-tabla td { display: block; width: auto; }
+  .v-tabla thead { display: none; }
+  .v-tabla tbody th { border-bottom: 0; padding-bottom: var(--space-2xs); width: auto; }
+}
 </style>
 </head>
 <!-- Configuración: data-portfolio-url = destino de «Proyectos» (vacío = pendiente; el enlace no se muestra). data-prototype-url = prototipo conceptual. -->
@@ -590,14 +635,7 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <span class="author">Claudia Erustes Barba</span>
     </div>
     <div class="toc">
-      <ol>
-        <li><a href="#inicio"><span class="n">01</span>Inicio</a></li>
-        <li><a href="#origen"><span class="n">02</span>Del agente al producto</a></li>
-        <li><a href="#experiencia"><span class="n">03</span>Experiencia</a></li>
-        <li><a href="#sistema"><span class="n">04</span>Sistema visual</a></li>
-        <li><a href="#evaluacion"><span class="n">05</span>Evaluación</a></li>
-        <li><a href="#resultado"><span class="n">06</span>Resultado</a></li>
-      </ol>
+      <ol><li><a href="#inicio"><span class="n">01</span>Qué es</a></li><li><a href="#problema"><span class="n">02</span>Problema</a></li><li><a href="#funciona"><span class="n">03</span>Cómo funciona</a></li><li><a href="#decisiones"><span class="n">04</span>Decisiones</a></li><li><a href="#evaluacion"><span class="n">05</span>Evaluación</a></li><li><a href="#origen"><span class="n">06</span>Origen</a></li><li><a href="#papel"><span class="n">07</span>Mi papel</a></li></ol>
     </div>
     <a class="bar-proto" data-proto href="prototipo/">Prototipo</a>
   </div>
@@ -614,12 +652,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     </dl>
 
     <div class="hero-side">
-      <p class="hero-lede">Plataforma B2B conceptual donde las personas revisan, rastrean y deciden la automatización UX.</p>
+      <p class="hero-lede">Concepto de una plataforma donde un equipo de UX genera con IA los entregables de cada fase de un proyecto y los revisa antes de usarlos.</p>
       <a class="btn" data-proto href="prototipo/">Abrir el prototipo</a>
       <ol class="refs" aria-label="Qué muestra la captura">
-        <li><span class="ref" aria-hidden="true">1</span><span>Fase en revisión; las siguientes, bloqueadas.</span></li>
-        <li class="human"><span class="ref" aria-hidden="true">2</span><span>Aprobado para el proyecto, validación externa pendiente.</span></li>
-        <li><span class="ref" aria-hidden="true">3</span><span>Fuentes del resultado: <span class="id">FUE-01</span> y <span class="id">DIA-02</span>.</span></li>
+        <li><span class="ref" aria-hidden="true">1</span><span>Fase en revisión: las siguientes esperan.</span></li>
+        <li class="human"><span class="ref" aria-hidden="true">2</span><span>Aprobado por el equipo, pero todavía sin validar con datos externos.</span></li>
+        <li><span class="ref" aria-hidden="true">3</span><span>De dónde sale el resultado: las fuentes en las que se basa.</span></li>
       </ol>
     </div>
 
@@ -641,465 +679,28 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
 
   </div>
 </header>
+<section class="v-sec" id="problema" aria-labelledby="t-problema">
+  <div class="container"><div class="v-head"><p class="v-n num">02</p><h2 id="t-problema">La IA genera entregables. Nadie sabe de dónde salen.</h2><p class="v-lede">Con IA es fácil generar en minutos un análisis de competencia o unas personas. Lo difícil es saber qué parte se apoya en datos, qué parte es una suposición y quién lo ha revisado. UXFlow AI explora una respuesta de producto.</p><p class="v-note">Planteamiento del proyecto. No procede de una investigación con usuarios.</p></div></div>
 
-<section class="ch" id="origen" aria-labelledby="t-origen">
-  
-  <div class="container grid ch-head">
-    <div class="ch-title"><h2 id="t-origen">De prompts y plantillas a un producto que el equipo revisa.</h2><p class="ch-lede">Del sistema de agentes que creé en el máster al concepto de una plataforma B2B para equipos UX.</p></div>
-    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">02</dd></div><div><dt>Procedencia</dt><dd>Documentación del sistema del máster (diagrama, prompts y plantillas) y capturas del prototipo.</dd></div></dl>
-  </div>
-  <div class="container grid ch-intro">
-    <div class="prose">
-      <p>En el máster diseñé un sistema de agentes de IA que automatiza los tres primeros planos del modelo de Jesse James Garrett. Cada fase se ejecuta con un prompt, una plantilla HTML y el informe de la fase anterior, y devuelve un documento listo para imprimir.</p>
-      <p>UXFlow AI conserva esa lógica y la convierte en producto: una experiencia que explora cómo integrar la automatización UX en un entorno de trabajo estructurado, donde las personas revisan los resultados, consultan su origen y controlan las decisiones. Lo que antes se editaba en un prompt se configura en la interfaz, y cada resultado pasa por una revisión humana antes de llegar al entregable.</p>
-    </div>
-  </div>
-
-  <div class="archive" aria-labelledby="t-antes">
-    <div class="container grid">
-      <div class="archive-side">
-        <h3 id="t-antes">Cada fase era un prompt, una plantilla y un agente.</h3>
-        <p>Lo que el sistema original dejaba fuera de cualquier interfaz:</p>
-        <ol class="ledger">
-          <li><span class="ledger-n">01</span>Parámetros escritos a mano en el prompt maestro.</li>
-          <li><span class="ledger-n">02</span>Agentes e informes sueltos, encadenados fase a fase.</li>
-          <li><span class="ledger-n">03</span>La revisión, en manos del equipo y fuera del sistema.</li>
-          <li><span class="ledger-n">04</span>Plantillas HTML que el agente rellenaba para imprimir.</li>
-        </ol>
-      </div>
-      <div class="archive-main">
-        <figure class="plate on-paper"><button type="button" class="zoom" data-full="img/agents.webp" aria-label="Ampliar imagen: Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"><picture><source type="image/webp" srcset="img/agents-1200.webp 1200w, img/agents.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/agents.jpg" srcset="img/agents-1200.jpg 1200w, img/agents.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="828" loading="lazy" decoding="async" alt="Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Diagrama del sistema de agentes.</b> Documentación del máster UX/UI.</figcaption></figure>
-        <figure class="prompt">
-          <pre tabindex="0"><b>CÓMO USAR ESTE PROMPT</b>
-1. Edita SOLO el bloque PARÁMETROS DEL PROYECTO.
-2. Adjunta el fichero de plantilla HTML de Fase 2 (ux-templates-fase2.html).
-3. Adjunta el informe previo generado en Fase 1.
-4. Envía el prompt.
-5. El agente devolverá un único HTML final, completo y listo para abrir, revisar e imprimir como PDF.</pre>
-          <figcaption>Extracto del prompt de la Fase 2.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="container grid tr-intro">
-    <h3 class="blk-h">Cuatro transformaciones del sistema original.</h3>
-  </div>
-  
-    <article class="tr t-a" aria-labelledby="tr01">
-      <div class="container grid">
-        <div class="tr-side">
-          <h3 id="tr01"><span class="tr-n">01</span>Parámetros manuales → Crear proyecto</h3>
-          <p class="tr-dec">Convertir los parámetros en un asistente de tres pasos.</p>
-          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
-            <div><dt>Antes</dt><dd>Los valores del proyecto se escribían a mano en el bloque PARÁMETROS DEL PROYECTO del prompt maestro.</dd></div>
-            <div><dt>Decisión de producto</dt><dd>Convertir los parámetros en un asistente de tres pasos.</dd></div>
-            <div><dt>En la interfaz</dt><dd>N_PERSONAS, N_JOURNEYS, N_EPICS y N_BRANDS pasan a ser configuración visible en el resumen.</dd></div>
-          </dl></div></details>
-        </div>
-        <div class="tr-main"><div class="t1">
-        <figure class="plate t1-o"><button type="button" class="zoom" data-full="img/o-params.webp" aria-label="Ampliar imagen: Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"><picture><source type="image/webp" srcset="img/o-params.webp"><img src="img/o-params.jpg" width="704" height="930" loading="lazy" decoding="async" alt="Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Parámetros que se editaban a mano.</figcaption></figure>
-        <figure class="plate t1-p"><button type="button" class="zoom" data-full="img/create.webp" aria-label="Ampliar imagen: Asistente Crear proyecto, paso 1 de 3"><picture><source type="image/webp" srcset="img/create-1200.webp 1200w, img/create.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/create.jpg" srcset="img/create-1200.jpg 1200w, img/create.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Asistente Crear proyecto, paso 1 de 3"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>UXFlow AI.</b> Crear proyecto, paso 1 de 3.</figcaption></figure>
-        <figure class="plate t1-d"><button type="button" class="zoom" data-full="img/z-create-summary.webp" aria-label="Ampliar imagen: Resumen de configuración: hasta 3 personas, 3 journeys, 4 épicas y 6 referentes"><picture><source type="image/webp" srcset="img/z-create-summary.webp"><img src="img/z-create-summary.jpg" width="616" height="420" loading="lazy" decoding="async" alt="Resumen de configuración: hasta 3 personas, 3 journeys, 4 épicas y 6 referentes"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Resumen de configuración.</b> Los antiguos parámetros, ahora visibles.</figcaption></figure>
-      </div></div>
-      </div>
-    </article>
-  
-    <article class="tr t-b" aria-labelledby="tr02">
-      <div class="container grid">
-        <div class="tr-side">
-          <h3 id="tr02"><span class="tr-n">02</span>Agentes encadenados → Workspace UX</h3>
-          <p class="tr-dec">Reunir las fases en un único espacio de trabajo.</p>
-          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
-            <div><dt>Antes</dt><dd>Cada fase tenía su agente y su plantilla, y cada agente partía del informe anterior.</dd></div>
-            <div><dt>Decisión de producto</dt><dd>Reunir las fases en un único espacio de trabajo.</dd></div>
-            <div><dt>En la interfaz</dt><dd>Las cuatro fases muestran su estado y se desbloquean en orden.</dd></div>
-          </dl></div></details>
-        </div>
-        <div class="tr-main"><div class="t2">
-        <div class="t2-covers">
-          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f1-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 1"><picture><source type="image/webp" srcset="img/tpl-f1-cover-1200.webp 1200w, img/tpl-f1-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f1-cover.jpg" srcset="img/tpl-f1-cover-1200.jpg 1200w, img/tpl-f1-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1419" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 1"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 1</figcaption></figure>
-          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f2-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 2"><picture><source type="image/webp" srcset="img/tpl-f2-cover-1200.webp 1200w, img/tpl-f2-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f2-cover.jpg" srcset="img/tpl-f2-cover-1200.jpg 1200w, img/tpl-f2-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1414" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 2"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 2</figcaption></figure>
-          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f3-cover.webp" aria-label="Ampliar imagen: Portada de la plantilla HTML de Fase 3"><picture><source type="image/webp" srcset="img/tpl-f3-cover-1200.webp 1200w, img/tpl-f3-cover.webp 2000w" sizes="(max-width: 60rem) 33vw, 280px"><img src="img/tpl-f3-cover.jpg" srcset="img/tpl-f3-cover-1200.jpg 1200w, img/tpl-f3-cover.jpg 2000w" sizes="(max-width: 60rem) 33vw, 280px" width="2000" height="1414" loading="lazy" decoding="async" alt="Portada de la plantilla HTML de Fase 3"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Fase 3</figcaption></figure>
-        </div>
-        <p class="t2-join">Tres plantillas e informes separados se convierten en un indicador de fases dentro del Workspace.</p>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/c-rail.webp" aria-label="Ampliar imagen: Las cuatro fases del Workspace: Strategy en revisión; Scope y las dos partes de Structure bloqueadas"><picture><source type="image/webp" srcset="img/c-rail-1200.webp 1200w, img/c-rail.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/c-rail.jpg" srcset="img/c-rail-1200.jpg 1200w, img/c-rail.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="174" loading="lazy" decoding="async" alt="Las cuatro fases del Workspace: Strategy en revisión; Scope y las dos partes de Structure bloqueadas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Indicador de fases.</b> Estado y desbloqueo secuencial.</figcaption></figure>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/c-sections.webp" aria-label="Ampliar imagen: Secciones de Strategy y un resultado con identificador, origen, confianza y validación externa"><picture><source type="image/webp" srcset="img/c-sections-1200.webp 1200w, img/c-sections.webp 1652w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/c-sections.jpg" srcset="img/c-sections-1200.jpg 1200w, img/c-sections.jpg 1652w" sizes="(max-width: 60rem) 100vw, 900px" width="1652" height="766" loading="lazy" decoding="async" alt="Secciones de Strategy y un resultado con identificador, origen, confianza y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Secciones de Strategy</b> y sus resultados.</figcaption></figure>
-      </div></div>
-      </div>
-    </article>
-  
-    <article class="tr t-c" aria-labelledby="tr03">
-      <div class="container grid">
-        <div class="tr-side">
-          <h3 id="tr03"><span class="tr-n">03</span>Revisión manual → Revisión IA y trazabilidad</h3>
-          <p class="tr-dec">Revisar resultado a resultado, dentro del producto y con su origen a la vista.</p>
-          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
-            <div><dt>Antes</dt><dd>El documento maestro dejaba la revisión al equipo, fuera del sistema.</dd></div>
-            <div><dt>Decisión de producto</dt><dd>Revisar resultado a resultado, dentro del producto y con su origen a la vista.</dd></div>
-            <div><dt>En la interfaz</dt><dd>Revisión IA reúne la cola, la decisión humana y el panel de evidencias y trazabilidad.</dd></div>
-          </dl></div></details>
-        </div>
-        <div class="tr-main"><div class="t3">
-        <figure class="plate t3-o"><button type="button" class="zoom" data-full="img/o-maestro-revision.webp" aria-label="Ampliar imagen: Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"><picture><source type="image/webp" srcset="img/o-maestro-revision-1200.webp 1200w, img/o-maestro-revision.webp 1431w" sizes="(max-width: 60rem) 100vw, 560px"><img src="img/o-maestro-revision.jpg" srcset="img/o-maestro-revision-1200.jpg 1200w, img/o-maestro-revision.jpg 1431w" sizes="(max-width: 60rem) 100vw, 560px" width="1431" height="705" loading="lazy" decoding="async" alt="Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Documento maestro: la revisión quedaba en manos del equipo.</figcaption></figure>
-        <figure class="plate t3-p"><button type="button" class="zoom" data-full="img/review.webp" aria-label="Ampliar imagen: Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"><picture><source type="image/webp" srcset="img/review-1200.webp 1200w, img/review.webp 2000w" sizes="(max-width: 60rem) 100vw, 1216px"><img src="img/review.jpg" srcset="img/review-1200.jpg 1200w, img/review.jpg 2000w" sizes="(max-width: 60rem) 100vw, 1216px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>UXFlow AI.</b> Revisión IA: cola, decisión y trazabilidad en una sola vista.</figcaption></figure>
-      </div></div>
-      </div>
-    </article>
-  
-    <article class="tr t-d" aria-labelledby="tr04">
-      <div class="container grid">
-        <div class="tr-side">
-          <h3 id="tr04"><span class="tr-n">04</span>Plantillas HTML → Entregables</h3>
-          <p class="tr-dec">Comprobar el informe antes de que salga del producto.</p>
-          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
-            <div><dt>Antes</dt><dd>El agente sustituía los marcadores de una plantilla HTML y devolvía el documento.</dd></div>
-            <div><dt>Decisión de producto</dt><dd>Comprobar el informe antes de que salga del producto.</dd></div>
-            <div><dt>En la interfaz</dt><dd>Entregables revisa la fase y exporta a PDF o HTML.</dd></div>
-          </dl></div></details>
-        </div>
-        <div class="tr-main"><div class="t4">
-        <div class="t4-docs">
-          <figure class="plate "><button type="button" class="zoom" data-full="img/tpl-f1-s0.webp" aria-label="Ampliar imagen: Página Radiografía del cliente de la plantilla HTML de Fase 1"><picture><source type="image/webp" srcset="img/tpl-f1-s0-1200.webp 1200w, img/tpl-f1-s0.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/tpl-f1-s0.jpg" srcset="img/tpl-f1-s0-1200.jpg 1200w, img/tpl-f1-s0.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1415" loading="lazy" decoding="async" alt="Página Radiografía del cliente de la plantilla HTML de Fase 1"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Antes.</b> Plantilla de Fase 1 con sus marcadores.</figcaption></figure>
-          <figure class="plate "><button type="button" class="zoom" data-full="img/pdf-page.webp" aria-label="Ampliar imagen: Página del informe Strategy exportado a PDF desde el prototipo"><picture><source type="image/webp" srcset="img/pdf-page.webp"><img src="img/pdf-page.jpg" width="1287" height="909" loading="lazy" decoding="async" alt="Página del informe Strategy exportado a PDF desde el prototipo"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Después.</b> Página del informe exportado a PDF.</figcaption></figure>
-        </div>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/deliverable-doc.webp" aria-label="Ampliar imagen: Entregables: Informe Strategy con índice, resumen y comprobaciones antes de exportar"><picture><source type="image/webp" srcset="img/deliverable-doc-1200.webp 1200w, img/deliverable-doc.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/deliverable-doc.jpg" srcset="img/deliverable-doc-1200.jpg 1200w, img/deliverable-doc.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Entregables: Informe Strategy con índice, resumen y comprobaciones antes de exportar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Entregables.</b> El informe Strategy con índice, resumen y comprobaciones.</figcaption></figure>
-      </div></div>
-      </div>
-    </article>
-
-  <div class="container"><details class="doc"><summary>Qué se mantiene y qué cambia</summary><div class="doc-body">
-  <div class="grid keep-change">
-    <div class="kc"><h3>Se mantiene</h3><ul><li>Las fases de Garrett y su orden.</li><li>Los entregables de cada fase.</li><li>La distinción entre información aportada, hipótesis, recomendación y simulación.</li></ul></div>
-    <div class="kc"><h3>Cambia</h3><ul><li>Los parámetros del prompt pasan a un asistente.</li><li>Las fases conviven en un Workspace con estados visibles.</li><li>La revisión se hace por resultado, con su origen a la vista.</li><li>Los informes se comprueban antes de exportar.</li></ul></div>
-  </div>
-  </div></details></div>
 </section>
 
-<section class="ch" id="experiencia" aria-labelledby="t-exp">
-  
-  <div class="container grid ch-head">
-    <div class="ch-title"><h2 id="t-exp">Ningún resultado avanza sin una decisión humana.</h2><p class="ch-lede">De la generación de resultados a la toma de decisiones supervisada.</p></div>
-    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">03</dd></div><div><dt>Procedencia</dt><dd><span class="sim">Recorrido real del prototipo con un proyecto creado en la demo. La generación usa resultados precargados y no se conecta con ningún modelo de IA. No es un recorrido validado con usuarios.</span></dd></div></dl>
-  </div>
-  <div class="container">
-    <ol class="route" aria-label="Recorrido principal">
-      <li><a href="#paso-generar"><span class="route-n">01</span><span class="route-k">Generar</span><span class="route-d">Simulación con resultados precargados.</span></a></li>
-      <li><a href="#paso-revisar"><span class="route-n">02</span><span class="route-k">Revisar</span><span class="route-d">Cada resultado espera una decisión humana.</span></a></li>
-      <li><a href="#paso-cerrar"><span class="route-n">03</span><span class="route-k">Cerrar fase</span><span class="route-d">Solo cuando no quedan pendientes de revisión.</span></a></li>
-      <li><a href="#paso-exportar"><span class="route-n">04</span><span class="route-k">Exportar</span><span class="route-d">Con comprobaciones antes de generar el informe.</span></a></li>
-    </ol>
-  </div>
-  
-  <article class="stage" id="paso-generar" aria-labelledby="paso-generar-h">
-    <div class="container grid">
-      <div class="stage-rail">
-        <h3 id="paso-generar-h"><span class="stage-n">01</span>Generar</h3>
-        <p class="stage-sum">La generación es una simulación con resultados precargados, y la interfaz lo indica en cada paso.</p>
-        <dl class="shift">
-          <div><dt>Estado</dt><dd><span class="from">Strategy sin resultados.</span><span class="to">34 resultados pendientes de revisión.</span></dd></div>
-          <div><dt>Acción principal</dt><dd><span class="from">«Generar fase completa»</span><span class="to">«Revisar resultados»</span></dd></div>
-        </dl>
-      </div>
-      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>Se inicia una generación simulada</h4><p>La acción principal genera las ocho secciones de Strategy. La nota bajo el botón aclara que no se conecta con ningún modelo de IA.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-01.webp" aria-label="Ampliar imagen: Workspace UX de un proyecto recién creado, con la acción Generar fase completa"><picture><source type="image/webp" srcset="img/px-01-1200.webp 1200w, img/px-01.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-01.jpg" srcset="img/px-01-1200.jpg 1200w, img/px-01.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX de un proyecto recién creado, con la acción Generar fase completa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-01-cta.webp" aria-label="Ampliar imagen: Botón Generar fase completa, indicador de pasos y nota de simulación"><picture><source type="image/webp" srcset="img/z-01-cta.webp"><img src="img/z-01-cta.jpg" width="936" height="266" loading="lazy" decoding="async" alt="Botón Generar fase completa, indicador de pasos y nota de simulación"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Acción principal y nota de simulación.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-02-gen.webp" aria-label="Ampliar imagen: Aviso Generación simulada en curso mientras se cargan las secciones"><picture><source type="image/webp" srcset="img/z-02-gen-1200.webp 1200w, img/z-02-gen.webp 1844w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/z-02-gen.jpg" srcset="img/z-02-gen-1200.jpg 1200w, img/z-02-gen.jpg 1844w" sizes="(max-width: 60rem) 100vw, 440px" width="1844" height="496" loading="lazy" decoding="async" alt="Aviso Generación simulada en curso mientras se cargan las secciones"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Progreso: «Generación simulada en curso».</figcaption></figure></div></div><div class="moment"><div class="moment-text"><h4>Los resultados llegan pendientes de revisión</h4><p>Cada resultado aparece con su origen, su confianza y el estado «Pendiente de revisión». La acción principal pasa a ser «Revisar resultados».</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-03.webp" aria-label="Ampliar imagen: Workspace UX con 34 resultados pendientes y la acción Revisar resultados"><picture><source type="image/webp" srcset="img/px-03-1200.webp 1200w, img/px-03.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-03.jpg" srcset="img/px-03-1200.jpg 1200w, img/px-03.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX con 34 resultados pendientes y la acción Revisar resultados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-03-card.webp" aria-label="Ampliar imagen: Resultado INS-01 pendiente de revisión con origen, confianza y validación externa"><picture><source type="image/webp" srcset="img/z-03-card.webp"><img src="img/z-03-card.jpg" width="1256" height="474" loading="lazy" decoding="async" alt="Resultado INS-01 pendiente de revisión con origen, confianza y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Un resultado: origen, confianza y validación externa por separado.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-03-toast.webp" aria-label="Ampliar imagen: Aviso Generación simulada completada: 34 resultados precargados quedan pendientes de revisión"><picture><source type="image/webp" srcset="img/z-03-toast.webp"><img src="img/z-03-toast.jpg" width="804" height="180" loading="lazy" decoding="async" alt="Aviso Generación simulada completada: 34 resultados precargados quedan pendientes de revisión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>El aviso final vuelve a identificar la simulación.</figcaption></figure></div></div></div>
-    </div>
-  </article>
-  
-  <article class="stage" id="paso-revisar" aria-labelledby="paso-revisar-h">
-    <div class="container grid">
-      <div class="stage-rail">
-        <h3 id="paso-revisar-h"><span class="stage-n">02</span>Revisar</h3>
-        <p class="stage-sum">Una persona decide sobre cada resultado, con su procedencia a la vista.</p>
-        <dl class="shift">
-          <div><dt>Estado</dt><dd><span class="from">Pendiente de revisión.</span><span class="to">Aprobado para el proyecto; validación externa pendiente.</span></dd></div>
-          <div><dt>Acción principal</dt><dd><span class="from">«Aprobar para el proyecto»</span><span class="to">«Volver al Workspace y cerrar la fase»</span></dd></div>
-        </dl>
-      </div>
-      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>Una persona revisa y aprueba</h4><p>En Revisión IA, cada resultado se aprueba, se edita, se devuelve con cambios o se descarta. La aprobación se puede deshacer, y aprobar no equivale a verificar.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-05.webp" aria-label="Ampliar imagen: Revisión IA con el resultado DIA-01 recién aprobado para el proyecto"><picture><source type="image/webp" srcset="img/px-05-1200.webp 1200w, img/px-05.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-05.jpg" srcset="img/px-05-1200.jpg 1200w, img/px-05.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA con el resultado DIA-01 recién aprobado para el proyecto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure></div></div>
-    </div>
-  </article>
+<section class="v-sec" id="funciona" aria-labelledby="t-funciona">
+  <div class="container"><div class="v-head"><p class="v-n num">03</p><h2 id="t-funciona">Cómo funciona, en cuatro pasos.</h2><p class="v-lede">El recorrido completo del prototipo con un proyecto de ejemplo.</p><p class="v-note">Generación simulada con resultados precargados. Datos ficticios.</p></div></div>
+<div class="container"><ol class="v-tira"><li><a href="#paso-1"><span class="num">01</span>Crear el proyecto</a></li><li><a href="#paso-2"><span class="num">02</span>Generar una fase</a></li><li><a href="#paso-3"><span class="num">03</span>Revisar y aprobar</a></li><li><a href="#paso-4"><span class="num">04</span>Obtener el entregable</a></li></ol></div>  <article class="container v-paso" id="paso-1"><div class="v-paso-t"><h3><span class="num">01</span>Crear el proyecto</h3><p>Un asistente de tres pasos recoge el cliente, el objetivo y cuánto material generar.</p></div><figure class="plate v-wide"><button type="button" class="zoom" data-full="img/create.webp" aria-label="Ampliar imagen: Asistente Crear proyecto, paso 1 de 3"><picture><source type="image/webp" srcset="img/create-1200.webp 1200w, img/create.webp 2000w" sizes="(max-width: 75rem) 100vw, 1200px"><img src="img/create.jpg" srcset="img/create-1200.jpg 1200w, img/create.jpg 2000w" sizes="(max-width: 75rem) 100vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="Asistente Crear proyecto, paso 1 de 3"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></article>
+  <article class="container v-paso" id="paso-2"><div class="v-paso-t"><h3><span class="num">02</span>Generar una fase</h3><p>Al generar la primera fase aparecen sus resultados, todos pendientes de revisión.</p></div><figure class="plate v-wide"><button type="button" class="zoom" data-full="img/px-03.webp" aria-label="Ampliar imagen: Workspace UX con 34 resultados pendientes y la acción Revisar resultados"><picture><source type="image/webp" srcset="img/px-03-1200.webp 1200w, img/px-03.webp 2000w" sizes="(max-width: 75rem) 100vw, 1200px"><img src="img/px-03.jpg" srcset="img/px-03-1200.jpg 1200w, img/px-03.jpg 2000w" sizes="(max-width: 75rem) 100vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX con 34 resultados pendientes y la acción Revisar resultados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></article>
+  <article class="container v-paso" id="paso-3"><div class="v-paso-t"><h3><span class="num">03</span>Revisar y aprobar</h3><p>Cada resultado se aprueba, se edita, se devuelve o se descarta, con sus fuentes a la vista.</p></div><figure class="plate v-wide"><button type="button" class="zoom" data-full="img/review.webp" aria-label="Ampliar imagen: Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"><picture><source type="image/webp" srcset="img/review-1200.webp 1200w, img/review.webp 2000w" sizes="(max-width: 75rem) 100vw, 1200px"><img src="img/review.jpg" srcset="img/review-1200.jpg 1200w, img/review.jpg 2000w" sizes="(max-width: 75rem) 100vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA: cola de revisión, decisión sobre el resultado y panel de evidencias y trazabilidad"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></article>
+  <article class="container v-paso" id="paso-4"><div class="v-paso-t"><h3><span class="num">04</span>Obtener el entregable</h3><p>Sin pendientes, la fase se cierra y se exporta un informe en PDF o HTML.</p></div><figure class="plate v-wide"><button type="button" class="zoom" data-full="img/px-10.webp" aria-label="Ampliar imagen: Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"><picture><source type="image/webp" srcset="img/px-10-1200.webp 1200w, img/px-10.webp 2000w" sizes="(max-width: 75rem) 100vw, 1200px"><img src="img/px-10.jpg" srcset="img/px-10-1200.jpg 1200w, img/px-10.jpg 2000w" sizes="(max-width: 75rem) 100vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></article>
 
-  <div class="trace" aria-labelledby="t-traza">
-    <div class="container grid">
-      <div class="trace-side">
-        <h3 id="t-traza">El origen de cada resultado, junto a la decisión.</h3>
-        <p>El panel «Evidencias y trazabilidad» acompaña a cada resultado mientras se revisa. Aprobar un resultado no lo convierte en un hecho verificado.</p>
-        <ul class="trace-list">
-          <li><b>Evidencia.</b> Indica si hay una fuente verificada.</li>
-          <li><b>Fuentes de procedencia.</b> El dato del que parte.</li>
-          <li><b>Relacionado con.</b> Objetivo o necesidad vinculados; si no existen, «Pendiente de definir».</li>
-          <li><b>Dependen de este resultado.</b> Lo que se apoya en él.</li>
-        </ul>
-      </div>
-      <div class="trace-main">
-        <figure class="plate trace-panel"><button type="button" class="zoom" data-full="img/p-trace.webp" aria-label="Ampliar imagen: Panel Evidencias y trazabilidad de DIA-01: sin evidencia verificada, fuente de procedencia, relacionado con y dependen de este resultado"><picture><source type="image/webp" srcset="img/p-trace.webp"><img src="img/p-trace.jpg" width="593" height="1194" loading="lazy" decoding="async" alt="Panel Evidencias y trazabilidad de DIA-01: sin evidencia verificada, fuente de procedencia, relacionado con y dependen de este resultado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Panel de trazabilidad</b> de DIA-01 en Revisión IA.</figcaption></figure>
-        <div class="trace-right">
-          <figure class="plate "><button type="button" class="zoom" data-full="img/z-05-decision.webp" aria-label="Ampliar imagen: Revisión humana: aprobado para el proyecto; validación externa pendiente; botones Deshacer aprobación, Editar y aprobar, Solicitar cambios y Descartar"><picture><source type="image/webp" srcset="img/z-05-decision.webp"><img src="img/z-05-decision.jpg" width="856" height="580" loading="lazy" decoding="async" alt="Revisión humana: aprobado para el proyecto; validación externa pendiente; botones Deshacer aprobación, Editar y aprobar, Solicitar cambios y Descartar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Decisión humana y validación externa, separadas.</b> La persona que aprueba es ficticia en la demo.</figcaption></figure>
-          <figure class="plate narrow"><button type="button" class="zoom" data-full="img/z-06-done.webp" aria-label="Ampliar imagen: Estado No quedan resultados pendientes de revisión, con el botón Volver al Workspace y cerrar la fase"><picture><source type="image/webp" srcset="img/z-06-done.webp"><img src="img/z-06-done.jpg" width="600" height="364" loading="lazy" decoding="async" alt="Estado No quedan resultados pendientes de revisión, con el botón Volver al Workspace y cerrar la fase"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Cuando no queda nada pendiente, la interfaz indica el siguiente paso.</figcaption></figure>
-        </div>
-      </div>
-      <div class="chain-wrap">
-        <p class="chain-cap">Cadena de DIA-01 en el prototipo, de la fuente a lo que depende de él.</p>
-        <ol class="chain">
-          <li><span class="chain-k">Fuente</span><span class="id">FUE-01</span><span class="chain-v">Aportada, sin verificar</span></li>
-          <li><span class="chain-k">Resultado</span><span class="id">DIA-01</span><span class="chain-v">Información aportada, confianza alta</span></li>
-          <li class="human"><span class="chain-k">Decisión humana</span><span class="chain-s">Aprobado para el proyecto</span><span class="chain-v">Se puede deshacer</span></li>
-          <li><span class="chain-k">Validación externa</span><span class="chain-s">Pendiente</span><span class="chain-v">Sin contrastar con evidencias</span></li>
-          <li><span class="chain-k">Dependen de él</span><span class="id">INS-01</span><span class="chain-v">Pendiente</span></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  
-  <article class="stage" id="paso-cerrar" aria-labelledby="paso-cerrar-h">
-    <div class="container grid">
-      <div class="stage-rail">
-        <h3 id="paso-cerrar-h"><span class="stage-n">03</span>Cerrar fase</h3>
-        <p class="stage-sum">El cierre es una decisión explícita y confirmada.</p>
-        <dl class="shift">
-          <div><dt>Estado</dt><dd><span class="from">Strategy en revisión.</span><span class="to">Strategy cerrada; Scope desbloqueada.</span></dd></div>
-          <div><dt>Acción principal</dt><dd><span class="from">«Cerrar fase»</span><span class="to">«Exportar informe»</span></dd></div>
-        </dl>
-      </div>
-      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>La fase se cierra de forma explícita</h4><p>El diálogo resume qué pasará a Scope antes de confirmar. Después, la acción principal propone exportar.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-08.webp" aria-label="Ampliar imagen: Diálogo de confirmación ¿Cerrar Strategy? sobre el Workspace UX"><picture><source type="image/webp" srcset="img/px-08-1200.webp 1200w, img/px-08.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-08.jpg" srcset="img/px-08-1200.jpg 1200w, img/px-08.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Diálogo de confirmación ¿Cerrar Strategy? sobre el Workspace UX"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate "><button type="button" class="zoom" data-full="img/z-09-cta.webp" aria-label="Ampliar imagen: Acción principal Exportar informe con el paso Exportar marcado"><picture><source type="image/webp" srcset="img/z-09-cta.webp"><img src="img/z-09-cta.jpg" width="936" height="266" loading="lazy" decoding="async" alt="Acción principal Exportar informe con el paso Exportar marcado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Tras el cierre, el siguiente paso es «Exportar informe».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/z-09-toast.webp" aria-label="Ampliar imagen: Aviso Strategy cerrada: siguiente paso, exportar su informe desde Entregables"><picture><source type="image/webp" srcset="img/z-09-toast.webp"><img src="img/z-09-toast.jpg" width="804" height="180" loading="lazy" decoding="async" alt="Aviso Strategy cerrada: siguiente paso, exportar su informe desde Entregables"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Aviso de cierre con el siguiente paso.</figcaption></figure></div></div></div>
-    </div>
-  </article>
-  
-  <article class="stage" id="paso-exportar" aria-labelledby="paso-exportar-h">
-    <div class="container grid">
-      <div class="stage-rail">
-        <h3 id="paso-exportar-h"><span class="stage-n">04</span>Exportar</h3>
-        <p class="stage-sum">El informe se comprueba antes de salir del producto.</p>
-        <dl class="shift">
-          <div><dt>Estado</dt><dd><span class="from">Fase cerrada y revisada.</span><span class="to">Informe exportado a PDF o HTML.</span></dd></div>
-          <div><dt>Acción principal</dt><dd>«Exportar» tras las comprobaciones.</dd></div>
-        </dl>
-      </div>
-      <div class="stage-main"><div class="moment"><div class="moment-text"><h4>El entregable se prepara con comprobaciones</h4><p>Entregables comprueba que la fase esté cerrada y revisada antes de exportar a PDF o HTML, y avisa de hipótesis, huecos y validación pendiente.</p></div><figure class="plate "><button type="button" class="zoom" data-full="img/px-10.webp" aria-label="Ampliar imagen: Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"><picture><source type="image/webp" srcset="img/px-10-1200.webp 1200w, img/px-10.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/px-10.jpg" srcset="img/px-10-1200.jpg 1200w, img/px-10.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="1250" loading="lazy" decoding="async" alt="Entregables: Informe Strategy listo para exportar, con índice, resumen y comprobaciones"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="details"><figure class="plate narrow"><button type="button" class="zoom" data-full="img/p-checks.webp" aria-label="Ampliar imagen: Panel Antes de exportar: fase cerrada, revisión humana completada, contenido obligatorio, documento generado, hipótesis, secciones por completar y validación externa"><picture><source type="image/webp" srcset="img/p-checks.webp"><img src="img/p-checks.jpg" width="672" height="1030" loading="lazy" decoding="async" alt="Panel Antes de exportar: fase cerrada, revisión humana completada, contenido obligatorio, documento generado, hipótesis, secciones por completar y validación externa"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Comprobaciones antes de exportar.</figcaption></figure></div></div></div>
-    </div>
-  </article>
 </section>
 
-<section class="ch" id="sistema" aria-labelledby="t-sis">
-  
-  <div class="container grid ch-head">
-    <div class="ch-title"><h2 id="t-sis">Qué es cada contenido y quién lo ha decidido.</h2><p class="ch-lede">Un sistema visual que organiza fases, estados, evidencias y decisiones.</p></div>
-    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">04</dd></div><div><dt>Procedencia</dt><dd>Valores tomados del código del prototipo, maquetado con IA a partir de mi dirección, mis requisitos y mis revisiones. No es una biblioteca de Figma ni un design system en producción.</dd></div></dl>
-  </div>
-
-  <div class="container grid blk" aria-labelledby="t-fund">
-    <div class="blk-side"><h3 id="t-fund"><span class="blk-k">A</span>Una base neutra y un solo color de acento.</h3><p>El color se reserva para la acción principal y para los estados. Todo lo demás es gris, superficie blanca y borde fino.</p></div>
-    <div class="blk-main">
-      <table class="tokens">
-        <caption>Colores del prototipo y dónde se usan</caption>
-        <thead><tr><th scope="col">Papel</th><th scope="col"><span class="visually-hidden">Muestra</span></th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
-        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Superficies y bordes</th></tr>
-          <tr><th scope="row">Fondo</th><td><span class="sw " style="--sw: var(--proto-bg);" aria-hidden="true"></span></td><td class="val">#f6f6f7</td><td>Lienzo de todas las pantallas.</td></tr>
-          <tr><th scope="row">Superficie</th><td><span class="sw " style="--sw: var(--proto-surface);" aria-hidden="true"></span></td><td class="val">#ffffff</td><td>Paneles y tarjetas.</td></tr>
-          <tr><th scope="row">Superficie 2</th><td><span class="sw " style="--sw: var(--proto-surface-2);" aria-hidden="true"></span></td><td class="val">#fafafb</td><td>Zonas secundarias dentro de un panel.</td></tr>
-          <tr><th scope="row">Borde</th><td><span class="sw " style="--sw: var(--proto-border);" aria-hidden="true"></span></td><td class="val">#e5e6ea</td><td>Separa paneles sin sombra.</td></tr>
-          <tr><th scope="row">Borde de campo</th><td><span class="sw " style="--sw: var(--proto-field);" aria-hidden="true"></span></td><td class="val">#868c98</td><td>Campos de formulario, a 3:1 o más.</td></tr>
-        </tbody>
-        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Texto</th></tr>
-          <tr><th scope="row">Texto</th><td><span class="sw " style="--sw: var(--proto-text);" aria-hidden="true"></span></td><td class="val">#15171c</td><td>Títulos y contenido principal.</td></tr>
-          <tr><th scope="row">Texto 2</th><td><span class="sw " style="--sw: var(--proto-text-2);" aria-hidden="true"></span></td><td class="val">#555a64</td><td>Descripciones.</td></tr>
-          <tr><th scope="row">Texto 3</th><td><span class="sw " style="--sw: var(--proto-text-3);" aria-hidden="true"></span></td><td class="val">#676c76</td><td>Metadatos y ayudas.</td></tr>
-        </tbody>
-        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Acento</th></tr>
-          <tr><th scope="row">Acento</th><td><span class="sw " style="--sw: var(--proto-accent);" aria-hidden="true"></span></td><td class="val">#4b44c6</td><td>Acción principal, selección y foco.</td></tr>
-          <tr><th scope="row">Acento suave</th><td><span class="sw " style="--sw: var(--proto-accent-soft);" aria-hidden="true"></span></td><td class="val">9 % sobre blanco</td><td>Fondo de la selección.</td></tr>
-          <tr><th scope="row">Acento tinta</th><td><span class="sw " style="--sw: var(--proto-accent-ink);" aria-hidden="true"></span></td><td class="val">80 % con negro</td><td>Texto sobre el acento suave.</td></tr>
-        </tbody>
-        <tbody class="tg"><tr><th colspan="4" scope="rowgroup">Estados</th></tr>
-          <tr><th scope="row">Correcto</th><td><span class="sw sw-text" style="--sw: var(--proto-ok-bg); --sw-ink: var(--proto-ok);" aria-hidden="true">Aa</span></td><td class="val">#11703f sobre #e6f3eb</td><td>Aprobado para el proyecto.</td></tr>
-          <tr><th scope="row">Aviso</th><td><span class="sw sw-text" style="--sw: var(--proto-warn-bg); --sw-ink: var(--proto-warn);" aria-hidden="true">Aa</span></td><td class="val">#9a4a08 sobre #fdf1e1</td><td>Pendiente de revisión.</td></tr>
-          <tr><th scope="row">Error</th><td><span class="sw sw-text" style="--sw: var(--proto-err-bg); --sw-ink: var(--proto-err);" aria-hidden="true">Aa</span></td><td class="val">#b42318 sobre #fef3f2</td><td>Requiere cambios.</td></tr>
-          <tr><th scope="row">Simulación</th><td><span class="sw sw-text dashed" style="--sw: var(--proto-surface); --sw-ink: var(--proto-sim);" aria-hidden="true">Aa</span></td><td class="val">#5b6170, borde discontinuo #8c929e</td><td>La simulación no usa color: usa borde discontinuo.</td></tr>
-        </tbody>
-      </table>
-      <details class="doc">
-        <summary>Ver la tipografía, el espaciado y los radios del prototipo</summary>
-        <div class="doc-body">
-          <p class="doc-note">Inter en toda la interfaz. La jerarquía se construye con tamaño y peso 600; el cuerpo trabaja a 14 px.</p>
-          <ul class="spec">
-            <li><span class="spec-s" style="--s: 28px; --w: 600; --t: -0.7px;">Revisión IA</span><span class="spec-m">Título de vista, 28 px / 600</span></li>
-            <li><span class="spec-s" style="--s: 22px; --w: 600; --t: -0.33px;">Situación de partida descrita por el cliente</span><span class="spec-m">Título de resultado, 22 px / 600</span></li>
-            <li><span class="spec-s" style="--s: 17px; --w: 600; --t: -0.17px;">Insights y oportunidades</span><span class="spec-m">Título de sección, 17 px / 600</span></li>
-            <li><span class="spec-s" style="--s: 16px; --w: 600; --t: -0.16px;">Portal de citas</span><span class="spec-m">Título de tarjeta, 16 px / 600</span></li>
-            <li><span class="spec-s" style="--s: 14px; --w: 400; --t: 0;">Revisa cada resultado antes de usarlo en decisiones de producto.</span><span class="spec-m">Cuerpo, 14 px / 400, interlínea 1,45</span></li>
-            <li><span class="spec-s soft" style="--s: 12.5px; --w: 400; --t: 0;">Aprobar no verifica la información aportada.</span><span class="spec-m">Texto de apoyo, 12,5 px</span></li>
-            <li><span class="spec-s soft" style="--s: 11.5px; --w: 600; --t: 0;">Pendiente de revisión</span><span class="spec-m">Etiquetas, 11,5 px / 500 a 600</span></li>
-          </ul>
-          <dl class="rules">
-            <div><dt>Espaciado</dt><dd>Separaciones de 6, 8, 10, 12 y 16 px entre elementos; 20 px de margen interior en tarjetas y 28 px en diálogos.</dd></div>
-            <div><dt>Radios</dt><dd>8 a 9 px en botones y campos, 10 a 12 px en tarjetas y paneles, 16 px en diálogos y forma de píldora en las etiquetas.</dd></div>
-            <div><dt>Superficies</dt><dd>Paneles blancos con borde de 1 px sobre fondo gris. La sombra se reserva para lo que flota: diálogos y avisos.</dd></div>
-            <div><dt>Bordes con significado</dt><dd>Continuo para contenido; discontinuo para simulación y demostración; contorno de 2 px en acento para el foco de teclado.</dd></div>
-          </dl>
-        </div>
-      </details>
-    </div>
-  </div>
-
-  <div class="container"><details class="doc"><summary>B · Componentes que explican el sistema</summary>
-  <div class="grid blk" aria-labelledby="t-comp">
-    <div class="blk-side"><h3 id="t-comp"><span class="blk-k">B</span>Componentes que explican el sistema.</h3><p>Una selección capturada del prototipo: cómo se jerarquizan las acciones, cómo se lee el avance y dónde se consulta el origen.</p></div>
-    <div class="blk-main comp">
-      <figure class="plate comp-rail"><button type="button" class="zoom" data-full="img/ds-rail.webp" aria-label="Ampliar imagen: Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"><picture><source type="image/webp" srcset="img/ds-rail-1200.webp 1200w, img/ds-rail.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/ds-rail.jpg" srcset="img/ds-rail-1200.jpg 1200w, img/ds-rail.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="170" loading="lazy" decoding="async" alt="Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Indicador de fases.</b> Estado, avance y bloqueo de cada fase, con texto e icono de candado.</figcaption></figure>
-      <div class="comp-grid">
-        <div class="comp-a">
-          <figure class="plate "><button type="button" class="zoom" data-full="img/ds-wshead.webp" aria-label="Ampliar imagen: Cabecera del Workspace: botón secundario Información del proyecto y botón primario Revisar resultados, con el indicador de pasos"><picture><source type="image/webp" srcset="img/ds-wshead-1200.webp 1200w, img/ds-wshead.webp 1668w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/ds-wshead.jpg" srcset="img/ds-wshead-1200.jpg 1200w, img/ds-wshead.jpg 1668w" sizes="(max-width: 60rem) 100vw, 600px" width="1668" height="393" loading="lazy" decoding="async" alt="Cabecera del Workspace: botón secundario Información del proyecto y botón primario Revisar resultados, con el indicador de pasos"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Jerarquía de acciones.</b> Una acción primaria por vista, siempre el siguiente paso.</figcaption></figure>
-          <figure class="plate "><button type="button" class="zoom" data-full="img/ds-actarea.webp" aria-label="Ampliar imagen: Acciones de revisión: primaria Aprobar para el proyecto, secundarias Editar y aprobar y Solicitar cambios, y Descartar en rojo"><picture><source type="image/webp" srcset="img/ds-actarea-1200.webp 1200w, img/ds-actarea.webp 1578w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/ds-actarea.jpg" srcset="img/ds-actarea-1200.jpg 1200w, img/ds-actarea.jpg 1578w" sizes="(max-width: 60rem) 100vw, 600px" width="1578" height="522" loading="lazy" decoding="async" alt="Acciones de revisión: primaria Aprobar para el proyecto, secundarias Editar y aprobar y Solicitar cambios, y Descartar en rojo"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption>Primaria, secundarias y acción destructiva en texto rojo, sin relleno.</figcaption></figure>
-          <div class="pair">
-            <figure class="plate "><button type="button" class="zoom" data-full="img/ds-card.webp" aria-label="Ampliar imagen: Tarjeta de proyecto Portal de citas: fase actual, avance por fases, pendientes de revisión y botón Abrir"><picture><source type="image/webp" srcset="img/ds-card.webp"><img src="img/ds-card.jpg" width="1131" height="780" loading="lazy" decoding="async" alt="Tarjeta de proyecto Portal de citas: fase actual, avance por fases, pendientes de revisión y botón Abrir"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Tarjeta de proyecto.</b> Fase actual, avance y pendientes.</figcaption></figure>
-            <figure class="plate "><button type="button" class="zoom" data-full="img/ds-dialog.webp" aria-label="Ampliar imagen: Diálogo ¿Descartar INS-02? con motivo opcional, Cancelar y Descartar resultado"><picture><source type="image/webp" srcset="img/ds-dialog-1200.webp 1200w, img/ds-dialog.webp 1440w" sizes="(max-width: 60rem) 100vw, 300px"><img src="img/ds-dialog.jpg" srcset="img/ds-dialog-1200.jpg 1200w, img/ds-dialog.jpg 1440w" sizes="(max-width: 60rem) 100vw, 300px" width="1440" height="966" loading="lazy" decoding="async" alt="Diálogo ¿Descartar INS-02? con motivo opcional, Cancelar y Descartar resultado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Diálogo de confirmación.</b> Explica la consecuencia antes de retirar contenido.</figcaption></figure>
-          </div>
-          <figure class="plate narrow"><button type="button" class="zoom" data-full="img/ds-toast.webp" aria-label="Ampliar imagen: Aviso Resultado descartado: puedes recuperarlo mientras dure la sesión"><picture><source type="image/webp" srcset="img/ds-toast.webp"><img src="img/ds-toast.jpg" width="1200" height="264" loading="lazy" decoding="async" alt="Aviso Resultado descartado: puedes recuperarlo mientras dure la sesión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Aviso.</b> Confirma lo ocurrido y cómo deshacerlo.</figcaption></figure>
-        </div>
-        <figure class="plate comp-b"><button type="button" class="zoom" data-full="img/ds-trace.webp" aria-label="Ampliar imagen: Panel de trazabilidad de INS-01: fuentes, resultado actual con origen, confianza, revisión humana y validación externa, y relacionados"><picture><source type="image/webp" srcset="img/ds-trace.webp"><img src="img/ds-trace.jpg" width="912" height="2440" loading="lazy" decoding="async" alt="Panel de trazabilidad de INS-01: fuentes, resultado actual con origen, confianza, revisión humana y validación externa, y relacionados"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Panel de trazabilidad.</b> Fuentes, resultado y relacionados, en orden de lectura.</figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  </details></div>
-  <div class="container grid blk" aria-labelledby="t-sem">
-    <div class="blk-side"><h3 id="t-sem"><span class="blk-k">C</span>Dos lecturas independientes en cada resultado.</h3><p>Su clasificación, que no cambia al aprobarlo, y su estado de revisión, que depende de una persona.</p></div>
-    <div class="blk-main">
-      <div class="axes">
-        <div class="axis">
-          <div class="axis-h"><h4>Qué es</h4><p>Clasificación del contenido, con icono, texto y borde. La asigna el sistema y no cambia al aprobar.</p></div>
-          <div class="axis-row">
-            <div class="sem"><img src="img/ds-tag-0.png" width="477" height="69" alt="Etiqueta Información aportada con icono de bandeja de entrada" loading="lazy" decoding="async"><p>Dato del cliente o del equipo. No es una evidencia verificada.</p></div>
-            <div class="sem"><img src="img/ds-tag-1.png" width="267" height="69" alt="Etiqueta Hipótesis con icono de interrogación" loading="lazy" decoding="async"><p>Supuesto razonado. Aprobarlo no lo convierte en un hecho.</p></div>
-            <div class="sem"><img src="img/ds-tag-2.png" width="381" height="69" alt="Etiqueta Recomendación con icono de bombilla" loading="lazy" decoding="async"><p>Criterio profesional derivado del análisis.</p></div>
-            <div class="sem"><img src="img/ds-tag-3.png" width="297" height="69" alt="Etiqueta Simulación con icono de matraz y borde discontinuo" loading="lazy" decoding="async"><p>Escenario imaginado. No procede de pruebas con usuarios; por eso lleva borde discontinuo.</p></div>
-          </div>
-        </div>
-        <div class="axis axis-state">
-          <div class="axis-h"><h4>En qué punto está</h4><p>Estado de revisión, con texto y color de fondo. Lo decide una persona y puede cambiar.</p></div>
-          <div class="axis-row">
-            <div class="sem"><img src="img/ds-pill-2.png" width="405" height="69" alt="Estado Pendiente de revisión, en ámbar" loading="lazy" decoding="async"><p>Necesita una decisión humana.</p></div>
-            <div class="sem"><img src="img/ds-pill-0.png" width="492" height="69" alt="Estado Aprobado para el proyecto, en verde" loading="lazy" decoding="async"><p>Se usará en el proyecto. No equivale a verificado.</p></div>
-            <div class="sem"><img src="img/ds-pill-3.png" width="345" height="69" alt="Estado Requiere cambios, en rojo" loading="lazy" decoding="async"><p>Devuelto con una nota que explica qué cambiar.</p></div>
-            <div class="sem"><img src="img/ds-pill-1.png" width="243" height="69" alt="Estado Descartado, en gris" loading="lazy" decoding="async"><p>No se usa. Se atenúa y puede recuperarse durante la sesión.</p></div>
-          </div>
-        </div>
-      </div>
-      <table class="matrix">
-        <caption>Los cuatro resultados del Workspace, situados en las dos dimensiones</caption>
-        <thead><tr><th scope="col">Resultado</th><th scope="col">Qué es</th><th scope="col">En qué punto está</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><span class="id">INS-01</span></th><td>Información aportada</td><td>Aprobado para el proyecto</td></tr>
-          <tr><th scope="row"><span class="id">INS-03</span></th><td>Recomendación</td><td>Pendiente de revisión</td></tr>
-          <tr><th scope="row"><span class="id">INS-04</span></th><td>Simulación</td><td>Requiere cambios, con la nota de quien los pidió</td></tr>
-          <tr><th scope="row"><span class="id">INS-02</span></th><td>Hipótesis</td><td>Descartado, con el contenido atenuado</td></tr>
-        </tbody>
-      </table>
-      <div class="ins">
-        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-0.webp" aria-label="Ampliar imagen: INS-01: información aportada, aprobado para el proyecto"><picture><source type="image/webp" srcset="img/ds-ins-0-1200.webp 1200w, img/ds-ins-0.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-0.jpg" srcset="img/ds-ins-0-1200.jpg 1200w, img/ds-ins-0.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="666" loading="lazy" decoding="async" alt="INS-01: información aportada, aprobado para el proyecto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-2.webp" aria-label="Ampliar imagen: INS-03: recomendación, pendiente de revisión"><picture><source type="image/webp" srcset="img/ds-ins-2-1200.webp 1200w, img/ds-ins-2.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-2.jpg" srcset="img/ds-ins-2-1200.jpg 1200w, img/ds-ins-2.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="666" loading="lazy" decoding="async" alt="INS-03: recomendación, pendiente de revisión"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-3.webp" aria-label="Ampliar imagen: INS-04: simulación, requiere cambios, con la nota de quien los pidió"><picture><source type="image/webp" srcset="img/ds-ins-3-1200.webp 1200w, img/ds-ins-3.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-3.jpg" srcset="img/ds-ins-3-1200.jpg 1200w, img/ds-ins-3.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="855" loading="lazy" decoding="async" alt="INS-04: simulación, requiere cambios, con la nota de quien los pidió"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/ds-ins-1.webp" aria-label="Ampliar imagen: INS-02: hipótesis, descartado, con el contenido atenuado"><picture><source type="image/webp" srcset="img/ds-ins-1-1200.webp 1200w, img/ds-ins-1.webp 1836w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ds-ins-1.jpg" srcset="img/ds-ins-1-1200.jpg 1200w, img/ds-ins-1.jpg 1836w" sizes="(max-width: 60rem) 100vw, 440px" width="1836" height="801" loading="lazy" decoding="async" alt="INS-02: hipótesis, descartado, con el contenido atenuado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure>
-      </div>
-      <dl class="rules three">
-        <div><dt>Texto</dt><dd>Todo estado se nombra con palabras. El color nunca es la única señal.</dd></div>
-        <div><dt>Iconografía</dt><dd>Un icono por tipo de contenido, un candado para lo bloqueado y un icono de nota cuando alguien pide cambios o descarta.</dd></div>
-        <div><dt>Color</dt><dd>Refuerza el estado de revisión: ámbar, verde, rojo y gris. La clasificación se mantiene neutra.</dd></div>
-      </dl>
-    </div>
-  </div>
-
-  <div class="container"><details class="doc"><summary>D · El escritorio es la prioridad; a 320 px se conserva todo</summary>
-  <div class="grid blk" aria-labelledby="t-resp">
-    <div class="blk-side"><h3 id="t-resp"><span class="blk-k">D</span>El escritorio es la prioridad; a 320 px se conserva todo.</h3>
-      <dl class="rules stack">
-        <div><dt>Navegación</dt><dd>De lateral a la parte superior.</dd></div>
-        <div><dt>Columnas</dt><dd>Secciones, resultados y trazabilidad se apilan en una sola columna, sin perder funciones.</dd></div>
-      </dl>
-      <p class="scope-note">Comprobado en Chrome, en un navegador local: a 320 px no aparece desplazamiento horizontal en Dashboard, Workspace UX ni Revisión IA. No se ha validado con usuarios ni con lectores de pantalla.</p>
-    </div>
-    <div class="blk-main resp">
-      <figure class="plate resp-d"><button type="button" class="zoom" data-full="img/ds-d-ws.webp" aria-label="Ampliar imagen: Workspace UX a 1440 px de ancho: navegación lateral y tres columnas"><picture><source type="image/webp" srcset="img/ds-d-ws-1200.webp 1200w, img/ds-d-ws.webp 2000w" sizes="(max-width: 60rem) 100vw, 640px"><img src="img/ds-d-ws.jpg" srcset="img/ds-d-ws-1200.jpg 1200w, img/ds-d-ws.jpg 2000w" sizes="(max-width: 60rem) 100vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Workspace UX a 1440 px de ancho: navegación lateral y tres columnas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Workspace UX a 1440 px.</b> Navegación lateral y tres columnas.</figcaption></figure>
-      <figure class="plate resp-m"><button type="button" class="zoom" data-full="img/ds-m-ws.webp" aria-label="Ampliar imagen: Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"><picture><source type="image/webp" srcset="img/ds-m-ws.webp"><img src="img/ds-m-ws.jpg" width="960" height="2079" loading="lazy" decoding="async" alt="Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>A 320 px.</b> Navegación arriba, una columna.</figcaption></figure>
-    </div>
-  </div>
-  </details></div>
+<section class="v-sec" id="decisiones" aria-labelledby="t-decisiones">
+  <div class="container"><div class="v-head"><p class="v-n num">04</p><h2 id="t-decisiones">Tres decisiones de diseño.</h2><p class="v-lede">Lo que separa UXFlow AI de un generador de documentos.</p></div></div>
+<div class="container"><ul class="v-cards"><li class="v-card"><div class="v-crop" style="--pos:top"><figure class="plate "><button type="button" class="zoom" data-full="img/p-trace.webp" aria-label="Ampliar imagen: Panel Evidencias y trazabilidad: sin evidencia verificada y fuente de procedencia"><picture><source type="image/webp" srcset="img/p-trace.webp"><img src="img/p-trace.jpg" width="593" height="1194" loading="lazy" decoding="async" alt="Panel Evidencias y trazabilidad: sin evidencia verificada y fuente de procedencia"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></div><h3>Cada resultado dice de dónde sale.</h3><p>Un panel muestra sus fuentes, si hay evidencia verificada y con qué se relaciona.</p></li><li class="v-card"><div class="v-crop" style="--pos:contain"><figure class="plate "><button type="button" class="zoom" data-full="img/z-08-dialog.webp" aria-label="Ampliar imagen: Diálogo ¿Cerrar Strategy? con los botones Cancelar y Cerrar fase"><picture><source type="image/webp" srcset="img/z-08-dialog.webp"><img src="img/z-08-dialog.jpg" width="964" height="500" loading="lazy" decoding="async" alt="Diálogo ¿Cerrar Strategy? con los botones Cancelar y Cerrar fase"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></div><h3>Nada avanza sin una persona.</h3><p>Una fase solo se cierra cuando cada resultado tiene una decisión humana, y cerrar pide confirmación.</p></li><li class="v-card"><div class="v-crop" style="--pos:top"><figure class="plate "><button type="button" class="zoom" data-full="img/z-05-decision.webp" aria-label="Ampliar imagen: Revisión humana aprobada para el proyecto; validación externa pendiente"><picture><source type="image/webp" srcset="img/z-05-decision.webp"><img src="img/z-05-decision.jpg" width="856" height="580" loading="lazy" decoding="async" alt="Revisión humana aprobada para el proyecto; validación externa pendiente"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption></figcaption></figure></div><h3>Aprobar no es verificar.</h3><p>La aprobación del equipo y la validación con datos externos son estados distintos.</p></li></ul></div>
 </section>
 
-<section class="ch" id="evaluacion" aria-labelledby="t-eval">
-  
-  <div class="container grid ch-head">
-    <div class="ch-title"><h2 id="t-eval">Evaluar para mejorar, no solo para validar.</h2><p class="ch-lede">Una revisión experta permitió identificar fricciones en la navegación, la comprensión de estados y la accesibilidad del prototipo.</p></div>
-    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">05</dd></div><div><dt>Procedencia</dt><dd>Evaluación asistida por IA, hecha por inspección, lectura del código y pruebas en un navegador local. No es un estudio de usabilidad: no participaron usuarios.</dd></div></dl>
-  </div>
-  <div class="container grid">
-    <ul class="methods" aria-label="Métodos">
-      <li><h3>Revisión heurística</h3><p>Las cinco pantallas frente a las diez heurísticas de Nielsen.</p></li>
-      <li><h3>Recorrido cognitivo</h3><p>El flujo principal, transición a transición.</p></li>
-      <li><h3>WCAG 2.2 AA, parcial</h3><p>Contraste, foco, teclado, objetivos y reajuste.</p></li>
-      <li><h3>Función y consistencia</h3><p>Términos, estados, contadores y navegación.</p></li>
-    </ul>
-  </div>
-
-  <div class="container grid blk" aria-labelledby="t-prob">
-    <div class="blk-side"><h3 id="t-prob">Cinco problemas prioritarios.</h3><p>Todos con severidad 3 sobre 4 en la escala de Nielsen. Las consecuencias son riesgos potenciales, no conductas observadas.</p></div>
-    <ol class="blk-main problems">
-      <li class="pb">
-        <h4 class="pb-h"><span class="pb-n">01</span>Diálogos sin gestión del foco</h4>
-        <p class="pb-dec">El foco entra al abrir, se queda dentro y vuelve a su origen. Escape cierra.</p>
-        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
-          <div><dt>Qué se detectó</dt><dd>El foco no entraba en el diálogo y Tab salía al fondo.</dd></div>
-          <div><dt>Riesgo potencial</dt><dd>Perder el contexto al navegar con teclado.</dd></div>
-          <div class="human"><dt>Decisión</dt><dd>El foco entra al abrir, se queda dentro y vuelve a su origen. Escape cierra.</dd></div>
-          <div><dt>Comprobación</dt><dd>Cinco diálogos en navegador local: el foco no sale y Escape cierra. <a href="#ba-c">Antes y después C</a></dd></div>
-        </dl></div></details>
-      </li>
-      <li class="pb">
-        <h4 class="pb-h"><span class="pb-n">02</span>Navegación con entradas sin destino</h4>
-        <p class="pb-dec">Se retiran las entradas sin diseñar. Solo se marca como activa la vista real.</p>
-        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
-          <div><dt>Qué se detectó</dt><dd>«Proyectos» y «Actividad» no llevaban a ninguna pantalla.</dd></div>
-          <div><dt>Riesgo potencial</dt><dd>No saber dónde se está.</dd></div>
-          <div class="human"><dt>Decisión</dt><dd>Se retiran las entradas sin diseñar. Solo se marca como activa la vista real.</dd></div>
-          <div><dt>Comprobación</dt><dd>Pruebas de código: tres entradas y estado activo correcto. <a href="#ba-a">Antes y después A</a></dd></div>
-        </dl></div></details>
-      </li>
-      <li class="pb">
-        <h4 class="pb-h"><span class="pb-n">03</span>Términos y contadores inconsistentes</h4>
-        <p class="pb-dec">Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</p>
-        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
-          <div><dt>Qué se detectó</dt><dd>Dos cifras de pendientes sin explicar su diferencia.</dd></div>
-          <div><dt>Riesgo potencial</dt><dd>Desconfiar de los datos.</dd></div>
-          <div class="human"><dt>Decisión</dt><dd>Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</dd></div>
-          <div><dt>Comprobación</dt><dd>Las cifras cuadran entre pantallas: 56 = 45 + 11. <a href="#ba-b">Antes y después B</a></dd></div>
-        </dl></div></details>
-      </li>
-      <li class="pb">
-        <h4 class="pb-h"><span class="pb-n">04</span>Sin acción principal tras generar</h4>
-        <p class="pb-dec">La acción principal es siempre el siguiente paso del recorrido.</p>
-        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
-          <div><dt>Qué se detectó</dt><dd>El botón principal quedaba deshabilitado.</dd></div>
-          <div><dt>Riesgo potencial</dt><dd>No saber cómo continuar.</dd></div>
-          <div class="human"><dt>Decisión</dt><dd>La acción principal es siempre el siguiente paso del recorrido.</dd></div>
-          <div><dt>Comprobación</dt><dd>Recorrido completo probado en código, de generar a exportar. <a href="#ba-a">Antes y después A</a></dd></div>
-        </dl></div></details>
-      </li>
-      <li class="pb">
-        <h4 class="pb-h"><span class="pb-n">05</span>Contraste y reajuste</h4>
-        <p class="pb-dec">Textos y bordes más oscuros; columnas apiladas en pantallas estrechas.</p>
-        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
-          <div><dt>Qué se detectó</dt><dd>Campos poco contrastados y desbordamiento a 320 px.</dd></div>
-          <div><dt>Riesgo potencial</dt><dd>Contenido difícil de percibir o de alcanzar.</dd></div>
-          <div class="human"><dt>Decisión</dt><dd>Textos y bordes más oscuros; columnas apiladas en pantallas estrechas.</dd></div>
-          <div><dt>Comprobación</dt><dd>Mediciones en navegador local: contraste suficiente y sin desbordamiento. <a href="#ba-c">Antes y después C</a></dd></div>
-        </dl></div></details>
-      </li>
-    </ol>
-  </div>
-
-  
-  <div class="container grid blk ba" id="ba-a" aria-labelledby="ba-a-h">
+<section class="v-sec" id="evaluacion" aria-labelledby="t-evaluacion">
+  <div class="container"><div class="v-head"><p class="v-n num">05</p><h2 id="t-evaluacion">Revisar el prototipo y corregirlo.</h2><p class="v-lede">Una evaluación experta encontró cinco problemas, todos de severidad 3 sobre 4. Los corregí todos sin cambiar la dirección visual.</p><p class="v-note">Evaluación asistida por IA, por inspección, lectura del código y pruebas en navegador local. Sin usuarios: son riesgos detectados, no conductas observadas. Sin conformidad completa con WCAG 2.2 AA demostrada.</p></div></div>
+<div class="container"><table class="v-tabla"><caption class="sr-only">Problemas detectados y corrección aplicada</caption><thead><tr><th scope="col">Problema detectado</th><th scope="col">Corrección</th></tr></thead><tbody><tr><th scope="row"><span class="num">01</span>Diálogos sin gestión del foco</th><td>El foco entra al abrir, no sale con Tab y vuelve a su origen. Escape cierra.</td></tr><tr><th scope="row"><span class="num">02</span>Navegación con entradas sin destino</th><td>Se retiran las entradas sin pantalla y solo se marca como activa la vista real.</td></tr><tr><th scope="row"><span class="num">03</span>Términos y contadores inconsistentes</th><td>Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</td></tr><tr><th scope="row"><span class="num">04</span>Sin acción principal tras generar</th><td>La acción principal es siempre el siguiente paso del recorrido.</td></tr><tr><th scope="row"><span class="num">05</span>Contraste y reajuste</th><td>Textos y bordes más oscuros: de 3,25:1 a 4,76:1 en texto. Columnas apiladas hasta 320 px.</td></tr></tbody></table></div><div class="container grid v-ba ba" id="ba-a" aria-labelledby="ba-a-h">
     <div class="blk-side"><h3 id="ba-a-h"><span class="blk-k">A</span>Workspace: la acción principal es el siguiente paso.</h3><p>Mismo proyecto y mismo estado, antes y después de la corrección.</p><ol class="refs" aria-label="Cambios marcados"><li class="human"><span class="ref" aria-hidden="true">1</span><span>Acción principal: de «Fase generada», deshabilitado, a «Revisar resultados (16 pendientes)».</span></li><li><span class="ref" aria-hidden="true">2</span><span>Navegación: sin «Proyectos» ni «Actividad», que no llevaban a ninguna pantalla.</span></li></ol></div>
     <div class="blk-main">
       <div class="ba-cols">
@@ -1110,145 +711,26 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
   </div>
 
   
-  <div class="container grid blk ba" id="ba-b" aria-labelledby="ba-b-h">
-    <div class="blk-side"><h3 id="ba-b-h"><span class="blk-k">B</span>Revisión IA: saber dónde estás y qué cuenta cada cifra.</h3><p>El mismo resultado, BEN-03, abierto desde el Workspace en las dos versiones.</p><ol class="refs" aria-label="Cambios marcados"><li><span class="ref" aria-hidden="true">1</span><span>Cabecera: «56 ítems sin revisar en el producto» pasa a «56 pendientes de revisión en total».</span></li><li><span class="ref" aria-hidden="true">2</span><span>Cola: «45 por revisar» pasa a «16 de 45 pendientes, vista filtrada».</span></li><li><span class="ref" aria-hidden="true">3</span><span>El ítem abierto: antes no se veía en la cola; ahora aparece seleccionado.</span></li></ol></div>
-    <div class="blk-main">
-      <div class="ba-cols">
-        <div class="ba-col"><p class="ba-tag">Antes</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-b-rv.webp" aria-label="Ampliar imagen: Revisión IA antes: BEN-03 abierto, pero la cola muestra sus primeros elementos"><picture><source type="image/webp" srcset="img/ev-b-rv-1200.webp 1200w, img/ev-b-rv.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-b-rv.jpg" srcset="img/ev-b-rv-1200.jpg 1200w, img/ev-b-rv.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA antes: BEN-03 abierto, pero la cola muestra sus primeros elementos"></picture><span class="mark" style="--x: 60.2%; --y: 16.3%;" aria-hidden="true">1</span><span class="mark" style="--x: 30.8%; --y: 23.0%;" aria-hidden="true">2</span><span class="mark" style="--x: 19.4%; --y: 47.0%;" aria-hidden="true">3</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="ba-det"><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-total.webp" aria-label="Ampliar imagen: Cabecera antes: 56 ítems sin revisar en el producto"><picture><source type="image/webp" srcset="img/e2-b-total.webp"><img src="img/e2-b-total.jpg" width="735" height="138" loading="lazy" decoding="async" alt="Cabecera antes: 56 ítems sin revisar en el producto"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>1.</b> «56 ítems sin revisar en el producto».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-qtop.webp" aria-label="Ampliar imagen: Cola antes: 45 por revisar"><picture><source type="image/webp" srcset="img/e2-b-qtop.webp"><img src="img/e2-b-qtop.jpg" width="864" height="648" loading="lazy" decoding="async" alt="Cola antes: 45 por revisar"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>2.</b> «45 por revisar». Dos cifras sin ámbito.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-b-qlist.webp" aria-label="Ampliar imagen: Cola antes: empieza en INS-02; BEN-03 no aparece"><picture><source type="image/webp" srcset="img/e2-b-qlist.webp"><img src="img/e2-b-qlist.jpg" width="864" height="1300" loading="lazy" decoding="async" alt="Cola antes: empieza en INS-02; BEN-03 no aparece"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>3.</b> La cola sigue en sus primeros elementos.</figcaption></figure></div></div>
-        <div class="ba-col after"><p class="ba-tag">Después</p><figure class="plate "><button type="button" class="zoom" data-full="img/ev-a-rv.webp" aria-label="Ampliar imagen: Revisión IA después: la cola está desplazada hasta BEN-03, resaltado"><picture><source type="image/webp" srcset="img/ev-a-rv-1200.webp 1200w, img/ev-a-rv.webp 2000w" sizes="(max-width: 60rem) 100vw, 440px"><img src="img/ev-a-rv.jpg" srcset="img/ev-a-rv-1200.jpg 1200w, img/ev-a-rv.jpg 2000w" sizes="(max-width: 60rem) 100vw, 440px" width="2000" height="1250" loading="lazy" decoding="async" alt="Revisión IA después: la cola está desplazada hasta BEN-03, resaltado"></picture><span class="mark" style="--x: 82.6%; --y: 16.3%;" aria-hidden="true">1</span><span class="mark" style="--x: 19.4%; --y: 25.8%;" aria-hidden="true">2</span><span class="mark" style="--x: 19.4%; --y: 93.0%;" aria-hidden="true">3</span><span class="zoom-hint" aria-hidden="true">Ampliar</span></button></figure><div class="ba-det"><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-total.webp" aria-label="Ampliar imagen: Cabecera después: 56 pendientes de revisión en total"><picture><source type="image/webp" srcset="img/e2-a-total.webp"><img src="img/e2-a-total.jpg" width="723" height="138" loading="lazy" decoding="async" alt="Cabecera después: 56 pendientes de revisión en total"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>1.</b> «56 pendientes de revisión en total».</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-qtop.webp" aria-label="Ampliar imagen: Cola después: 16 de 45 pendientes, vista filtrada"><picture><source type="image/webp" srcset="img/e2-a-qtop.webp"><img src="img/e2-a-qtop.jpg" width="864" height="726" loading="lazy" decoding="async" alt="Cola después: 16 de 45 pendientes, vista filtrada"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>2.</b> Cada cifra dice qué cuenta.</figcaption></figure><figure class="plate "><button type="button" class="zoom" data-full="img/e2-a-qlist.webp" aria-label="Ampliar imagen: Cola después: desplazada hasta BEN-03, seleccionado"><picture><source type="image/webp" srcset="img/e2-a-qlist.webp"><img src="img/e2-a-qlist.jpg" width="864" height="1300" loading="lazy" decoding="async" alt="Cola después: desplazada hasta BEN-03, seleccionado"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>3.</b> BEN-03 aparece seleccionado.</figcaption></figure></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container grid blk" id="ba-c" aria-labelledby="ba-c-h">
-    <div class="blk-side"><h3 id="ba-c-h"><span class="blk-k">C</span>Accesibilidad: cuatro comprobaciones en navegador local.</h3><p>Mediciones técnicas hechas en Chrome, en un entorno local, sobre la versión anterior y la actual del prototipo. No son resultados de pruebas con usuarios.</p></div>
-    <div class="blk-main checks4">
-      <div class="ck">
-        <p class="ck-fig num"><span class="ck-from">3,25:1</span> a 4,76:1</p>
-        <p class="ck-k">Contraste del texto de ejemplo de los campos. El mínimo para texto es 4,5:1.</p>
-        <p class="ck-fig num"><span class="ck-from">1,47:1</span> a 3,38:1</p>
-        <p class="ck-k">Contraste del borde de los campos. El mínimo para componentes es 3:1.</p>
-      </div>
-      <div class="ck ck-img">
-        <figure class="mini"><figcaption>Antes</figcaption><picture><source type="image/webp" srcset="img/ev-b-field.webp"><img class="still " src="img/ev-b-field.jpg" width="748" height="180" loading="lazy" decoding="async" alt="Campo Cliente u organización antes: texto de ejemplo y borde claros"></picture></figure>
-        <figure class="mini"><figcaption>Después</figcaption><picture><source type="image/webp" srcset="img/ev-a-field.webp"><img class="still " src="img/ev-a-field.jpg" width="748" height="180" loading="lazy" decoding="async" alt="Campo Cliente u organización después: texto de ejemplo y borde más oscuros"></picture></figure>
-      </div>
-      <div class="ck">
-        <p class="ck-fig num"><span class="ck-from">640 px</span> a 320 px</p>
-        <p class="ck-k">Ancho que ocupa Revisión IA en una ventana de 320 px. Antes, la página medía el doble que la ventana.</p>
-        <div class="vp">
-          <figure class="mini vp-b"><figcaption>Antes: la ventana solo muestra la mitad</figcaption><div class="vp-frame"><picture><source type="image/webp" srcset="img/ev-b-m.webp"><img class="still " src="img/ev-b-m.jpg" width="1920" height="2079" loading="lazy" decoding="async" alt="Revisión IA antes en una ventana de 320 px: la página ocupa 640 px de ancho"></picture><span class="vp-mark" aria-hidden="true"></span></div></figure>
-          <figure class="mini vp-a"><figcaption>Después</figcaption><picture><source type="image/webp" srcset="img/ev-a-m.webp"><img class="still " src="img/ev-a-m.jpg" width="960" height="2079" loading="lazy" decoding="async" alt="Revisión IA después en una ventana de 320 px: el contenido cabe sin desplazamiento horizontal"></picture></figure>
-        </div>
-        <p class="ck-k small">Línea discontinua: ventana de 320 px.</p>
-      </div>
-      <div class="ck">
-        <p class="ck-fig num">5 de 5 diálogos</p>
-        <p class="ck-k">Comprobación técnica automatizada del foco con teclado en los cinco diálogos del prototipo: el foco entra al abrir, Tab y Mayús+Tab no salen, Escape cierra y el foco vuelve a su origen. No es una prueba con usuarios.</p>
-        <figure class="mini"><picture><source type="image/webp" srcset="img/z-08-dialog.webp"><img class="still dlg" src="img/z-08-dialog.jpg" width="964" height="500" loading="lazy" decoding="async" alt="Diálogo ¿Cerrar Strategy? de la versión actual"></picture><figcaption>Uno de los cinco diálogos, en la versión actual.</figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="container grid blk" aria-labelledby="t-transp">
-    <div class="blk-side"><h3 id="t-transp">Lo que esta evaluación demuestra y lo que no.</h3></div>
-    <div class="blk-main">
-      <dl class="rules five">
-        <div><dt>Asistida por IA</dt><dd>La evaluación experta se hizo con asistencia de IA. Yo decidí qué corregir y en qué orden.</dd></div>
-        <div><dt>Sin usuarios</dt><dd>No hubo entrevistas ni pruebas de usabilidad con participantes.</dd></div>
-        <div><dt>Entorno local</dt><dd>Las comprobaciones se hicieron en un entorno local que aproxima el del prototipo publicado.</dd></div>
-        <div><dt>WCAG, pendiente</dt><dd>No se ha demostrado la conformidad completa con WCAG 2.2 AA. Faltan lectores de pantalla, zoom y otros navegadores.</dd></div>
-        <div><dt>Correcciones, no impacto</dt><dd>Las mejoras son correcciones del prototipo, no resultados comerciales ni de uso.</dd></div>
-      </dl>
-      <p class="scope-note">Las capturas «Antes» proceden de la versión anterior del prototipo, conservada en su historial y abierta en el mismo entorno local que la actual. Datos ficticios de demostración.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ch" id="resultado" aria-labelledby="t-res">
   
-  <div class="container grid ch-head">
-    <div class="ch-title"><h2 id="t-res">De una metodología propia a una experiencia de producto.</h2><p class="ch-lede">El resultado de transformar un sistema de automatización UX en un prototipo de plataforma digital.</p></div>
-    <dl class="ficha"><div><dt>Capítulo</dt><dd class="num">06</dd></div><div><dt>Procedencia</dt><dd>El prototipo y sus comprobaciones técnicas automatizadas, tras la última iteración.</dd></div></dl>
-  </div>
-
-  <div class="container grid blk" aria-labelledby="t-out">
-    <div class="blk-side"><h3 id="t-out">Un prototipo conceptual navegable, de principio a fin.</h3></div>
-    <div class="blk-main">
-      <dl class="outcomes">
-        <div><dt>Cinco pantallas</dt><dd>Navegables y conectadas entre sí, con datos ficticios.</dd></div>
-        <div><dt>Un recorrido completo</dt><dd>Crear proyecto, generar Strategy de forma simulada, revisar, cerrar fase y exportar.</dd></div>
-        <div><dt>Control humano visible</dt><dd>Clasificación del contenido, estados de revisión y paneles de trazabilidad.</dd></div>
-        <div><dt>Salida y adaptación</dt><dd>Exportación a PDF y HTML, e interfaz reajustada hasta 320 px.</dd></div>
-      </dl>
-      <div class="ends">
-        <figure class="plate "><button type="button" class="zoom" data-full="img/dashboard.webp" aria-label="Ampliar imagen: Dashboard de UXFlow AI: proyectos con su fase actual, pendientes de revisión y actividad reciente"><picture><source type="image/webp" srcset="img/dashboard-1200.webp 1200w, img/dashboard.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/dashboard.jpg" srcset="img/dashboard-1200.jpg 1200w, img/dashboard.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Dashboard de UXFlow AI: proyectos con su fase actual, pendientes de revisión y actividad reciente"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Dashboard.</b> El punto de entrada: cada proyecto con su fase y sus pendientes.</figcaption></figure>
-        <figure class="plate "><button type="button" class="zoom" data-full="img/deliverables.webp" aria-label="Ampliar imagen: Biblioteca de Entregables: informes por proyecto y fase con su estado de exportación"><picture><source type="image/webp" srcset="img/deliverables-1200.webp 1200w, img/deliverables.webp 2000w" sizes="(max-width: 60rem) 100vw, 600px"><img src="img/deliverables.jpg" srcset="img/deliverables-1200.jpg 1200w, img/deliverables.jpg 2000w" sizes="(max-width: 60rem) 100vw, 600px" width="2000" height="1250" loading="lazy" decoding="async" alt="Biblioteca de Entregables: informes por proyecto y fase con su estado de exportación"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Entregables.</b> La biblioteca de informes, último paso del recorrido.</figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="learnings" aria-labelledby="t-learn">
-    <div class="container grid">
-      <h3 class="learn-h" id="t-learn">Tres ideas que deja el proyecto.</h3>
-      <ol class="learn">
-        <li><span class="learn-n">01</span><h4>Con IA, el trabajo de diseño pasa a ser dirigir y decidir.</h4><p>Las herramientas generativas construyeron el prototipo. Yo definí los requisitos, revisé cada resultado y decidí qué corregir y en qué orden.</p></li>
-        <li><span class="learn-n">02</span><h4>Aprobar no es verificar, y la interfaz tiene que decirlo.</h4><p>UXFlow AI separa qué es cada contenido (información aportada, hipótesis, recomendación o simulación) de su estado de revisión, para no presentar como evidencia lo que no se ha validado.</p></li>
-        <li><span class="learn-n">03</span><h4>Iterar no siempre significa rediseñar.</h4><p>Los cinco problemas prioritarios se corrigieron sin cambiar la dirección visual: con ajustes de navegación, terminología, estados, jerarquía de acciones y accesibilidad.</p></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="container grid blk" aria-labelledby="t-checks">
-    <div class="blk-side"><h3 id="t-checks">Comprobaciones técnicas.</h3><p>Comprobaciones automatizadas del código, ejecutadas en un entorno local tras la última iteración. No son pruebas de usabilidad ni métricas de impacto.</p></div>
-    <div class="blk-main">
-      <dl class="tally">
-        <div><dt class="num">175</dt><dd>comprobaciones de código en la suite general</dd></div>
-        <div><dt class="num">47</dt><dd>comprobaciones del flujo completo</dd></div>
-        <div><dt class="num">16</dt><dd>añadidas en la última iteración</dd></div>
-        <div><dt class="num">5</dt><dd>problemas prioritarios corregidos, según la evaluación local</dd></div>
-      </dl>
-    </div>
-  </div>
-
-  <div class="container grid blk scope" aria-labelledby="t-scope">
-    <div class="blk-side"><h3 id="t-scope">Alcance.</h3><p>Lo que el prototipo no es y lo que queda por hacer, dicho una sola vez.</p></div>
-    <div class="blk-main scope-cols">
-      <div><h4>Lo que el prototipo no es</h4>
-        <ul class="ruled">
-          <li>Sin backend ni conexión real con modelos de IA: la generación es simulada, con resultados precargados.</li>
-          <li>Todos los datos son ficticios.</li>
-          <li>Scope y Structure están representadas solo en parte, con un resumen de revisión.</li>
-          <li>Sin pruebas con participantes externos: no se han medido uso real, tiempos, comprensión ni satisfacción.</li>
-          <li>Sin métricas de adopción, eficiencia ni impacto comercial.</li>
-          <li>No se ha demostrado la conformidad completa con WCAG 2.2 AA.</li>
-          <li>La versión publicada en este portfolio solo se ha probado en Chrome de escritorio; no en Safari, Firefox ni dispositivos reales.</li>
-        </ul></div>
-      <div><h4>Trabajo futuro, todavía sin hacer</h4>
-        <ul class="ruled">
-          <li>Investigación con profesionales de UX y Product.</li>
-          <li>Pruebas de usabilidad con participantes reales.</li>
-          <li>Integración de IA y persistencia de proyectos.</li>
-          <li>Desarrollo completo de Scope y Structure.</li>
-          <li>Evaluación ampliada de accesibilidad.</li>
-        </ul></div>
-    </div>
-  </div>
-
-  <div class="close" aria-labelledby="t-close">
-    <div class="container grid">
-      <p class="close-s" id="t-close">La automatización propone.<br>Las decisiones siguen siendo de las personas.</p>
-      <dl class="close-dl">
-        <div><dt>Mi contribución</dt><dd>Sistema original del máster (proyecto individual, con apoyo de herramientas de IA), dirección del concepto, definición de requisitos y revisión de las decisiones de diseño.</dd></div>
-        <div><dt>Con apoyo de IA</dt><dd>ChatGPT en estrategia, arquitectura y definición de producto.</dd></div>
-      </dl>
-      <div class="close-actions">
-        <a class="btn" data-proto href="prototipo/">Abrir el prototipo</a>
-        <a class="link" data-back hidden>Volver a proyectos</a>
-      </div>
-    </div>
-  </div>
 </section>
+
+<section class="v-sec" id="origen" aria-labelledby="t-origen">
+  <div class="container"><div class="v-head"><p class="v-n num">06</p><h2 id="t-origen">De dónde viene: un sistema del máster.</h2><p class="v-lede">En el máster de UX/UI creé, de forma individual, un sistema de agentes de IA que genera los entregables de las primeras fases de un proyecto UX. Los parámetros se editaban a mano y la revisión quedaba fuera. UXFlow AI lo convierte en producto.</p></div></div>
+<div class="container"><figure class="plate v-wide"><button type="button" class="zoom" data-full="img/agents.webp" aria-label="Ampliar imagen: Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"><picture><source type="image/webp" srcset="img/agents-1200.webp 1200w, img/agents.webp 2000w" sizes="(max-width: 75rem) 100vw, 1200px"><img src="img/agents.jpg" srcset="img/agents-1200.jpg 1200w, img/agents.jpg 2000w" sizes="(max-width: 75rem) 100vw, 1200px" width="2000" height="828" loading="lazy" decoding="async" alt="Diagrama del sistema de agentes del máster: prompt y plantilla de cada fase, agente e informe HTML"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema de agentes del máster.</b> Documentación original.</figcaption></figure></div>
+</section>
+
+<section class="v-sec" id="papel" aria-labelledby="t-papel">
+  <div class="container"><div class="v-head"><p class="v-n num">07</p><h2 id="t-papel">Mi papel y lo que queda por hacer.</h2><p class="v-lede">Quién hizo qué y qué no demuestra este prototipo.</p></div></div>
+<div class="container"><dl class="rules three">
+      <div><dt>Lo que hice yo</dt><dd>El sistema original del máster. En UXFlow AI, la dirección del concepto, los requisitos, la revisión de cada decisión de diseño y qué corregir tras la evaluación.</dd></div>
+      <div><dt>Con asistencia de IA</dt><dd>Estrategia y arquitectura de producto, el maquetado del prototipo y la evaluación experta, siempre con mi revisión.</dd></div>
+      <div><dt>Comprobaciones</dt><dd>175 comprobaciones automatizadas del código, 47 del flujo completo y 16 añadidas en la última iteración, todas superadas. No son pruebas de usabilidad.</dd></div>
+      <div><dt>Sin IA real</dt><dd>No hay backend ni conexión con modelos: la generación usa resultados precargados.</dd></div>
+      <div><dt>Sin usuarios</dt><dd>No se han medido uso, tiempos ni comprensión. El siguiente paso son pruebas con profesionales de UX.</dd></div>
+      <div><dt>Alcance parcial</dt><dd>Strategy está completa; Scope y Structure, solo en parte. Probado solo en Chrome de escritorio.</dd></div>
+    </dl><p class="v-cta"><a class="btn" data-proto href="prototipo/">Abrir el prototipo</a></p></div>
+</section>
+
 </main>
 
 <footer class="foot">
