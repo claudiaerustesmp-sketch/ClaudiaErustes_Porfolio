@@ -1100,6 +1100,19 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 .viewer-stage img { margin: auto; border-radius: 8px; max-width: none; }
 .viewer-stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 </style>
+<style id="sig-caso-css">
+.sig-caso { margin: 0 auto; padding: 64px clamp(16px, 4vw, 64px); max-width: 1440px; box-sizing: border-box; color: inherit; font: inherit; }
+.sig-caso ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; border-top: 1px solid color-mix(in oklab, currentColor 35%, transparent); }
+.sig-caso li:last-child { text-align: right; }
+.sig-caso a { display: grid; gap: 4px; padding-top: 24px; color: inherit; text-decoration: none; }
+.sig-caso .sig-k { font-size: 0.875rem; opacity: 0.75; }
+.sig-caso .sig-t { font-size: clamp(1.375rem, 2vw + 0.75rem, 2.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color 160ms ease-out; }
+.sig-caso a:hover .sig-t { text-decoration-color: currentColor; }
+.sig-caso a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.sig-caso .sig-c { font-size: 0.875rem; opacity: 0.75; }
+@media (max-width: 40rem) { .sig-caso ul { grid-template-columns: minmax(0, 1fr); } .sig-caso li:last-child { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .sig-caso .sig-t { transition: none; } }
+</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -1224,6 +1237,8 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 </div>
 </div>
 </section>
+
+<nav class="sig-caso" aria-label="Otros proyectos"><ul><li><a href="etiqueta-horsesite.html"><span class="sig-k">Proyecto anterior</span><span class="sig-t">Horsesite</span><span class="sig-c">Experiencia profesional</span></a></li><li><a href="haerentia.html"><span class="sig-k">Siguiente proyecto</span><span class="sig-t">Haerentia</span><span class="sig-c">Marca y diseño visual</span></a></li></ul></nav>
 </main><dialog aria-label="Imagen ampliada" class="viewer">
 <div class="viewer-bar">
 <p class="viewer-cap"></p>
