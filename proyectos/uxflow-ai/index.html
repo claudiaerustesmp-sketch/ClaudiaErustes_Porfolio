@@ -369,6 +369,10 @@ button { font: inherit; color: inherit; }
 .tokens .val { font-family: var(--font-mono); font-size: var(--text-data); color: var(--color-ink); white-space: nowrap; }
 .sw { display: inline-grid; place-items: center; width: 64px; height: 36px; border-radius: 4px; background: var(--sw); box-shadow: inset 0 0 0 1px var(--color-rule-strong); font-family: var(--font-proto); font-weight: 600; font-size: 0.8125rem; color: var(--sw-ink, var(--proto-text)); }
 .sw.dashed { box-shadow: none; border: 1px dashed var(--proto-sim-edge); color: var(--proto-sim); }
+.tr-dec,.pb-dec{margin:var(--space-sm) 0 var(--space-md);max-width:34em}
+.pb .pb-dec{margin:0;align-self:start}
+.pb > details{grid-column:1 / -1}
+.doc + .doc{margin-top:0}
 .doc { border-top: var(--rule-hair) solid var(--color-ink); }
 .doc summary { display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; cursor: pointer; font-weight: 600; list-style: none; }
 .doc summary::-webkit-details-marker { display: none; }
@@ -686,11 +690,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <div class="container grid">
         <div class="tr-side">
           <h3 id="tr01"><span class="tr-n">01</span>Parámetros manuales → Crear proyecto</h3>
-          <dl class="tr-dl">
+          <p class="tr-dec">Convertir los parámetros en un asistente de tres pasos.</p>
+          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
             <div><dt>Antes</dt><dd>Los valores del proyecto se escribían a mano en el bloque PARÁMETROS DEL PROYECTO del prompt maestro.</dd></div>
             <div><dt>Decisión de producto</dt><dd>Convertir los parámetros en un asistente de tres pasos.</dd></div>
             <div><dt>En la interfaz</dt><dd>N_PERSONAS, N_JOURNEYS, N_EPICS y N_BRANDS pasan a ser configuración visible en el resumen.</dd></div>
-          </dl>
+          </dl></div></details>
         </div>
         <div class="tr-main"><div class="t1">
         <figure class="plate t1-o"><button type="button" class="zoom" data-full="img/o-params.webp" aria-label="Ampliar imagen: Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"><picture><source type="image/webp" srcset="img/o-params.webp"><img src="img/o-params.jpg" width="704" height="930" loading="lazy" decoding="async" alt="Bloque PARÁMETROS DEL PROYECTO del prompt maestro en el documento del máster"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Parámetros que se editaban a mano.</figcaption></figure>
@@ -704,11 +709,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <div class="container grid">
         <div class="tr-side">
           <h3 id="tr02"><span class="tr-n">02</span>Agentes encadenados → Workspace UX</h3>
-          <dl class="tr-dl">
+          <p class="tr-dec">Reunir las fases en un único espacio de trabajo.</p>
+          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
             <div><dt>Antes</dt><dd>Cada fase tenía su agente y su plantilla, y cada agente partía del informe anterior.</dd></div>
             <div><dt>Decisión de producto</dt><dd>Reunir las fases en un único espacio de trabajo.</dd></div>
             <div><dt>En la interfaz</dt><dd>Las cuatro fases muestran su estado y se desbloquean en orden.</dd></div>
-          </dl>
+          </dl></div></details>
         </div>
         <div class="tr-main"><div class="t2">
         <div class="t2-covers">
@@ -727,11 +733,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <div class="container grid">
         <div class="tr-side">
           <h3 id="tr03"><span class="tr-n">03</span>Revisión manual → Revisión IA y trazabilidad</h3>
-          <dl class="tr-dl">
+          <p class="tr-dec">Revisar resultado a resultado, dentro del producto y con su origen a la vista.</p>
+          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
             <div><dt>Antes</dt><dd>El documento maestro dejaba la revisión al equipo, fuera del sistema.</dd></div>
             <div><dt>Decisión de producto</dt><dd>Revisar resultado a resultado, dentro del producto y con su origen a la vista.</dd></div>
             <div><dt>En la interfaz</dt><dd>Revisión IA reúne la cola, la decisión humana y el panel de evidencias y trazabilidad.</dd></div>
-          </dl>
+          </dl></div></details>
         </div>
         <div class="tr-main"><div class="t3">
         <figure class="plate t3-o"><button type="button" class="zoom" data-full="img/o-maestro-revision.webp" aria-label="Ampliar imagen: Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"><picture><source type="image/webp" srcset="img/o-maestro-revision-1200.webp 1200w, img/o-maestro-revision.webp 1431w" sizes="(max-width: 60rem) 100vw, 560px"><img src="img/o-maestro-revision.jpg" srcset="img/o-maestro-revision-1200.jpg 1200w, img/o-maestro-revision.jpg 1431w" sizes="(max-width: 60rem) 100vw, 560px" width="1431" height="705" loading="lazy" decoding="async" alt="Párrafo del documento maestro: el equipo UX/UI documenta y jerarquiza las acciones realizadas con la IA o de forma manual"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Sistema original.</b> Documento maestro: la revisión quedaba en manos del equipo.</figcaption></figure>
@@ -744,11 +751,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <div class="container grid">
         <div class="tr-side">
           <h3 id="tr04"><span class="tr-n">04</span>Plantillas HTML → Entregables</h3>
-          <dl class="tr-dl">
+          <p class="tr-dec">Comprobar el informe antes de que salga del producto.</p>
+          <details class="doc"><summary>Antes, decisión e interfaz</summary><div class="doc-body"><dl class="tr-dl">
             <div><dt>Antes</dt><dd>El agente sustituía los marcadores de una plantilla HTML y devolvía el documento.</dd></div>
             <div><dt>Decisión de producto</dt><dd>Comprobar el informe antes de que salga del producto.</dd></div>
             <div><dt>En la interfaz</dt><dd>Entregables revisa la fase y exporta a PDF o HTML.</dd></div>
-          </dl>
+          </dl></div></details>
         </div>
         <div class="tr-main"><div class="t4">
         <div class="t4-docs">
@@ -760,10 +768,12 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       </div>
     </article>
 
-  <div class="container grid keep-change">
+  <div class="container"><details class="doc"><summary>Qué se mantiene y qué cambia</summary><div class="doc-body">
+  <div class="grid keep-change">
     <div class="kc"><h3>Se mantiene</h3><ul><li>Las fases de Garrett y su orden.</li><li>Los entregables de cada fase.</li><li>La distinción entre información aportada, hipótesis, recomendación y simulación.</li></ul></div>
     <div class="kc"><h3>Cambia</h3><ul><li>Los parámetros del prompt pasan a un asistente.</li><li>Las fases conviven en un Workspace con estados visibles.</li><li>La revisión se hace por resultado, con su origen a la vista.</li><li>Los informes se comprueban antes de exportar.</li></ul></div>
   </div>
+  </div></details></div>
 </section>
 
 <section class="ch" id="experiencia" aria-labelledby="t-exp">
@@ -932,7 +942,8 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     </div>
   </div>
 
-  <div class="container grid blk" aria-labelledby="t-comp">
+  <div class="container"><details class="doc"><summary>B · Componentes que explican el sistema</summary>
+  <div class="grid blk" aria-labelledby="t-comp">
     <div class="blk-side"><h3 id="t-comp"><span class="blk-k">B</span>Componentes que explican el sistema.</h3><p>Una selección capturada del prototipo: cómo se jerarquizan las acciones, cómo se lee el avance y dónde se consulta el origen.</p></div>
     <div class="blk-main comp">
       <figure class="plate comp-rail"><button type="button" class="zoom" data-full="img/ds-rail.webp" aria-label="Ampliar imagen: Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"><picture><source type="image/webp" srcset="img/ds-rail-1200.webp 1200w, img/ds-rail.webp 2000w" sizes="(max-width: 60rem) 100vw, 900px"><img src="img/ds-rail.jpg" srcset="img/ds-rail-1200.jpg 1200w, img/ds-rail.jpg 2000w" sizes="(max-width: 60rem) 100vw, 900px" width="2000" height="170" loading="lazy" decoding="async" alt="Indicador de fases: Strategy en revisión; Scope, Arquitectura de la información y Diseño de interacción bloqueadas"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>Indicador de fases.</b> Estado, avance y bloqueo de cada fase, con texto e icono de candado.</figcaption></figure>
@@ -951,6 +962,7 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     </div>
   </div>
 
+  </details></div>
   <div class="container grid blk" aria-labelledby="t-sem">
     <div class="blk-side"><h3 id="t-sem"><span class="blk-k">C</span>Dos lecturas independientes en cada resultado.</h3><p>Su clasificación, que no cambia al aprobarlo, y su estado de revisión, que depende de una persona.</p></div>
     <div class="blk-main">
@@ -998,7 +1010,8 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     </div>
   </div>
 
-  <div class="container grid blk" aria-labelledby="t-resp">
+  <div class="container"><details class="doc"><summary>D · El escritorio es la prioridad; a 320 px se conserva todo</summary>
+  <div class="grid blk" aria-labelledby="t-resp">
     <div class="blk-side"><h3 id="t-resp"><span class="blk-k">D</span>El escritorio es la prioridad; a 320 px se conserva todo.</h3>
       <dl class="rules stack">
         <div><dt>Navegación</dt><dd>De lateral a la parte superior.</dd></div>
@@ -1011,6 +1024,7 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
       <figure class="plate resp-m"><button type="button" class="zoom" data-full="img/ds-m-ws.webp" aria-label="Ampliar imagen: Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"><picture><source type="image/webp" srcset="img/ds-m-ws.webp"><img src="img/ds-m-ws.jpg" width="960" height="2079" loading="lazy" decoding="async" alt="Workspace UX a 320 px de ancho: navegación arriba y contenido en una columna"></picture><span class="zoom-hint" aria-hidden="true">Ampliar</span></button><figcaption><b>A 320 px.</b> Navegación arriba, una columna.</figcaption></figure>
     </div>
   </div>
+  </details></div>
 </section>
 
 <section class="ch" id="evaluacion" aria-labelledby="t-eval">
@@ -1033,48 +1047,53 @@ dialog.viewer::backdrop { background: var(--color-scrim); }
     <ol class="blk-main problems">
       <li class="pb">
         <h4 class="pb-h"><span class="pb-n">01</span>Diálogos sin gestión del foco</h4>
-        <dl class="pb-dl">
+        <p class="pb-dec">El foco entra al abrir, se queda dentro y vuelve a su origen. Escape cierra.</p>
+        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
           <div><dt>Qué se detectó</dt><dd>El foco no entraba en el diálogo y Tab salía al fondo.</dd></div>
           <div><dt>Riesgo potencial</dt><dd>Perder el contexto al navegar con teclado.</dd></div>
           <div class="human"><dt>Decisión</dt><dd>El foco entra al abrir, se queda dentro y vuelve a su origen. Escape cierra.</dd></div>
           <div><dt>Comprobación</dt><dd>Cinco diálogos en navegador local: el foco no sale y Escape cierra. <a href="#ba-c">Antes y después C</a></dd></div>
-        </dl>
+        </dl></div></details>
       </li>
       <li class="pb">
         <h4 class="pb-h"><span class="pb-n">02</span>Navegación con entradas sin destino</h4>
-        <dl class="pb-dl">
+        <p class="pb-dec">Se retiran las entradas sin diseñar. Solo se marca como activa la vista real.</p>
+        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
           <div><dt>Qué se detectó</dt><dd>«Proyectos» y «Actividad» no llevaban a ninguna pantalla.</dd></div>
           <div><dt>Riesgo potencial</dt><dd>No saber dónde se está.</dd></div>
           <div class="human"><dt>Decisión</dt><dd>Se retiran las entradas sin diseñar. Solo se marca como activa la vista real.</dd></div>
           <div><dt>Comprobación</dt><dd>Pruebas de código: tres entradas y estado activo correcto. <a href="#ba-a">Antes y después A</a></dd></div>
-        </dl>
+        </dl></div></details>
       </li>
       <li class="pb">
         <h4 class="pb-h"><span class="pb-n">03</span>Términos y contadores inconsistentes</h4>
-        <dl class="pb-dl">
+        <p class="pb-dec">Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</p>
+        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
           <div><dt>Qué se detectó</dt><dd>Dos cifras de pendientes sin explicar su diferencia.</dd></div>
           <div><dt>Riesgo potencial</dt><dd>Desconfiar de los datos.</dd></div>
           <div class="human"><dt>Decisión</dt><dd>Un glosario único y una sola regla de cálculo, con cada cifra rotulada.</dd></div>
           <div><dt>Comprobación</dt><dd>Las cifras cuadran entre pantallas: 56 = 45 + 11. <a href="#ba-b">Antes y después B</a></dd></div>
-        </dl>
+        </dl></div></details>
       </li>
       <li class="pb">
         <h4 class="pb-h"><span class="pb-n">04</span>Sin acción principal tras generar</h4>
-        <dl class="pb-dl">
+        <p class="pb-dec">La acción principal es siempre el siguiente paso del recorrido.</p>
+        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
           <div><dt>Qué se detectó</dt><dd>El botón principal quedaba deshabilitado.</dd></div>
           <div><dt>Riesgo potencial</dt><dd>No saber cómo continuar.</dd></div>
           <div class="human"><dt>Decisión</dt><dd>La acción principal es siempre el siguiente paso del recorrido.</dd></div>
           <div><dt>Comprobación</dt><dd>Recorrido completo probado en código, de generar a exportar. <a href="#ba-a">Antes y después A</a></dd></div>
-        </dl>
+        </dl></div></details>
       </li>
       <li class="pb">
         <h4 class="pb-h"><span class="pb-n">05</span>Contraste y reajuste</h4>
-        <dl class="pb-dl">
+        <p class="pb-dec">Textos y bordes más oscuros; columnas apiladas en pantallas estrechas.</p>
+        <details class="doc"><summary>Qué se detectó, riesgo y comprobación</summary><div class="doc-body"><dl class="pb-dl">
           <div><dt>Qué se detectó</dt><dd>Campos poco contrastados y desbordamiento a 320 px.</dd></div>
           <div><dt>Riesgo potencial</dt><dd>Contenido difícil de percibir o de alcanzar.</dd></div>
           <div class="human"><dt>Decisión</dt><dd>Textos y bordes más oscuros; columnas apiladas en pantallas estrechas.</dd></div>
           <div><dt>Comprobación</dt><dd>Mediciones en navegador local: contraste suficiente y sin desbordamiento. <a href="#ba-c">Antes y después C</a></dd></div>
-        </dl>
+        </dl></div></details>
       </li>
     </ol>
   </div>
