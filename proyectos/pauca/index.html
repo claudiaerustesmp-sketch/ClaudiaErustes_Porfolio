@@ -220,6 +220,7 @@ figcaption em{display:block;font:400 15px/24px var(--fe);font-style:normal;margi
 .opt input:checked::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--de)}
 .opt:has(input:checked){background:var(--so);border-color:var(--de)}
 .opt:has(input:focus-visible){outline:2px solid var(--de);outline-offset:3px}
+.ds-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}.ds-par img{width:100%;height:auto;display:block}.ds-fig{margin-top:40px}.ds-k{margin-bottom:16px;color:var(--mut)}.ds-paneles{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.ds-paneles figure{margin:0;flex:0 1 320px;min-width:0}.ds-paneles img{width:100%;height:auto;display:block;border-radius:12px}@media (max-width:760px){.ds-par{grid-template-columns:minmax(0,1fr)}}
 .hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}.hb{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid var(--in);color:var(--in);font:500 16px/24px var(--fd);text-decoration:none;transition:background-color .15s ease,color .15s ease}.hb:hover{background:var(--in);color:var(--pa)}.hb.pri{background:var(--de);border-color:var(--de);color:var(--pa)}.hb.pri:hover{background:var(--in);border-color:var(--in)}.part .hb{border-color:var(--pa);color:var(--pa)}.part .hb:hover{background:var(--pa);color:var(--de)}.hb:focus-visible{outline:2px solid var(--de);outline-offset:3px}
 .part .hb:focus-visible{outline:2px solid var(--pa);outline-offset:3px}
 .acts{margin-top:auto;padding-top:16px;display:flex;gap:12px;align-items:center}
@@ -553,8 +554,19 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
         <h2>Del Brand Book a la interfaz.</h2>
         <p>Traduje la identidad a un sistema pequeño y completo para este alcance: 5 colores, 9 espacios y 4 radios como variables, 15 estilos de texto y 9 componentes con sus variantes. El aura, que en la marca es protagonista, en la interfaz se queda arriba y en segundo plano: el contenido manda.</p>
       </div>
-      <figure class="c-full"><button class="zoom fade" data-cap="FIG. 13 — Fundamentos del design system."><img src="img/ds-fundamentos.webp" width="1600" height="2102" loading="lazy" alt="Página de fundamentos del design system con la paleta, los quince estilos de texto, la escala de espaciado y los radios."></button>
-        <figcaption><span class="mono">Fig. 13 — Fundamentos: color, tipografía, espaciado y radios</span></figcaption></figure>
+      <div class="c-full ds-par">
+        <figure><button class="zoom fade" data-cap="FIG. 13 — Fundamentos: color, tipografía, espaciado y radios."><img src="img/ds-fundamentos-2x.webp" width="2000" height="2628" loading="lazy" alt="Lámina de fundamentos del design system en Figma: cinco colores con su uso, quince estilos de texto en Poppins, Bricolage Grotesque e IBM Plex Mono, escala de espaciado de 8 a 80 y cuatro radios."></button>
+          <figcaption><span class="mono">Fig. 13 — Fundamentos</span><em>Color, tipografía, espaciado y radios, cada uno con su uso.</em></figcaption></figure>
+        <figure><button class="zoom fade" data-cap="FIG. 14 — Componentes y reglas de uso."><img src="img/ds-componentes.webp" width="2000" height="2615" loading="lazy" alt="Lámina de componentes en Figma: cabecera, barra inferior con sus tres estados, botón primario, secundario y enlace, opción sin seleccionar y seleccionada, paso de rutina, píldoras de certeza y bloque pendiente de fuente, seguidos de seis reglas de uso."></button>
+          <figcaption><span class="mono">Fig. 14 — Componentes y reglas</span><em>Cada componente dice cuándo se usa; seis reglas fijan lo que no se puede hacer.</em></figcaption></figure>
+      </div>
+      <div class="c-full ds-fig">
+        <p class="mono ds-k">Construido en Figma, no solo dibujado</p>
+        <div class="ds-paneles">
+          <figure><img src="img/fig-variables.webp" width="700" height="450" loading="lazy" alt="Panel de variables de Figma con las colecciones PAUCA · Color (6), PAUCA · Espaciado (9) y PAUCA · Radio (4)."><figcaption><span class="mono">Variables</span><em>Tres colecciones: color, espaciado y radio.</em></figcaption></figure>
+          <figure><img src="img/fig-paso.webp" width="606" height="450" loading="lazy" alt="Panel de propiedades del componente WF/Paso de rutina con tres propiedades de texto: Número, Producto y Motivo."><figcaption><span class="mono">Propiedades de componente</span><em>El paso de rutina, ya en wireframe, con número, producto y motivo como propiedades.</em></figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 

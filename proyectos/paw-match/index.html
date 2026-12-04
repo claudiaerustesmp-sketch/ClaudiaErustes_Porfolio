@@ -213,6 +213,7 @@ h3.sub{font-size:22px;margin:clamp(48px,6vw,72px) 0 16px}
 .puntos li{background:var(--blanco);border:1px solid var(--borde);border-radius:16px;padding:20px 22px;font-size:16px;line-height:1.6;color:var(--sec)}
 .puntos b{display:block;font-family:var(--ft);font-weight:500;font-size:18px;color:var(--tinta);margin-bottom:4px}
 .puntos li.pend{background:var(--arena);border-style:dashed;border-color:var(--borde-fuerte)}
+.ds-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}.ds-largo{margin:0}.ds-largo img{max-height:900px;width:100%;object-fit:cover;object-position:top}.ds-paneles{display:grid;gap:24px}.ds-paneles figure{margin:0}.ds-paneles img{width:100%;height:auto;display:block;border-radius:12px}@media (max-width:900px){.ds-fila{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.puntos{grid-template-columns:1fr}}
 
 /* Cierre */
@@ -609,10 +610,10 @@ h3.sub{font-size:22px;margin:clamp(48px,6vw,72px) 0 16px}
     </div>
     <figure class="lamina revela" style="margin-top:16px"><img src="img/tipo-opciones.webp" alt="Comparación de cuatro parejas tipográficas aplicadas a la misma tarjeta: Fraunces e Inter, Rubik y Nunito, Nunito sola, y Fredoka e Inter." width="3380" height="1080" loading="lazy" decoding="async"><figcaption>Las cuatro parejas que comparé con el mismo contenido. Elegí Rubik para títulos y Nunito para texto.</figcaption></figure>
 
-    <h3 class="sub revela">Sistema e iconos</h3>
+    <h3 class="sub revela">Sistema en Figma</h3>
     <div class="dos revela">
       <div class="texto">
-        <p>Colores, espaciados (escala de 4 px) y radios son variables de Figma, y la tipografía son ocho estilos. Botones, enlaces, campos, avisos, etiquetas y tarjetas son componentes, con estados normal, pulsado y foco.</p>
+        <p>Colores, espaciados (escala de 4 px) y radios son 32 variables de la colección «PAW MATCH · Visual v1», y la tipografía son ocho estilos. Botones, enlaces, etiquetas, bloques informativos, barras de acción y la tarjeta de perro son componentes con variantes. Una segunda colección, «Estado del prototipo», con 20 variables, recuerda lo que guardas, el borrador y el envío. Los estados de foco y pulsado están pendientes de revisar.</p>
       </div>
       <div class="texto">
         <p>Todos los iconos son de <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, una biblioteca pública con licencia ISC, con trazo de 2 px. En la interfaz no se usan caracteres como iconos.</p>
@@ -621,6 +622,15 @@ h3.sub{font-size:22px;margin:clamp(48px,6vw,72px) 0 16px}
         </div>
       </div>
     </div>
+    <figure class="lamina revela" style="margin-top:16px"><img src="img/ds-componentes.webp" alt="Componentes de PAW MATCH en Figma: botón principal y secundario, enlaces, cuatro etiquetas, cinco tipos de bloque informativo (requisito, desconocido, información, aviso y error), rasgo, bloque de revisión, tres barras de acción y la tarjeta de Lira." width="2000" height="1281" loading="lazy" decoding="async"><figcaption>Componentes y variantes, tal como están en el archivo de Figma.</figcaption></figure>
+    <div class="ds-fila revela">
+      <figure class="lamina ds-largo"><img src="img/ds-sistema.webp" alt="Lámina «Sistema visual mínimo» en Figma: color con la función de cada tono, tabla de contrastes medidos, escala tipográfica de ocho estilos, espaciado de 4 a 40, radios y los tipos de información distinguidos por forma, texto y color." width="2000" height="4248" loading="lazy" decoding="async"><figcaption>La lámina del sistema: cada color con su función y sus contrastes medidos.</figcaption></figure>
+      <div class="ds-paneles">
+        <figure><img src="img/fig-variables.webp" alt="Panel de colecciones de variables en Figma: PAW MATCH · Estado del prototipo, 20 variables, y PAW MATCH · Visual v1, 32 variables." width="700" height="176" loading="lazy" decoding="async"><figcaption>Dos colecciones de variables: el sistema visual y el estado del prototipo.</figcaption></figure>
+        <figure><img src="img/fig-bloque.webp" alt="Panel del componente Bloque en Figma con la propiedad de variante Tipo (Requisito, Desconocido…) y las propiedades de texto Título y Texto." width="606" height="572" loading="lazy" decoding="async"><figcaption>El componente Bloque: una propiedad de variante para el tipo y dos de texto.</figcaption></figure>
+      </div>
+    </div>
+
   </div>
 </section>
 
