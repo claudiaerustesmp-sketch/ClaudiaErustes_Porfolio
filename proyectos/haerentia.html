@@ -1074,6 +1074,14 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 .viewer-stage { height: calc(100dvh - 68px); overflow: auto; display: flex; padding: 16px; }
 .viewer-stage img { margin: auto; border-radius: 8px; max-width: none; }
 .viewer-stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.manual, .bloque__cuerpo > .manual { margin-top: 2rem; max-width: none; }
+.manual__lectura { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.manual__lectura li { border-top: 1px solid currentColor; padding-top: 0.75rem; }
+.manual__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.manual__pag { margin: 0; min-width: 0; }
+.manual__pag img { display: block; width: 100%; height: auto; }
+.manual__pag figcaption { margin-top: 0.5rem; }
+@media (max-width: 48rem) { .manual__lectura, .manual__rejilla { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <style id="sig-caso-css">
 .sig-caso { margin: 0 auto; padding: 64px clamp(16px, 4vw, 64px); max-width: 1440px; box-sizing: border-box; color: inherit; font: inherit; }
@@ -1249,6 +1257,16 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 </div>
 <figcaption>Dobles páginas del manual, mejor en maqueta impresa que en plano.</figcaption>
 </figure>
+<div class="manual">
+<ol class="manual__lectura">
+<li><b>Materiales.</b> Cada tipo de cuenta, dibujado y con su cantidad, junto al cierre, el hilo y las anillas.</li>
+<li><b>Enlaces.</b> Una leyenda de cómo pasa el hilo por cada cuenta, con un color para cada extremo.</li>
+<li><b>Montaje.</b> La pieza dividida en tramos (A, B, C, D) y cada tramo en pasos numerados que se repiten hasta el cierre.</li>
+</ol>
+<div class="manual__rejilla">
+<figure class="manual__pag"><button aria-label="Ampliar imagen: Portada del Manual de la Artesana y página de presentación" class="zoom" data-full="../imagenes/haerentia-manual-portada.jpg" type="button"><img alt="Portada del Manual de la Artesana y página de presentación" decoding="async" height="1242" loading="lazy" src="../imagenes/haerentia-manual-portada.webp" width="1920"/></button><figcaption>Portada y presentación: el único texto del manual.</figcaption></figure><figure class="manual__pag"><button aria-label="Ampliar imagen: Doble página de la pulsera Catalina: materiales con cantidades, leyenda de enlaces y esquema de montaje por tramos y pasos" class="zoom" data-full="../imagenes/haerentia-manual-catalina.jpg" type="button"><img alt="Doble página de la pulsera Catalina: materiales con cantidades, leyenda de enlaces y esquema de montaje por tramos y pasos" decoding="async" height="1242" loading="lazy" src="../imagenes/haerentia-manual-catalina.webp" width="1920"/></button><figcaption>Catalina: materiales y enlaces a la izquierda; montaje por tramos a la derecha.</figcaption></figure><figure class="manual__pag"><button aria-label="Ampliar imagen: Doble página de la pulsera Alice con sus materiales, enlaces y esquema de montaje" class="zoom" data-full="../imagenes/haerentia-manual-alice.jpg" type="button"><img alt="Doble página de la pulsera Alice con sus materiales, enlaces y esquema de montaje" decoding="async" height="1242" loading="lazy" src="../imagenes/haerentia-manual-alice.webp" width="1920"/></button><figcaption>Alice: el mismo sistema con otra combinación de cuentas.</figcaption></figure><figure class="manual__pag"><button aria-label="Ampliar imagen: Doble página de la pulsera Vivian con sus materiales, enlaces y esquema de montaje" class="zoom" data-full="../imagenes/haerentia-manual-vivian.jpg" type="button"><img alt="Doble página de la pulsera Vivian con sus materiales, enlaces y esquema de montaje" decoding="async" height="1242" loading="lazy" src="../imagenes/haerentia-manual-vivian.webp" width="1920"/></button><figcaption>Vivian: menos tramos, la misma forma de leerla.</figcaption></figure>
+</div>
+</div>
 </div>
 </div></section>
 <section aria-labelledby="t-06" class="sec revela white" id="s06"><div class="wrap">
