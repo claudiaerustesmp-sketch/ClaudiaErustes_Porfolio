@@ -175,6 +175,17 @@ p { margin: 0; }
 @media (max-width: 52rem) { .marca { grid-template-columns: minmax(0, 1fr); } .tira { grid-auto-columns: 7.5rem; } }
 
 /* Mi papel */
+.secuencia { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
+.sec-etapa { flex: 1 1 10rem; padding: 0.75rem 1rem 0.75rem 0; }
+.sec-etapa + .sec-etapa { padding-left: 1rem; border-left: 1px solid var(--linea); }
+.sec-k { font-size: 0.8125rem; color: var(--tinta-2); margin: 0 0 0.4rem; }
+.sec-etapa ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; font-size: 0.9375rem; }
+.sec-n { color: var(--tinta-2); font-size: 0.8125rem; }
+.papel.proceso { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.papel.proceso .sec-k { display: block; margin-bottom: 0.25rem; }
+.papel-nota { margin-top: 1.5rem; max-width: 46rem; color: var(--tinta-2); font-size: 0.9375rem; }
+@media (max-width: 56rem) { .papel.proceso { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .papel.proceso { grid-template-columns: minmax(0, 1fr); } .sec-etapa + .sec-etapa { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); } }
 .papel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: p; }
 .papel li { border-top: 2px solid var(--tinta); padding-top: 0.9rem; }
 .papel h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.2; }
@@ -367,6 +378,7 @@ p { margin: 0; }
 
       <div class="grupo">
         <h3 class="grupo__titulo">International Cosmetic B2B <span>14 correos</span></h3>
+        <ol class="secuencia" aria-label="Secuencia de flujos, por momento del recorrido"><li class="sec-etapa"><p class="sec-k">Se da de alta</p><ul><li><span class="codigo">REG</span> Registro profesional <span class="sec-n">2 correos</span></li><li><span class="codigo">W</span> Bienvenida <span class="sec-n">3 correos</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Mira sin comprar</p><ul><li><span class="codigo">BA</span> Navegación abandonada <span class="sec-n">1 correo</span></li><li><span class="codigo">BIS</span> De nuevo en stock <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Ha comprado</p><ul><li><span class="codigo">TB</span> Transferencia bancaria <span class="sec-n">1 correo</span></li><li><span class="codigo">PP</span> Post-compra <span class="sec-n">3 correos</span></li><li><span class="codigo">VIP</span> Clientes VIP <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Deja de venir</p><ul><li><span class="codigo">WB</span> Win-back <span class="sec-n">2 correos</span></li></ul></li></ol>
         <ul class="galeria">
 <li class="correo">
   <button type="button" class="correo__abrir" data-full="img/ic-b2b-16-registro-b2b-reg1-b2b.webp" data-alto="2474" data-desc="International Cosmetic B2B, Registro profesional REG1: «Bienvenido a International Cosmetic profesional»">
@@ -473,6 +485,7 @@ p { margin: 0; }
 
       <div class="grupo">
         <h3 class="grupo__titulo">International Cosmetic B2C <span>12 correos</span></h3>
+        <ol class="secuencia" aria-label="Secuencia de flujos, por momento del recorrido"><li class="sec-etapa"><p class="sec-k">Mira sin comprar</p><ul><li><span class="codigo">BA</span> Navegación abandonada <span class="sec-n">2 correos</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Deja la compra a medias</p><ul><li><span class="codigo">CO</span> Checkout abandonado <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Mira sin comprar</p><ul><li><span class="codigo">LS</span> Pocas unidades <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Ha comprado</p><ul><li><span class="codigo">VIP</span> Clientes VIP <span class="sec-n">4 correos</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Deja de venir</p><ul><li><span class="codigo">WB</span> Win-back <span class="sec-n">2 correos</span></li><li><span class="codigo">RE</span> Re-engagement <span class="sec-n">2 correos</span></li></ul></li></ol>
         <ul class="galeria">
 <li class="correo">
   <button type="button" class="correo__abrir" data-full="img/ic-b2c-ba1.webp" data-alto="2577" data-desc="International Cosmetic B2C, Navegación abandonada BA1: «¿Le echamos otro vistazo?»">
@@ -563,6 +576,7 @@ p { margin: 0; }
 
       <div class="grupo">
         <h3 class="grupo__titulo">Tribujito <span>Juguetes infantiles. 11 correos</span></h3>
+        <ol class="secuencia" aria-label="Secuencia de flujos, por momento del recorrido"><li class="sec-etapa"><p class="sec-k">Deja la compra a medias</p><ul><li><span class="codigo">AC</span> Carrito <span class="sec-n">2 correos</span></li><li><span class="codigo">CO</span> Checkout <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Mira sin comprar</p><ul><li><span class="codigo">PD</span> Bajada de precio <span class="sec-n">1 correo</span></li><li><span class="codigo">BIS</span> De nuevo en stock <span class="sec-n">1 correo</span></li><li><span class="codigo">LS</span> Pocas unidades <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Ha comprado</p><ul><li><span class="codigo">PP</span> Post-compra <span class="sec-n">1 correo</span></li></ul></li><li class="sec-etapa"><p class="sec-k">Deja de venir</p><ul><li><span class="codigo">WB</span> Win-back <span class="sec-n">2 correos</span></li><li><span class="codigo">RE</span> Re-engagement <span class="sec-n">2 correos</span></li></ul></li></ol>
         <ul class="galeria">
 <li class="correo">
   <button type="button" class="correo__abrir" data-full="img/tri-ac1-recordatorio-carrito.webp" data-alto="3357" data-desc="Tribujito, Carrito AC1: «Se han quedado esperándote»">
@@ -1340,14 +1354,16 @@ p { margin: 0; }
   <section class="seccion" id="mi-papel" aria-labelledby="t-papel">
     <div class="envoltura">
       <div class="seccion__cabeza">
-        <h2 id="t-papel">Qué hago yo.</h2>
+        <h2 id="t-papel">Qué hice yo.</h2>
       </div>
-      <ul class="papel">
-        <li><h3>El catálogo</h3><p>Los flujos posibles, cada uno con su código y su momento del recorrido.</p></li>
-        <li><h3>Los flujos de cada marca</h3><p>Cuáles necesita, cuántos correos lleva cada uno y qué cuenta cada correo.</p></li>
-        <li><h3>Las campañas</h3><p>El envío de cada semana: el orden de los bloques y la pieza, entregada troceada con sus zonas clicables.</p></li>
-        <li><h3>El diseño</h3><p>El sistema de cada marca y cada correo, pensado primero para móvil.</p></li>
-      </ul>
+      <ol class="papel proceso">
+        <li><span class="sec-k">01</span><h3>Los flujos de cada marca</h3><p>Del catálogo, cuáles necesitaba cada marca y cuántos correos llevaba cada flujo.</p></li>
+        <li><span class="sec-k">02</span><h3>El contenido de cada correo</h3><p>Qué contaba cada correo y en qué orden iban sus bloques, que aprobaba el cliente.</p></li>
+        <li><span class="sec-k">03</span><h3>El sistema de la marca</h3><p>El sistema visual de cada cliente, aplicado envío a envío.</p></li>
+        <li><span class="sec-k">04</span><h3>El diseño</h3><p>Cada correo y cada campaña semanal, pensados primero para móvil.</p></li>
+        <li><span class="sec-k">05</span><h3>La entrega para montaje</h3><p>La pieza troceada en bloques, con sus zonas clicables.</p></li>
+      </ol>
+      <p class="papel-nota">El montaje en Klaviyo, los disparadores, los tiempos de espera y la segmentación los hacía otra persona. No tengo acceso a los resultados de los envíos, así que el caso muestra el diseño, no su rendimiento.</p>
     </div>
   </section>
 
