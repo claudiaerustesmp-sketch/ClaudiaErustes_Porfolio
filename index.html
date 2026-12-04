@@ -301,6 +301,7 @@ a { color: inherit; }
 .portada__muestras img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--papel-hond); }
 .portada__muestras span { display: block; margin-top: 0.5rem; font-size: var(--t-xs); font-weight: 500; }
 .portada__muestras a:hover span { color: var(--acento); }
+.portada__muestras .portada__disciplina { display: block; margin-top: 0.125rem; font-size: var(--t-xs); color: var(--gris); }
 @media (max-width: 30rem) {
   .barra { flex-wrap: wrap; row-gap: 0.375rem; }
   .barra__menu { width: 100%; justify-content: space-between; }
@@ -738,10 +739,10 @@ a:active { opacity: 0.72; }
     </div>
 
     <ul class="portada__muestras rejilla" aria-label="Proyectos destacados">
-      <li><a href="proyectos/pauca/index.html"><img src="imagenes/pauca-portada.jpg" alt="" width="1600" height="900"><span>PAUCA</span></a></li>
-      <li><a href="proyectos/paw-match/index.html"><img src="imagenes/paw-match-portada.jpg" alt="" width="1600" height="900"><span>PAW MATCH</span></a></li>
-      <li><a href="proyectos/uxflow-ai/index.html"><img src="imagenes/uxflow-portada.jpg" alt="" width="1600" height="900"><span>UXFlow AI</span></a></li>
-      <li><a href="proyectos/madrid-habitada/index.html"><img src="imagenes/madrid-habitada-portada.jpg" alt="" width="1600" height="901"><span>Madrid Habitada</span></a></li>
+      <li><a href="proyectos/pauca/index.html"><img src="imagenes/pauca-portada.jpg" alt="" width="1600" height="900"><span>PAUCA</span><small class="portada__disciplina">Ecommerce y marca</small></a></li>
+      <li><a href="proyectos/paw-match/index.html"><img src="imagenes/paw-match-portada.jpg" alt="" width="1600" height="900"><span>PAW MATCH</span><small class="portada__disciplina">Interfaz móvil</small></a></li>
+      <li><a href="proyectos/uxflow-ai/index.html"><img src="imagenes/uxflow-portada.jpg" alt="" width="1600" height="900"><span>UXFlow AI</span><small class="portada__disciplina">Producto con IA</small></a></li>
+      <li><a href="proyectos/madrid-habitada/index.html"><img src="imagenes/madrid-habitada-portada.jpg" alt="" width="1600" height="901"><span>Madrid Habitada</span><small class="portada__disciplina">Investigación y app</small></a></li>
     </ul>
   </section>
 
