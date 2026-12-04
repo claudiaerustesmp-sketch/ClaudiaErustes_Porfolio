@@ -55,6 +55,20 @@
 @media (max-width: 40rem) { .sig-caso ul { grid-template-columns: minmax(0, 1fr); } .sig-caso li:last-child { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .sig-caso .sig-t { transition: none; } }
 </style>
+<style>
+.cadenas { margin-block: var(--space-3xl); }
+.cadenas__t { font-size: var(--text-xl, 1.5rem); margin-bottom: var(--space-lg); }
+.cadenas__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
+.cadena { display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+.cadena img { width: 100%; max-width: 260px; height: auto; aspect-ratio: 560 / 1148; object-fit: contain; border-radius: 16px; }
+.cadena dl, .evidencia { margin: 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); line-height: 1.5; }
+.cadena dl div, .evidencia div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-xs); padding-top: var(--space-xs); border-top: 1px solid var(--color-rule); }
+.cadena dt, .evidencia dt { color: var(--color-muted); }
+.cadena dd, .evidencia dd { margin: 0; }
+.cadena__nota { font-size: var(--text-sm); color: var(--color-accent); margin: 0; }
+.evidencia { margin-top: var(--space-2xl); max-width: 48rem; }
+@media (max-width: 48rem) { .cadenas__lista { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -171,6 +185,24 @@
               <tr><th scope="row">La tecnología debe acompañar sin dirigir</th><td>Guardados privados y una recomendación semanal como máximo</td></tr>
             </tbody>
           </table>
+        </div>
+
+<div class="cadenas">
+          <h3 class="cadenas__t">Tres decisiones, de la investigación a la pantalla</h3>
+          <ol class="cadenas__lista">
+<li class="cadena"><img src="img/app-inicio.webp" alt="Pantalla de inicio: saludo al barrio de Carabanchel, resumen del barrio hoy y un lugar cercano" loading="lazy" decoding="async" width="560" height="1148">
+<dl><div><dt>Hallazgo</dt><dd>El barrio organiza la vida cotidiana.</dd></div><div><dt>Necesidad</dt><dd>Empezar por lo que está cerca, no por lo más visto.</dd></div><div><dt>Decisión</dt><dd>Mi barrio como sección propia y un inicio centrado en tu barrio.</dd></div><div><dt>Pantalla</dt><dd>Inicio: el barrio hoy y un lugar cercano.</dd></div></dl></li>
+<li class="cadena"><img src="img/app-explorar.webp" alt="Pantalla Explorar: filtros por intención y lugares afines con la razón por la que encajan" loading="lazy" decoding="async" width="560" height="1148">
+<dl><div><dt>Hallazgo</dt><dd>Las categorías comerciales no describen la vida diaria.</dd></div><div><dt>Necesidad</dt><dd>Buscar por cómo quieres pasar el rato, no por tipo de negocio.</dd></div><div><dt>Decisión</dt><dd>Filtros por intención: tranquilo, cotidiano, para ir andando.</dd></div><div><dt>Pantalla</dt><dd>Explorar.</dd></div></dl><p class="cadena__nota">Es la decisión más arriesgada. La prueba A/B que la comprobaría está diseñada, pero pendiente de ejecutar.</p></li>
+<li class="cadena"><img src="img/app-ficha.webp" alt="Ficha de Café Athenea con por qué encaja contigo y su papel en el barrio" loading="lazy" decoding="async" width="560" height="1148">
+<dl><div><dt>Hallazgo</dt><dd>Un lugar sin contexto es solo un resultado.</dd></div><div><dt>Necesidad</dt><dd>Saber por qué un sitio encaja contigo antes de ir.</dd></div><div><dt>Decisión</dt><dd>Fichas que explican por qué encaja y su papel en el barrio.</dd></div><div><dt>Pantalla</dt><dd>Ficha de lugar.</dd></div></dl></li>
+          </ol>
+          <dl class="evidencia">
+            <div><dt>Hecho</dt><dd>Investigación documental y tres perfiles construidos a partir de las fuentes, sin entrevistas.</dd></div>
+            <div><dt>Hipótesis</dt><dd>Organizar Explorar por intención mejora la comprensión.</dd></div>
+            <div><dt>Pendiente</dt><dd>La prueba A/B y cualquier validación con personas.</dd></div>
+            <div><dt>Planteado</dt><dd>Métricas de la prueba y el indicador RCS. Todavía no hay resultados.</dd></div>
+          </dl>
         </div>
 
         <div class="experimento" id="validacion">
