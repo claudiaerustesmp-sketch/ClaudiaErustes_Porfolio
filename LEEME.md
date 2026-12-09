@@ -19,6 +19,7 @@ proyectos/merchandising-ue.html  Propuesta de merchandising para la Universidad 
 proyectos/uxflow-ai/           Caso de UXFlow AI, con su propio diseño (index.html, img/, fonts/ y design.md)
 proyectos/pauca/               Caso de PAUCA, con el diseño de la marca (index.html, img/, favicon e imagen para compartir)
 proyectos/paw-match/           Caso de PAW MATCH, con el diseño de la app (index.html, img/, logo, favicon e imagen para compartir)
+proyectos/danza-triana/        Caso de la Escuela de Danza Triana, con la maquetación común en grises (index.html, img/ e imagen para compartir)
 imagenes/                      Las imágenes del inicio y de los demás casos
 imagenes/originales/           Retratos que ya no usa la web, por si hacen falta
 documentos/                    Los PDF que se enlazan desde los casos
@@ -251,3 +252,13 @@ Van recortadas a 4:3. Cuando las tengas, sustituye en `index.html` cada
   `width` y `height` de las que ya hay.
 - El contenido se muestra aunque falle el JavaScript: la animación de entrada solo se
   aplica si el navegador lo ejecuta.
+
+## Escuela de Danza Triana
+
+`proyectos/danza-triana/` sigue la maquetación común de los casos, pero ya con
+los grises del inicio en lugar de los azules. Las capturas de `img/` salen del
+prototipo (`danza-triana-propuesta` en GitHub) a doble resolución: escritorio a
+1800 px de ancho y móvil a 780 × 1688.
+
+**No publicar sin el permiso de la escuela.** Es una propuesta que la escuela
+aún no ha visto, y algunas fotos pueden mostrar alumnado menor de edad.
