@@ -29,15 +29,15 @@
 <style>
 :root {
   --papel:      #FAFAFA;
-  --papel-hond: #EDF1F7;
-  --tinta:      #101C2B;
-  --gris:       #586A80;
-  --gris-claro: #5E6F88;
-  --linea:      #D6DEE9;
-  --acento:     #163E6F;
-  --acento-luz: #B4C7E6;
-  --tinta-rotulo: #93A3B8;
-  --rayado: rgba(88, 106, 128, 0.07);
+  --papel-hond: #EFEFEF;
+  --tinta:      #161616;
+  --gris:       #5A5A5A;
+  --gris-claro: #616161;
+  --linea:      #DEDEDE;
+  --acento:     #2A2A2A;
+  --acento-luz: #CFCFCF;
+  --tinta-rotulo: #9C9C9C;
+  --rayado: rgba(0, 0, 0, 0.05);
 
   --display: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --texto:   "Instrument Sans", system-ui, -apple-system, sans-serif;
@@ -549,6 +549,10 @@ a.otro__marco { display: block; }
 /* ---------- Contacto ---------- */
 
 .contacto {
+  /* La banda llega a los bordes de la pantalla aunque el contenido siga
+     dentro del ancho máximo. */
+  box-shadow: 0 0 0 100vmax var(--tinta);
+  clip-path: inset(0 -100vmax);
   background: var(--tinta);
   color: var(--papel);
   padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
@@ -1084,7 +1088,7 @@ a:active { opacity: 0.72; }
     </div>
   </section>
 
-</main>
+
 
 <!-- ============ CONTACTO ============ -->
 <section class="contacto marco" id="contacto">
@@ -1111,6 +1115,7 @@ a:active { opacity: 0.72; }
     </div>
   </div>
 </section>
+</main>
 
 <footer class="pie marco rejilla">
   <span>Claudia Erustes Barba</span>
