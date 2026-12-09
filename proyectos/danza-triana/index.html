@@ -794,6 +794,43 @@ a { color: inherit; }
 .sec .bloque__cuerpo > .secuencia li { color: var(--gris); }
 .sec .bloque__cuerpo > .secuencia li b { color: var(--tinta); }
 
+/* ---------- Antes y después ---------- */
+.comparar {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px); margin: clamp(32px, 4vw, 56px) 0 0; align-items: start;
+}
+.comparar--movil { max-width: 52rem; }
+.sec .bloque__cuerpo > .comparar { max-width: 52rem; }
+.comparar__lado { margin: 0; min-width: 0; }
+.comparar__rotulo {
+  margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--gris);
+  display: flex; align-items: center; gap: 8px;
+}
+.comparar__rotulo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tinta-rotulo); }
+.comparar__lado--nuevo .comparar__rotulo { color: var(--tinta); }
+.comparar__lado--nuevo .comparar__rotulo::before { background: var(--tinta); }
+.comparar .zoom img { width: 100%; height: auto; outline: 1px solid var(--linea); }
+.comparar figcaption { font-size: 14px; line-height: 1.45; color: var(--gris); margin-top: 12px; max-width: 40ch; }
+@media (max-width: 520px) { .comparar--escritorio { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Decisiones ---------- */
+.sec .bloque__cuerpo > .decisiones { max-width: none; padding: 0; }
+.bloque__cuerpo .decisiones > li { margin: 0; }
+.decisiones {
+  list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px);
+}
+.decision { padding: 20px 0 28px; border-top: 1px solid var(--tinta); }
+.bloque__cuerpo .decisiones .decision__que { margin: 0 0 10px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.bloque__cuerpo .decisiones .decision__porque { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--gris); }
+.bloque__cuerpo .decisiones .decision__base { margin: 0; font-size: 13px; line-height: 1.45; color: var(--gris-claro); }
+.decision__base span { display: block; font-size: 12px; margin-bottom: 2px; color: var(--tinta-rotulo); }
+@media (max-width: 760px) { .decisiones { grid-template-columns: minmax(0, 1fr); } }
+
+.lamina--detalle { max-width: 52rem; }
+.pareja--movil { max-width: 40rem; }
+@media (max-width: 520px) { .pareja--movil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* ═══════════════════════════════════════════════════════════════
    MAQUETACIÓN DE CASO · la misma retícula que UXFlow AI
    Barra oscura con tu nombre y el índice del caso, portada partida en
@@ -1164,6 +1201,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p class="eyebrow"><span class="eyebrow-n">01</span>de 10</p>
 <h2 class="bloque__titulo" id="t-01">El punto de partida: una web que no deja apuntarse</h2>
 <div class="bloque__cuerpo">
+
 <p>Triana enseña danza en Fuenlabrada desde 1990, tiene compañía propia
       desde 1995 y sus 28 reseñas en Google son de 5 estrellas. Su web no
       cuenta nada de eso. Empecé por una auditoría de las 11 páginas del sitio,
@@ -1172,8 +1210,8 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p>El problema de fondo es que una familia no puede decidir desde la web. El
       horario es una imagen del curso 2024/25; en el móvil, su letra mide unos
       5 px y la página impide ampliar con los dedos. No hay edades por grupo ni
-      precios, y la clase de prueba gratuita aparece una sola vez, dentro de un
-      párrafo de «Quiénes somos». El teléfono no se puede pulsar.</p>
+      precios, y la clase de prueba gratuita aparece una sola vez, al final de
+      un párrafo de «Quiénes somos». El teléfono no se puede pulsar.</p>
 <div class="cifras">
 <div class="cifra"><b>19</b><span>problemas detectados, 4 de ellos críticos</span></div>
 <div class="cifra"><b>10</b><span>criterios de WCAG 2.2 AA incumplidos</span></div>
@@ -1185,12 +1223,14 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
       los exámenes de ACADE según la propia escuela, tres salas de alquiler y
       grupos desde los 4 años hasta adultos.</p>
 </div>
+<figure class="lamina"><button aria-label="Ampliar imagen: Portada de la web actual en escritorio: el logotipo, un menú azul en dos filas, una franja de fotos y, debajo, una foto de bailarinas sin ningún texto" class="zoom" data-full="img/antes-escritorio-inicio.jpg" type="button"><img alt="Portada de la web actual en escritorio: el logotipo, un menú azul en dos filas, una franja de fotos y, debajo, una foto de bailarinas sin ningún texto" decoding="async" height="1125" loading="lazy" src="img/antes-escritorio-inicio.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La portada actual en escritorio. Debajo del menú y de las fotos solo hay otra foto, un enlace a Facebook y la dirección: ningún texto dice qué ofrece la escuela ni cómo empezar.</figcaption></figure>
+<figure class="lamina lamina--detalle"><button aria-label="Ampliar imagen: Detalle de la página Quiénes somos: un párrafo sobre la escuela y, al final, la frase «Te invitamos a disfrutar una clase de prueba GRATUITA para descubrir nuestro trabajo. INFÓRMATE.»" class="zoom" data-full="img/antes-detalle-prueba.jpg" type="button"><img alt="Detalle de la página Quiénes somos: un párrafo sobre la escuela y, al final, la frase «Te invitamos a disfrutar una clase de prueba GRATUITA para descubrir nuestro trabajo. INFÓRMATE.»" decoding="async" height="420" loading="lazy" src="img/antes-detalle-prueba.jpg" width="1500"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La única mención a la clase de prueba gratuita, al final de un párrafo de «Quiénes somos». Es la acción que más le conviene a la escuela y no aparece en ninguna otra página.</figcaption></figure>
 </div></section>
-
 <section aria-labelledby="t-02" class="sec revela white" id="s02"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">02</span>de 10</p>
 <h2 class="bloque__titulo" id="t-02">La competencia: nadie publica lo que una familia necesita</h2>
 <div class="bloque__cuerpo">
+
 <p>Revisé las fichas de Google Maps de las escuelas de danza de Fuenlabrada,
       las tres webs locales que existen y dos referencias de fuera: Pineapple
       Dance Studios, en Londres, y la Escuela Municipal de Danza de Las Rozas.
@@ -1204,82 +1244,55 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 </div>
 <p class="destacado">Para diferenciarse en su zona, a Triana le basta con
       hacer legible lo que ya tiene.</p>
-<p>De las referencias externas tomé dos patrones: organizar la oferta por
-      público y por edad, y dar al alquiler de salas un sitio propio en el
-      menú, porque es otro servicio con otro público.</p>
 <p>No hubo entrevistas ni encuestas. Todo lo anterior es investigación
       documental, y las conclusiones sobre lo que buscan las familias son
       hipótesis que habrá que contrastar con la escuela.</p>
+<p>De esta fase salieron tres decisiones que atraviesan todo el proyecto:</p>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Publicar en texto la edad, el horario y el profesorado de cada grupo</h3><p class="decision__porque">Es la información que una familia necesita para elegir y es justo la que no publica ninguna escuela de la zona. No hace falta inventar nada para diferenciarse: está en las imágenes de la web actual.</p><p class="decision__base"><span>en qué se basa</span>Comparativa de las 3 webs locales · Auditoría: horario en imagen, sin edades por grupo</p></li><li class="decision"><h3 class="decision__que">Organizar la oferta por público y no por curso interno</h3><p class="decision__porque">La web actual nombra los grupos por curso («4.º y 5.º») y una familia nueva no sabe cuál le toca. Pineapple separa infantil y adultos en el menú y Las Rozas nombra los grupos por edad.</p><p class="decision__base"><span>en qué se basa</span>Heurística 2, correspondencia con el mundo real · Referencias de Pineapple y Las Rozas</p></li><li class="decision"><h3 class="decision__que">Llevar a la web la confianza que ya tiene en Google</h3><p class="decision__porque">El 5,0 con 28 reseñas es el mejor argumento de la escuela y hoy no aparece en su web. Se citan reseñas reales con su enlace, sin testimonios inventados.</p><p class="decision__base"><span>en qué se basa</span>Ficha de Google Maps · Lectura de las 28 reseñas</p></li></ul>
 </div>
-</div></section>
 
+</div></section>
 <section aria-labelledby="t-03" class="sec revela" id="s03"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">03</span>de 10</p>
 <h2 class="bloque__titulo" id="t-03">La apuesta: la ficha de grupo como pieza central</h2>
 <div class="bloque__cuerpo">
+
 <p>Definí un trabajo principal para la web: que una familia de Fuenlabrada
       encuentre en el móvil el grupo adecuado para su hija o su hijo y pida una
-      clase de prueba sin tener que llamar antes. Las familias van primero
-      porque son la mayor parte de la oferta; las personas adultas, el
-      alumnado que se prepara para exámenes y quien busca sala tienen su propio
-      recorrido, sin complicar el principal.</p>
-<p>Fijé los criterios de éxito antes de diseñar, para poder comprobarlos al
-      final con el mismo método de la auditoría: encontrar grupo y horario en
-      tres pasos o menos, pedir la clase de prueba con cuatro campos como
-      máximo y ningún incumplimiento de WCAG 2.2 AA.</p>
-<p>Y cinco principios para decidir cuando hubiera dudas:</p>
-<ol class="secuencia">
-<li><span><b>Todo lleva a una ficha de grupo,</b> y toda ficha lleva a probar una clase.</span></li>
-<li><span><b>Texto antes que imagen.</b> Horarios, edades y contacto siempre en texto real.</span></li>
-<li><span><b>Pensada para el móvil,</b> para consultarla de pie y con una mano, a la salida del colegio.</span></li>
-<li><span><b>Una sola fuente de datos,</b> que se actualiza una vez por curso.</span></li>
-<li><span><b>La danza se ve:</b> fotos reales de la escuela, nada de imágenes de banco.</span></li>
-</ol>
+      clase de prueba sin tener que llamar antes. Fijé también los criterios de
+      éxito antes de diseñar, para comprobarlos al final con el mismo método de
+      la auditoría: encontrar grupo y horario en tres pasos o menos, pedir la
+      clase de prueba con un formulario corto y ningún incumplimiento de WCAG
+      2.2 AA.</p>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Diseñar primero para las familias</h3><p class="decision__porque">Son la mayor parte de la oferta: 8 de los 15 grupos publicados son de niñas y niños. Las personas adultas, el alumnado que prepara exámenes y quien busca sala tienen su propio recorrido, pero no pueden complicar el principal.</p><p class="decision__base"><span>en qué se basa</span>Inventario de grupos de la web actual · Reseñas de familias de alumnas</p></li><li class="decision"><h3 class="decision__que">Que todo recorrido acabe en una ficha de grupo, y toda ficha en la clase de prueba</h3><p class="decision__porque">Hoy, para saber cuándo baila un grupo hay que abrir una imagen, recordar la franja y cruzarla con la tabla general de otra página. La ficha reúne en un sitio lo que hay que decidir y la acción para probarlo.</p><p class="decision__base"><span>en qué se basa</span>Heurística 6, reconocer antes que recordar · Auditoría: falta una vía para pasar a la acción</p></li><li class="decision"><h3 class="decision__que">Pensar la web para el móvil</h3><p class="decision__porque">La pregunta «¿a qué grupo la apunto?» se hace a la salida del colegio, de pie y con una mano. Además, el móvil es donde la web actual falla más: no deja ampliar y el contenido se sale por la derecha.</p><p class="decision__base"><span>en qué se basa</span>Auditoría en un móvil de 375 px · Capturas de la web actual</p></li><li class="decision"><h3 class="decision__que">Tutear y usar el mensaje de la propia escuela</h3><p class="decision__porque">El titular parte de cómo se presenta Triana en Instagram («Desde 1990. Todas las disciplinas, todas las edades»), y la web tutea como hace la escuela allí. La propuesta suena a la escuela, no a una agencia.</p><p class="decision__base"><span>en qué se basa</span>Perfil de Instagram de la escuela</p></li></ul>
 </div>
-</div></section>
 
+</div></section>
 <section aria-labelledby="t-04" class="sec revela white" id="s04"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">04</span>de 10</p>
 <h2 class="bloque__titulo" id="t-04">Estructura: de once páginas sin orden a un recorrido por público</h2>
-<div class="lado">
-<div class="lado__texto bloque__cuerpo">
-<p>La web anterior repartía los horarios en tres sitios y la compañía en
-      dos. La nueva tiene cinco entradas en el menú (Clases, Horario, La
-      escuela, Alquiler de salas y Contacto) y la clase de prueba siempre a
-      la vista.</p>
-<p>«Clases» separa los grupos de niñas y niños de los de adultos y se puede
-      filtrar por estilo. Cada grupo tiene su ficha, con los días, el horario
-      en texto, los estilos y el profesorado, y dos salidas: pedir la clase de
-      prueba con ese grupo ya elegido o llamar.</p>
-<p>En el móvil, una barra fija abajo mantiene «Llamar» y «Prueba una clase
-      gratis» al alcance del pulgar en todas las páginas. La compañía, que
-      antes tenía sección propia, pasa a «La escuela»: es un argumento de
-      confianza, no algo que una familia nueva vaya a buscar.</p>
-<p>La estructura la resolví antes en wireframes de Figma, y no pasé al
-      diseño visual hasta tenerlos cerrados.</p>
-</div>
-<figure class="figura"><div class="figura__marco figura__marco--movil"><button aria-label="Ampliar imagen: Ficha del grupo Iniciación en el móvil: edad y estilos, días de clase, la foto de unas puntas de ballet y la barra fija con «Llamar» y «Prueba una clase gratis»" class="zoom" data-full="img/movil-ficha.jpg" type="button"><img alt="Ficha del grupo Iniciación en el móvil: edad y estilos, días de clase, la foto de unas puntas de ballet y la barra fija con «Llamar» y «Prueba una clase gratis»" decoding="async" height="1688" loading="lazy" src="img/movil-ficha.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>La ficha de grupo en el móvil, con la barra de acción fija.</figcaption></figure>
-</div>
-<figure class="lamina">
-<button aria-label="Ampliar imagen: Página Clases en escritorio: filtros por público y por estilo y tarjetas de los grupos de niñas y niños con sus días y estilos" class="zoom" data-full="img/escritorio-clases.jpg" type="button"><img alt="Página Clases en escritorio: filtros por público y por estilo y tarjetas de los grupos de niñas y niños con sus días y estilos" decoding="async" height="1125" loading="lazy" src="img/escritorio-clases.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button>
-<figcaption>«Clases»: los 16 grupos, separados por público y filtrables por estilo.</figcaption>
-</figure>
-</div></section>
+<div class="bloque__cuerpo">
 
+<p>La web actual reparte los horarios en tres sitios y la compañía en dos,
+      repite el menú dos veces y nombra cada grupo con una imagen. La nueva
+      tiene cinco entradas en el menú y la clase de prueba siempre a la vista.
+      Resolví la estructura en wireframes de Figma antes de pasar al diseño
+      visual.</p>
+<div class="comparar comparar--movil"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Página Cursos de la web actual en el móvil: el título «Grupos de iniciación y preparatorio» y debajo una imagen con el horario, los grupos y el profesorado escritos dentro" class="zoom" data-full="img/antes-movil-cursos.jpg" type="button"><img alt="Página Cursos de la web actual en el móvil: el título «Grupos de iniciación y preparatorio» y debajo una imagen con el horario, los grupos y el profesorado escritos dentro" decoding="async" height="1688" loading="lazy" src="img/antes-movil-cursos.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Cada grupo es una imagen con el horario y el profesorado dentro. La página mide unos 4.400 px de alto en el móvil.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Ficha del grupo Iniciación en la propuesta, en el móvil: público y nombre del grupo, descripción, días de clase, la foto de unas puntas de ballet y la barra fija con «Llamar» y «Prueba una clase gratis»" class="zoom" data-full="img/movil-ficha.jpg" type="button"><img alt="Ficha del grupo Iniciación en la propuesta, en el móvil: público y nombre del grupo, descripción, días de clase, la foto de unas puntas de ballet y la barra fija con «Llamar» y «Prueba una clase gratis»" decoding="async" height="1688" loading="lazy" src="img/movil-ficha.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Cada grupo tiene su ficha en texto, con dos salidas: probar una clase con ese grupo ya elegido o llamar.</figcaption></figure></div>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Cinco entradas en el menú: Clases, Horario, La escuela, Alquiler de salas y Contacto</h3><p class="decision__porque">Son las preguntas que alguien trae a la web, en el orden en que las hace. El menú actual tiene 9 entradas, aparece dos veces y mezcla lo que se busca con lo que la escuela quiere contar.</p><p class="decision__base"><span>en qué se basa</span>Auditoría: información repartida sin lógica y menú duplicado · WCAG 2.4.1</p></li><li class="decision"><h3 class="decision__que">«Clases» separada por público y filtrable por estilo</h3><p class="decision__porque">Quien llega sabe para quién busca y qué quiere bailar, no en qué curso está. Primero se elige entre niñas y niños o adultos, y después se puede afinar por flamenco, ballet o el estilo que sea.</p><p class="decision__base"><span>en qué se basa</span>Heurística 2 · Referencia de Pineapple</p></li><li class="decision"><h3 class="decision__que">Una barra fija en el móvil con «Llamar» y «Prueba una clase gratis»</h3><p class="decision__porque">Hoy el teléfono es texto que no se puede pulsar y la clase de prueba está escondida. La barra pone las dos acciones al alcance del pulgar en todas las páginas, sin tener que volver arriba.</p><p class="decision__base"><span>en qué se basa</span>Auditoría: el teléfono y el correo no son enlaces · La clase de prueba solo aparece en un párrafo</p></li><li class="decision"><h3 class="decision__que">La compañía, dentro de «La escuela»</h3><p class="decision__porque">La compañía recibe hoy tres nombres distintos y tiene página propia en el menú. Para una familia nueva es un argumento de confianza, no algo que vaya a buscar, así que acompaña a la historia y al profesorado.</p><p class="decision__base"><span>en qué se basa</span>Heurística 4, consistencia · Decisión de estrategia del 8 de diciembre</p></li><li class="decision"><h3 class="decision__que">El alquiler de salas, en el menú principal</h3><p class="decision__porque">Es un segundo servicio, con otro público, y hoy está en «Escuela › Instalaciones». Con su propia página y su propia petición deja de competir con las clases.</p><p class="decision__base"><span>en qué se basa</span>Auditoría: el alquiler de salas está escondido · Referencia de Pineapple</p></li></ul>
+</div>
+<div class="comparar comparar--escritorio"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Página Instalaciones de la web actual en escritorio: un texto sobre las tres salas de alquiler bajo el menú azul" class="zoom" data-full="img/antes-escritorio-instalaciones.jpg" type="button"><img alt="Página Instalaciones de la web actual en escritorio: un texto sobre las tres salas de alquiler bajo el menú azul" decoding="async" height="1125" loading="lazy" src="img/antes-escritorio-instalaciones.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El alquiler aparece dentro de «Instalaciones», un submenú de «Escuela».</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Página Alquiler de salas de la propuesta en escritorio: el título, «3 salas de hasta 85 m² para ensayos. Por horas o por días», y dos fotos de las salas" class="zoom" data-full="img/escritorio-salas.jpg" type="button"><img alt="Página Alquiler de salas de la propuesta en escritorio: el título, «3 salas de hasta 85 m² para ensayos. Por horas o por días», y dos fotos de las salas" decoding="async" height="1125" loading="lazy" src="img/escritorio-salas.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El alquiler tiene página propia en el menú principal, con fotos de las salas y su petición.</figcaption></figure></div>
+</div></section>
 <section aria-labelledby="t-05" class="sec revela" id="s05"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">05</span>de 10</p>
 <h2 class="bloque__titulo" id="t-05">Diseño visual: un tablao, no una plantilla</h2>
 <div class="bloque__cuerpo">
-<p>No rediseñé la marca: el logotipo y el nombre se mantienen. Planteé dos
-      direcciones para la web y elegí la que llamé «Tablao»: fondo crema,
-      mucho aire y el color reservado para la acción, de modo que el botón de
-      la clase de prueba sea lo único en color de cada pantalla.</p>
-<p>Para la letra, DM Serif Display en los titulares, con el contraste de una
-      cartelera de espectáculo, y DM Sans para todo lo demás, legible a
-      tamaños pequeños en horarios y fichas. La alternativa descartada fue
-      Fraunces con Figtree.</p>
-<p>Las fotografías son todas de la escuela, sacadas de su web actual. No hay
-      fotos de banco ni imágenes generadas.</p>
+
+<p>No rediseñé la marca: el logotipo y el nombre se mantienen, porque el
+      alcance era la web y no la identidad. Planteé dos direcciones y elegí la
+      que llamé «Tablao»: fondo crema, mucho aire y el color reservado para la
+      acción.</p>
+<div class="comparar comparar--movil"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Portada de la web actual en el móvil: el logotipo muy grande sobre fondo azul, una franja de fotos y una foto de bailarinas, sin texto" class="zoom" data-full="img/antes-movil-inicio.jpg" type="button"><img alt="Portada de la web actual en el móvil: el logotipo muy grande sobre fondo azul, una franja de fotos y una foto de bailarinas, sin texto" decoding="async" height="1688" loading="lazy" src="img/antes-movil-inicio.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La primera pantalla en el móvil: logotipo, fotos y nada que leer.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Portada de la propuesta en el móvil: el titular «Danza española, flamenco y ballet en Fuenlabrada desde 1990», una entradilla, los botones «Prueba una clase gratis» y «Ver clases» y una foto de bailarinas con vestidos rojos" class="zoom" data-full="img/movil-portada.jpg" type="button"><img alt="Portada de la propuesta en el móvil: el titular «Danza española, flamenco y ballet en Fuenlabrada desde 1990», una entradilla, los botones «Prueba una clase gratis» y «Ver clases» y una foto de bailarinas con vestidos rojos" decoding="async" height="1688" loading="lazy" src="img/movil-portada.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La primera pantalla dice qué es la escuela, para quién es y cómo empezar.</figcaption></figure></div>
 <div class="paleta">
 <div class="muestra"><span style="background:#5C0F1D"></span><b>Burdeos</b><i>#5C0F1D · acción</i></div>
 <div class="muestra"><span style="background:#FAF8F4"></span><b>Crema</b><i>#FAF8F4 · fondo</i></div>
@@ -1287,98 +1300,64 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <div class="muestra"><span style="background:#1C1718"></span><b>Tinta</b><i>#1C1718 · texto</i></div>
 <div class="muestra"><span style="background:#A8741A"></span><b>Ocre</b><i>#A8741A · adultos</i></div>
 </div>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">El color, solo para la acción</h3><p class="decision__porque">Si lo único en burdeos de cada pantalla es «Prueba una clase gratis», no compite con nada. El burdeos sobre el crema da un contraste de 12,8:1, y el texto sobre el fondo, de 16,7:1; el menú actual se queda en 3,34:1 y el pie en 1,98:1.</p><p class="decision__base"><span>en qué se basa</span>WCAG 1.4.3, contraste mínimo · Auditoría: contraste insuficiente en el menú y el pie</p></li><li class="decision"><h3 class="decision__que">DM Serif Display para los titulares y DM Sans para el resto</h3><p class="decision__porque">La serifa de alto contraste recuerda a una cartelera de espectáculo y da carácter sin adornos. DM Sans se lee bien a tamaños pequeños, que es donde viven los horarios y las fichas. La alternativa descartada fue Fraunces con Figtree.</p><p class="decision__base"><span>en qué se basa</span>Exploración de dos direcciones en Figma</p></li><li class="decision"><h3 class="decision__que">Solo fotos reales de la escuela</h3><p class="decision__porque">La danza es lo que convence, y la escuela tiene fotos de sus clases y de su compañía. Una foto de banco diría lo contrario de lo que la web intenta demostrar. Ninguna imagen está generada.</p><p class="decision__base"><span>en qué se basa</span>Principio de estrategia «La danza se ve» · Fotos de la web actual</p></li><li class="decision"><h3 class="decision__que">Fuera la arroba: «alumnado» en vez de «alumn@s»</h3><p class="decision__porque">Los lectores de pantalla leen la arroba de forma confusa. Las formas inclusivas como «alumnado» o «niñas y niños» se leen bien y mantienen la intención.</p><p class="decision__base"><span>en qué se basa</span>Auditoría: erratas y lenguaje con @</p></li></ul>
 </div>
-<figure class="lamina">
-<button aria-label="Ampliar imagen: Página La escuela en escritorio: foto de la compañía saludando en el escenario y el profesorado con su especialidad" class="zoom" data-full="img/escritorio-escuela.jpg" type="button"><img alt="Página La escuela en escritorio: foto de la compañía saludando en el escenario y el profesorado con su especialidad" decoding="async" height="1125" loading="lazy" src="img/escritorio-escuela.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button>
-<figcaption>«La escuela»: la historia, el profesorado y la compañía en una sola página.</figcaption>
-</figure>
+<div class="comparar comparar--escritorio"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Portada de la web actual en escritorio, con el menú azul y fotos sin texto" class="zoom" data-full="img/antes-escritorio-inicio.jpg" type="button"><img alt="Portada de la web actual en escritorio, con el menú azul y fotos sin texto" decoding="async" height="1125" loading="lazy" src="img/antes-escritorio-inicio.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La portada actual en escritorio.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Portada de la propuesta en escritorio: titular, entradilla, dos botones y una foto de bailarinas con vestidos rojos" class="zoom" data-full="img/portada.jpg" type="button"><img alt="Portada de la propuesta en escritorio: titular, entradilla, dos botones y una foto de bailarinas con vestidos rojos" decoding="async" height="1125" loading="lazy" src="img/portada.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>La propuesta: mismo logotipo, todo lo demás al servicio de la clase de prueba.</figcaption></figure></div>
 </div></section>
-
 <section aria-labelledby="t-06" class="sec revela white" id="s06"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">06</span>de 10</p>
 <h2 class="bloque__titulo" id="t-06">El horario deja de ser una imagen</h2>
-<div class="lado">
-<div class="lado__texto bloque__cuerpo">
-<p>El horario era el problema más grave de la web anterior y es la pieza en
-      la que más iteré. Transcribí a mano las imágenes del curso 2024/25 y lo
-      convertí en datos: cada clase sabe su día, su hora, su estilo, su grupo
-      y su público.</p>
-<p>La primera versión era una tabla por grupos, y en el móvil la página
-      medía 7.984 px de alto. La reorganicé por días, con pestañas, y cada día
-      ocupa ahora como mucho 1.346 px. Después la hice más visual: cada clase
-      es una tarjeta con el color de su público, burdeos para niñas y niños y
-      ocre para adultos, y se filtra por público y por estilo.</p>
-<p>Al revisarla vi que el nombre del grupo pesaba más que el estilo de
-      baile, cuando lo que se busca primero es «flamenco» o «ballet». Le di la
-      vuelta a la jerarquía: el estilo manda y el grupo va debajo.</p>
-<p>El color nunca va solo: cada tarjeta dice también «Niñas y niños» o
-      «Adultos» en texto, y las pestañas siguen el patrón accesible de ARIA
-      para moverse con las flechas del teclado.</p>
-</div>
-<figure class="figura"><div class="figura__marco figura__marco--movil"><button aria-label="Ampliar imagen: Horario en el móvil: leyenda de colores, filtros, pestañas de lunes a sábado y las clases del miércoles en tarjetas con la hora, el estilo, el grupo y el público" class="zoom" data-full="img/movil-horario.jpg" type="button"><img alt="Horario en el móvil: leyenda de colores, filtros, pestañas de lunes a sábado y las clases del miércoles en tarjetas con la hora, el estilo, el grupo y el público" decoding="async" height="1688" loading="lazy" src="img/movil-horario.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>El horario por días en el móvil: primero el estilo, después el grupo.</figcaption></figure>
-</div>
-<figure class="lamina">
-<button aria-label="Ampliar imagen: Horario en escritorio: las clases de lunes, martes y miércoles en columnas de tarjetas con el color de su público" class="zoom" data-full="img/escritorio-horario.jpg" type="button"><img alt="Horario en escritorio: las clases de lunes, martes y miércoles en columnas de tarjetas con el color de su público" decoding="async" height="1125" loading="lazy" src="img/escritorio-horario.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button>
-<figcaption>En escritorio la semana se lee en columnas, una por día.</figcaption>
-</figure>
-</div></section>
+<div class="bloque__cuerpo">
 
+<p>El horario era el problema más grave de la web actual y es la pieza en la
+      que más iteré. Transcribí a mano las imágenes del curso 2024/25 y lo
+      convertí en datos: cada clase sabe su día, su hora, su estilo, su grupo y
+      su público.</p>
+<div class="comparar comparar--movil"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Página Horarios de la web actual en el móvil: el título cortado por la derecha y una tabla en imagen con letra diminuta" class="zoom" data-full="img/antes-movil-horarios.jpg" type="button"><img alt="Página Horarios de la web actual en el móvil: el título cortado por la derecha y una tabla en imagen con letra diminuta" decoding="async" height="1688" loading="lazy" src="img/antes-movil-horarios.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Una tabla en imagen: en el móvil, la letra mide unos 5 px y no se puede ampliar con los dedos.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Horario de la propuesta en el móvil: leyenda de colores, filtros, pestañas de lunes a sábado y las clases del miércoles en tarjetas con la hora, el estilo, el grupo y el público" class="zoom" data-full="img/movil-horario.jpg" type="button"><img alt="Horario de la propuesta en el móvil: leyenda de colores, filtros, pestañas de lunes a sábado y las clases del miércoles en tarjetas con la hora, el estilo, el grupo y el público" decoding="async" height="1688" loading="lazy" src="img/movil-horario.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Un día cada vez, en texto real, con la hora, el estilo y el grupo de cada clase.</figcaption></figure></div>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Horario en texto, no en imagen</h3><p class="decision__porque">Una imagen no se puede leer con lector de pantalla, ni ampliar, ni buscar, ni la encuentra Google. En texto, todo eso funciona y además se puede filtrar.</p><p class="decision__base"><span>en qué se basa</span>WCAG 1.1.1, 1.4.4 y 1.4.5 · Auditoría: el horario es una sola imagen (crítico)</p></li><li class="decision"><h3 class="decision__que">Un día cada vez, con pestañas</h3><p class="decision__porque">La primera versión era una tabla por grupos y en el móvil la página medía 7.984 px de alto. Por días, cada pestaña ocupa como mucho 1.346 px y responde a la pregunta real: «¿qué hay el miércoles?».</p><p class="decision__base"><span>en qué se basa</span>Medición del prototipo en un móvil de 390 px</p></li><li class="decision"><h3 class="decision__que">Primero el estilo, después el grupo</h3><p class="decision__porque">Al revisar la primera versión vi que el nombre del grupo pesaba más que el estilo de baile, cuando lo que se busca primero es «flamenco» o «ballet». Le di la vuelta a la jerarquía.</p><p class="decision__base"><span>en qué se basa</span>Revisión de diseño de la primera versión</p></li><li class="decision"><h3 class="decision__que">Color por público, siempre con su etiqueta</h3><p class="decision__porque">El burdeos marca las clases de niñas y niños y el ocre las de adultos, así que de un vistazo se ve qué es para quién. El color nunca va solo: cada tarjeta lo dice también en texto.</p><p class="decision__base"><span>en qué se basa</span>WCAG 1.4.1, uso del color</p></li><li class="decision"><h3 class="decision__que">Pestañas que se manejan con el teclado</h3><p class="decision__porque">Siguen el patrón de pestañas de ARIA: se recorren con las flechas del teclado y llevan el marcado que indica a un lector de pantalla cuál está activa.</p><p class="decision__base"><span>en qué se basa</span>WCAG 2.1.1 y 4.1.2</p></li></ul>
+</div>
+<div class="comparar comparar--escritorio"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Página Horarios de la web actual en escritorio: el título «Horarios cursos 2024/2025» y la tabla en imagen" class="zoom" data-full="img/antes-escritorio-horarios.jpg" type="button"><img alt="Página Horarios de la web actual en escritorio: el título «Horarios cursos 2024/2025» y la tabla en imagen" decoding="async" height="1125" loading="lazy" src="img/antes-escritorio-horarios.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>En escritorio la imagen se lee, pero sigue sin poder buscarse ni filtrarse.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Horario de la propuesta en escritorio: las clases de lunes, martes y miércoles en columnas de tarjetas con el color de su público" class="zoom" data-full="img/escritorio-horario.jpg" type="button"><img alt="Horario de la propuesta en escritorio: las clases de lunes, martes y miércoles en columnas de tarjetas con el color de su público" decoding="async" height="1125" loading="lazy" src="img/escritorio-horario.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>En escritorio la semana se lee en columnas, una por día, con los mismos filtros.</figcaption></figure></div>
+</div></section>
 <section aria-labelledby="t-07" class="sec revela" id="s07"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">07</span>de 10</p>
 <h2 class="bloque__titulo" id="t-07">La clase de prueba: tres pasos y menos de un minuto</h2>
 <div class="bloque__cuerpo">
-<p>El formulario anterior era genérico, con el teléfono obligatorio y un
-      captcha solo visual. El nuevo pide la clase en tres pasos: para quién es,
-      qué grupo y los datos de contacto. Si se llega desde una ficha, el grupo
-      ya viene elegido.</p>
-<p>Los errores se explican junto al campo y se anuncian a los lectores de
-      pantalla, los campos tienen el tipo y el autocompletado correctos, y la
-      protección contra spam es un campo oculto en vez de un captcha. La
-      confirmación dice qué pasa después, sin prometer plazos que la escuela
-      no ha confirmado.</p>
-<p>En el prototipo el formulario funciona en modo demostración y lo dice
-      con un aviso: se puede recorrer entero, pero no envía datos hasta que la
+
+<p>El formulario actual es genérico: pide nombre, correo, teléfono y mensaje,
+      todos obligatorios, y termina en un captcha que solo se puede resolver
+      viéndolo. No pregunta para quién es ni qué grupo interesa, que es lo que la
+      escuela necesita saber para llamar.</p>
+<div class="comparar comparar--movil"><figure class="comparar__lado"><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Formulario de contacto de la web actual en el móvil: campos de nombre, correo, teléfono y mensaje obligatorios, un captcha en imagen y el botón «Enviar formulario»; los campos se salen por la derecha" class="zoom" data-full="img/antes-movil-contacto.jpg" type="button"><img alt="Formulario de contacto de la web actual en el móvil: campos de nombre, correo, teléfono y mensaje obligatorios, un captcha en imagen y el botón «Enviar formulario»; los campos se salen por la derecha" decoding="async" height="1688" loading="lazy" src="img/antes-movil-contacto.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Cuatro campos obligatorios y un captcha visual. Los campos se salen de la pantalla.</figcaption></figure><figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Propuesta</p><button aria-label="Ampliar imagen: Formulario de clase de prueba de la propuesta en el móvil: aviso de modo demostración, paso 3 de 3 con el grupo Iniciación ya elegido y los campos de nombre, teléfono y correo opcional" class="zoom" data-full="img/movil-form.jpg" type="button"><img alt="Formulario de clase de prueba de la propuesta en el móvil: aviso de modo demostración, paso 3 de 3 con el grupo Iniciación ya elegido y los campos de nombre, teléfono y correo opcional" decoding="async" height="1688" loading="lazy" src="img/movil-form.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>Último de tres pasos, con el grupo ya elegido desde la ficha.</figcaption></figure></div>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Pedirla en tres pasos: para quién, qué grupo y cómo contactar</h3><p class="decision__porque">Cada paso hace una sola pregunta y el segundo depende del primero: si es para una persona adulta, solo aparecen grupos de adultos. Aldava, la competidora directa, ya pregunta por la actividad en su formulario.</p><p class="decision__base"><span>en qué se basa</span>Heurística 5, prevención de errores · Referencia de Aldava</p></li><li class="decision"><h3 class="decision__que">El grupo ya elegido si se llega desde una ficha</h3><p class="decision__porque">Quien ha leído la ficha de Iniciación no tiene por qué volver a buscarla. Llega directamente al último paso.</p><p class="decision__base"><span>en qué se basa</span>Heurística 7, flexibilidad y eficiencia</p></li><li class="decision"><h3 class="decision__que">Solo tres datos obligatorios: nombre, teléfono y aceptar la privacidad</h3><p class="decision__porque">El teléfono sigue siendo obligatorio porque es como la escuela devuelve la llamada. El correo y el mensaje pasan a ser opcionales, y la casilla de privacidad cubre que el formulario recoge datos personales sin enlazar ninguna política.</p><p class="decision__base"><span>en qué se basa</span>Auditoría: formulario con todo obligatorio y sin política de privacidad enlazada</p></li><li class="decision"><h3 class="decision__que">Sin captcha: un campo oculto contra el spam</h3><p class="decision__porque">El captcha visual deja fuera a quien no puede verlo. Un campo invisible para las personas, que solo rellenan los robots, frena el spam sin pedir nada a nadie.</p><p class="decision__base"><span>en qué se basa</span>WCAG 1.1.1 · Auditoría: captcha solo visual</p></li><li class="decision"><h3 class="decision__que">Errores junto al campo y anunciados</h3><p class="decision__porque">Cada error dice qué falla y cómo arreglarlo, y va asociado a su campo en el código para que un lector de pantalla lo lea junto a él. Volver atrás no borra lo escrito.</p><p class="decision__base"><span>en qué se basa</span>WCAG 3.3.1, 3.3.2 y 1.3.5 · Heurística 9</p></li><li class="decision"><h3 class="decision__que">Una confirmación que dice qué pasa después, sin prometer plazos</h3><p class="decision__porque">La pantalla final explica los dos pasos siguientes. No dice «te llamamos en 24 horas» porque la escuela no ha confirmado ese plazo.</p><p class="decision__base"><span>en qué se basa</span>Heurística 1, visibilidad del estado · Principio de no inventar datos</p></li></ul>
+<p>En el prototipo el formulario funciona en modo demostración y lo dice con
+      un aviso: se puede recorrer entero, pero no envía datos hasta que la
       escuela lo apruebe y se publique.</p>
 </div>
-<div class="pareja">
-<figure class="figura"><div class="figura__marco figura__marco--alta"><button aria-label="Ampliar imagen: Formulario de clase de prueba en el móvil: aviso de modo demostración, paso 3 de 3 con el grupo Iniciación ya elegido y los campos de nombre, teléfono y correo" class="zoom" data-full="img/movil-form.jpg" type="button"><img alt="Formulario de clase de prueba en el móvil: aviso de modo demostración, paso 3 de 3 con el grupo Iniciación ya elegido y los campos de nombre, teléfono y correo" decoding="async" height="1688" loading="lazy" src="img/movil-form.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>Último paso, con el grupo elegido desde la ficha.</figcaption></figure>
-<figure class="figura"><div class="figura__marco figura__marco--alta"><button aria-label="Ampliar imagen: Pantalla de confirmación en el móvil: «Ya tenemos tu solicitud» y los dos pasos siguientes, que la escuela contacta y que vienes a tu clase de prueba" class="zoom" data-full="img/movil-gracias.jpg" type="button"><img alt="Pantalla de confirmación en el móvil: «Ya tenemos tu solicitud» y los dos pasos siguientes, que la escuela contacta y que vienes a tu clase de prueba" decoding="async" height="1688" loading="lazy" src="img/movil-gracias.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>La confirmación explica qué pasa después.</figcaption></figure>
-</div>
+<div class="pareja pareja--movil"><figure class="figura"><div class="figura__marco figura__marco--alta"><button aria-label="Ampliar imagen: Pantalla de confirmación de la propuesta en el móvil: «Ya tenemos tu solicitud» y los dos pasos siguientes" class="zoom" data-full="img/movil-gracias.jpg" type="button"><img alt="Pantalla de confirmación de la propuesta en el móvil: «Ya tenemos tu solicitud» y los dos pasos siguientes" decoding="async" height="1688" loading="lazy" src="img/movil-gracias.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>La confirmación explica qué pasa después.</figcaption></figure><figure class="figura"><div class="figura__marco figura__marco--alta"><button aria-label="Ampliar imagen: Preguntas frecuentes de la propuesta en el móvil: cómo es la clase de prueba, desde qué edad se puede empezar y si preparan exámenes oficiales" class="zoom" data-full="img/movil-faq.jpg" type="button"><img alt="Preguntas frecuentes de la propuesta en el móvil: cómo es la clase de prueba, desde qué edad se puede empezar y si preparan exámenes oficiales" decoding="async" height="1688" loading="lazy" src="img/movil-faq.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><figcaption>Las dudas de antes de la primera clase, resueltas sin llamar.</figcaption></figure></div>
 </div></section>
-
 <section aria-labelledby="t-08" class="sec revela white" id="s08"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">08</span>de 10</p>
 <h2 class="bloque__titulo" id="t-08">Los datos: lo que no está confirmado no se publica</h2>
 <div class="bloque__cuerpo">
-<p>La web está hecha en código con Eleventy y se genera como páginas
-      estáticas. Los grupos, los horarios, el profesorado y los datos de
-      contacto viven en archivos de datos aparte: cambiar el horario del curso
-      siguiente es editar un archivo, no rehacer páginas.</p>
-<p>Como trabajé solo con lo que la escuela ya tenía publicado, cada dato
-      lleva su estado («confirmado» o «por confirmar») y su fuente. La web
-      pública oculta lo que no está confirmado, como el correo o el horario de
-      atención, porque la web anterior y Google no coincidían. Una versión de
-      revisión, solo para la escuela, muestra esos huecos marcados como
-      «Pendiente» para que sepa qué falta.</p>
-<p>Los colores, la letra, los espacios y los componentes están definidos
-      como variables y documentados en una página de sistema de diseño dentro
-      del propio proyecto, que no se indexa.</p>
-</div>
-<figure class="lamina">
-<button aria-label="Ampliar imagen: Página interna del sistema de diseño: muestras de color con el nombre de cada variable, su valor y su uso" class="zoom" data-full="img/escritorio-sistema.jpg" type="button"><img alt="Página interna del sistema de diseño: muestras de color con el nombre de cada variable, su valor y su uso" decoding="async" height="1125" loading="lazy" src="img/escritorio-sistema.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button>
-<figcaption>El sistema de diseño se lee del mismo CSS de la web: si cambia una variable, cambia también aquí.</figcaption>
-</figure>
-</div></section>
 
+<p>Trabajé solo con lo que la escuela ya tenía publicado, y lo publicado no
+      siempre coincide: la página de contacto da un correo de Hotmail y otras
+      páginas otro distinto, y el horario de atención de la web no es el de
+      Google. Eso condicionó cómo está construida la web.</p>
+<ul class="decisiones"><li class="decision"><h3 class="decision__que">Web estática con los datos en archivos aparte</h3><p class="decision__porque">Grupos, horarios, profesorado y contacto viven en archivos de datos; las páginas se generan a partir de ellos con Eleventy. Cambiar el horario del curso siguiente es editar un archivo, no rehacer páginas, y no hace falta servidor ni base de datos que mantener.</p><p class="decision__base"><span>en qué se basa</span>Restricción de estrategia: el mantenimiento lo haré yo · Principio «una sola fuente de datos»</p></li><li class="decision"><h3 class="decision__que">Cada dato con su estado y su fuente</h3><p class="decision__porque">Cada dato dice si está confirmado o por confirmar y de dónde sale. La web pública oculta lo que no está confirmado, como el correo o el horario de atención, en vez de arriesgarse a publicar el que no es.</p><p class="decision__base"><span>en qué se basa</span>Heurística 4, consistencia · Auditoría: dos correos distintos</p></li><li class="decision"><h3 class="decision__que">Una versión de revisión solo para la escuela</h3><p class="decision__porque">La misma web, generada en otro modo, marca cada hueco como «Pendiente». Así la escuela ve exactamente qué tiene que darme para publicarla.</p><p class="decision__base"><span>en qué se basa</span>Enfoque del proyecto: propuesta hecha sin pedir contenidos a la escuela</p></li><li class="decision"><h3 class="decision__que">Un sistema de diseño documentado dentro del proyecto</h3><p class="decision__porque">Colores, letra, espacios y componentes son variables, y una página interna, que no se indexa, las muestra leyéndolas del mismo CSS. Si cambia una variable, cambia también la documentación.</p><p class="decision__base"><span>en qué se basa</span>Mantenimiento a largo plazo</p></li></ul>
+</div>
+<figure class="lamina"><button aria-label="Ampliar imagen: Página interna del sistema de diseño: muestras de color con el nombre de cada variable, su valor y su uso" class="zoom" data-full="img/escritorio-sistema.jpg" type="button"><img alt="Página interna del sistema de diseño: muestras de color con el nombre de cada variable, su valor y su uso" decoding="async" height="1125" loading="lazy" src="img/escritorio-sistema.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El sistema de diseño se lee del mismo CSS de la web.</figcaption></figure>
+</div></section>
 <section aria-labelledby="t-09" class="sec revela" id="s09"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">09</span>de 10</p>
 <h2 class="bloque__titulo" id="t-09">Validación: lo que se ha comprobado y lo que no</h2>
 <div class="bloque__cuerpo">
+
 <p>Cuando tuve el prototipo completo, lo audité con el mismo método que la
-      web anterior y corregí lo que salió: márgenes que desaparecían en
-      algunas pantallas, desbordes a 320 px, la navegación de escritorio que
-      se rompía entre 1.024 y 1.279 px y un salto de maquetación al cargar la
-      letra en el móvil.</p>
+      web actual y corregí lo que salió: márgenes que desaparecían en algunas
+      pantallas, desbordes a 320 px, la navegación de escritorio que se rompía
+      entre 1.024 y 1.279 px y un salto de maquetación al cargar la letra en el
+      móvil.</p>
 <p>Después lo comprobé con pruebas automáticas en Chromium sobre todas las
       páginas:</p>
 <div class="cifras">
@@ -1386,11 +1365,11 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <div class="cifra"><b>31 de 31</b><span>recorridos completados, incluido el de la clase de prueba</span></div>
 <div class="cifra"><b>100</b><span>en accesibilidad y buenas prácticas en Lighthouse</span></div>
 </div>
-<p>Los recorridos cubren los criterios de la estrategia: desde la portada
-      se llega a la ficha de un grupo, con su horario, en dos pasos, y el
-      formulario solo obliga a dar el nombre, el teléfono y la aceptación de la
-      privacidad. También comprueban los errores, volver atrás sin perder
-      datos, un fallo de envío y que no se envíe dos veces.</p>
+<p>Los recorridos cubren los criterios de la estrategia: desde la portada se
+      llega a la ficha de un grupo, con su horario, en dos pasos, y el
+      formulario solo obliga a dar tres datos. También comprueban los errores,
+      volver atrás sin perder datos, un fallo de envío y que no se envíe dos
+      veces.</p>
 <p>Y lo que no se ha comprobado, para que no se lea más de lo que es:</p>
 <ul>
 <li>No hubo pruebas con usuarios. Si la escuela lo facilita, el siguiente paso es probarla con tres a cinco familias.</li>
@@ -1399,12 +1378,13 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <li>El envío real del formulario no se ha verificado en el servidor de producción.</li>
 </ul>
 </div>
-</div></section>
 
+</div></section>
 <section aria-labelledby="t-10" class="sec revela white" id="s10"><div class="wrap">
 <p class="eyebrow"><span class="eyebrow-n">10</span>de 10</p>
 <h2 class="bloque__titulo" id="t-10">Lo que falta para publicarla</h2>
 <div class="bloque__cuerpo">
+
 <p>El prototipo está publicado para enseñárselo a la escuela, con un aviso
       de que no es su web oficial. Para que sea la web de verdad faltan datos
       que solo la escuela puede dar: la edad orientativa y el precio de cada
@@ -1414,6 +1394,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p>La web está preparada para recibirlos sin rediseñar nada: cada uno es un
       campo pendiente en los archivos de datos.</p>
 </div>
+
 </div></section>
 
 <section aria-labelledby="t-final" class="sec dark final">
