@@ -436,7 +436,7 @@ a { color: inherit; }
 .otros { padding-top: 0.9rem; }
 
 .otro {
-  grid-column: span 4;
+  grid-column: span 3;
   margin: 0;
   padding-bottom: 2rem;
 }
@@ -469,6 +469,7 @@ a.otro__marco { display: block; }
   margin: 0 0 0.25rem;
 }
 
+.otro .otro__tipo { font-size: var(--t-nota); color: var(--gris); margin: 0 0 0.2rem; }
 .otro p { margin: 0; font-size: var(--t-nota); color: var(--gris); line-height: 1.5; }
 
 /* ---------- Sobre mí ---------- */
@@ -711,7 +712,7 @@ a:active { opacity: 0.72; }
   <span class="barra__rol">Product Designer · UX/UI</span>
   <nav class="barra__menu" aria-label="Principal">
     <a href="#trabajo" data-rotulo="diseño de producto">Proyectos</a>
-    <a href="#experiencia" data-rotulo="experiencia profesional">Experiencia</a>
+    <a href="#mas-trabajo" data-rotulo="más trabajo">Más trabajo</a>
     <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
     <a href="#contacto" data-rotulo="contacto">Contacto</a>
     <a href="cv-claudia-erustes.pdf" target="_blank" rel="noopener">CV</a>
@@ -758,7 +759,7 @@ a:active { opacity: 0.72; }
     <div class="seccion__cabeza rejilla filete revela">
       <p class="seccion__rotulo">proyectos</p>
       <h2 class="seccion__titulo">Diseño de producto</h2>
-      <p class="seccion__cuenta">01 a 05</p>
+      <p class="seccion__cuenta">01 a 06</p>
     </div>
 
       <article class="proyecto rejilla revela filete">
@@ -872,44 +873,53 @@ a:active { opacity: 0.72; }
         </div>
       </article>
 le>
-  </section>
-
-  <!-- ============ EXPERIENCIA PROFESIONAL ============ -->
-  <section class="seccion marco" id="experiencia">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">trabajo para clientes</p>
-      <h2 class="seccion__titulo">Experiencia profesional</h2>
-      <p class="seccion__cuenta">Desde 2020</p>
-    </div>
-
-      <article class="proyecto rejilla revela filete">
+        <article class="proyecto rejilla revela filete">
         <p class="proyecto__indice">06</p>
 
         <figure class="proyecto__medio">
-          <img src="imagenes/mailing-portada.jpg" alt="Mosaico de correos diseñados para Tribujito, Bichobola, International Cosmetic, Akon y 9 más 5" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="imagenes/haerentia-portada-800.webp" srcset="imagenes/haerentia-portada-800.webp 800w, imagenes/haerentia-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Piezas de Haerentia: el manual abierto por la pulsera Catalina, el catálogo Ecos Collection, la caja con la flor y una lámina de producto" width="1600" height="1000" loading="lazy" decoding="async">
         </figure>
 
-        <h3 class="proyecto__titulo"><a href="proyectos/flujos-email/">Flujos de email para ecommerce</a></h3>
+        <h3 class="proyecto__titulo"><a href="proyectos/haerentia.html">Haerentia</a></h3>
 
         <div class="proyecto__meta">
-          <div><span class="dato">tipo</span><span class="valor">Trabajo de cliente</span></div>
-          <div><span class="dato">mi papel</span><span class="valor">Catálogo de flujos, campañas, contenido y diseño de cada correo</span></div>
-          <div><span class="dato">año</span><span class="valor">2025–2026</span></div>
+          <div><span class="dato">tipo</span><span class="valor">Trabajo de fin de grado · Marca y servicio</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Todo el proyecto, de la investigación al prototipo</span></div>
+          <div><span class="dato">año</span><span class="valor">2025</span></div>
         </div>
 
         <div class="proyecto__texto">
-          <p>Un catálogo de flujos automáticos de email que creé y adapté
-            a cada marca, y las campañas que diseñé cada semana para diez
-            marcas de ecommerce de nueve empresas.</p>
-          <a class="entrar" href="proyectos/flujos-email/">Ver el caso completo</a>
+          <p>Marca de joyería que emplea y forma a mujeres que han sufrido
+            violencia de género, con un manual de aprendizaje visual para
+            que cualquiera pueda montar las piezas.</p>
+          <a class="entrar" href="proyectos/haerentia.html">Ver el caso completo</a>
         </div>
       </article>
+  </section>
+
+  <!-- ============ MÁS TRABAJO ============ -->
+  <section class="seccion marco" id="mas-trabajo">
+    <div class="seccion__cabeza rejilla filete revela">
+      <p class="seccion__rotulo">marca, comunicación y gráfica</p>
+      <h2 class="seccion__titulo">Más trabajo</h2>
+      <p class="seccion__cuenta">06</p>
+    </div>
 
     <div class="otros rejilla revela escalona">
+        <figure class="otro">
+          <a class="otro__marco" href="proyectos/flujos-email/">
+            <img src="imagenes/mailing-portada.jpg" alt="Mosaico de correos diseñados para Tribujito, Bichobola, International Cosmetic, Akon y 9 más 5" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <p class="otro__tipo">Trabajo de cliente · 2025–2026</p>
+          <h3><a href="proyectos/flujos-email/">Flujos de email para ecommerce</a></h3>
+          <p>Catálogo de flujos automáticos y campañas semanales para diez marcas de ecommerce de nueve empresas.</p>
+          <p><a class="entrar" href="proyectos/flujos-email/">Ver el caso completo</a></p>
+        </figure>
         <figure class="otro">
           <a class="otro__marco" href="proyectos/intoxicaciones.html">
             <img src="imagenes/otros-editorial-veterinaria.jpg" alt="La guía de intoxicaciones abierta por dos pautas de actuación" width="1200" height="900" loading="lazy" decoding="async">
           </a>
+          <p class="otro__tipo">Encargo freelance · 2025</p>
           <h3><a href="proyectos/intoxicaciones.html">Dômes Pharma · Guía de intoxicaciones</a></h3>
           <p>Guía clínica de urgencias para veterinarios: nueve esquemas con la misma estructura y un color por tóxico.</p>
           <p><a class="entrar" href="proyectos/intoxicaciones.html">Ver el proyecto</a></p>
@@ -918,6 +928,7 @@ le>
           <a class="otro__marco" href="proyectos/etiqueta-horsesite.html">
             <img src="imagenes/otros-etiqueta.jpg" alt="Botella del insecticida Horsesite con la etiqueta aplicada" width="1200" height="900" loading="lazy" decoding="async">
           </a>
+          <p class="otro__tipo">Encargo freelance · 2025</p>
           <h3><a href="proyectos/etiqueta-horsesite.html">Horsesite · Etiqueta de producto</a></h3>
           <p>Insecticida zoosanitario: jerarquía y legibilidad cuando casi todo el contenido lo impone la normativa.</p>
           <p><a class="entrar" href="proyectos/etiqueta-horsesite.html">Ver el proyecto</a></p>
@@ -926,34 +937,16 @@ le>
           <a class="otro__marco" href="proyectos/eurest.html">
             <img src="imagenes/otros-eurest.jpg" alt="El cartel del taller de cocina de Eurest junto a dos fichas de receta" width="1200" height="900" loading="lazy" decoding="async">
           </a>
+          <p class="otro__tipo">Prácticas · 2025</p>
           <h3><a href="proyectos/eurest.html">Eurest · Comedores de empresa</a></h3>
           <p>Cartelería y recetario para Eurest, la marca de Compass Group para empresas e industria.</p>
           <p><a class="entrar" href="proyectos/eurest.html">Ver las piezas</a></p>
-        </figure>
-    </div>
-  </section>
-
-  <!-- ============ MARCA Y DISEÑO VISUAL ============ -->
-  <section class="seccion marco" id="marca">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">proyectos académicos</p>
-      <h2 class="seccion__titulo">Marca y diseño visual</h2>
-      <p class="seccion__cuenta">03</p>
-    </div>
-
-    <div class="otros rejilla revela escalona">
-        <figure class="otro">
-          <a class="otro__marco" href="proyectos/haerentia.html">
-            <img src="imagenes/haerentia-portada.jpg" alt="Piezas de Haerentia: el manual abierto por la pulsera Catalina, el catálogo Ecos Collection, la caja con la flor y una lámina de producto" loading="lazy" decoding="async">
-          </a>
-          <h3><a href="proyectos/haerentia.html">Haerentia · Marca y servicio</a></h3>
-          <p>Marca de joyería que emplea y forma a mujeres que han sufrido violencia de género, con un manual de aprendizaje visual. Trabajo de fin de grado.</p>
-          <p><a class="entrar" href="proyectos/haerentia.html">Ver el caso completo</a></p>
         </figure>
         <figure class="otro">
           <a class="otro__marco" href="proyectos/design-thinking.html">
             <img src="imagenes/otros-design-thinking.jpg" alt="Cartel de la campaña «Madrileño, el Mediterráneo se muere» en un andén de metro" width="1200" height="900" loading="lazy" decoding="async">
           </a>
+          <p class="otro__tipo">Proyecto académico</p>
           <h3><a href="proyectos/design-thinking.html">El Mediterráneo se muere</a></h3>
           <p>Campaña que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking.</p>
           <p><a class="entrar" href="proyectos/design-thinking.html">Ver el proyecto</a></p>
@@ -962,6 +955,7 @@ le>
           <a class="otro__marco" href="proyectos/merchandising-ue.html">
             <img src="imagenes/otros-ue.jpg" alt="Dos botellas-termo blancas con corazones y una cara sonriente dibujados con píxeles rojos" width="1200" height="900" loading="lazy" decoding="async">
           </a>
+          <p class="otro__tipo">Proyecto académico</p>
           <h3><a href="proyectos/merchandising-ue.html">Universidad Europea · Merchandising sostenible</a></h3>
           <p>Propuesta que usa el cuadrado de la marca como píxel: cinco objetos pensados para el día a día del estudiante.</p>
           <p><a class="entrar" href="proyectos/merchandising-ue.html">Ver el proyecto</a></p>
