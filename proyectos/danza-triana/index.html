@@ -831,6 +831,54 @@ a { color: inherit; }
 .pareja--movil { max-width: 40rem; }
 @media (max-width: 520px) { .pareja--movil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ---------- Antes y después ---------- */
+.ads { display: grid; gap: clamp(48px, 6vw, 88px); margin-top: clamp(32px, 4vw, 56px); }
+.ads--movil { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px); }
+@media (max-width: 760px) { .ads--movil { grid-template-columns: minmax(0, 1fr); } }
+.ad { margin: 0; }
+.ad__marco { position: relative; overflow: hidden; border-radius: 10px; outline: 1px solid var(--linea); aspect-ratio: 16 / 10; background: #000; }
+.ad__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ad__antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ad__linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); pointer-events: none; }
+.ad__tirador { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.ad__tirador::before, .ad__tirador::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent; }
+.ad__tirador::before { left: 7px; border-right-color: #161616; }
+.ad__tirador::after { right: 7px; border-left-color: #161616; }
+.ad__rot { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(22,22,22,.85); color: #fff; pointer-events: none; }
+.ad__rot--antes { left: 12px; } .ad__rot--nuevo { right: 12px; }
+.ad__rango { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.ad__marco:has(.ad__rango:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.ad figcaption { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--gris); max-width: none; }
+.ad figcaption b { font-size: 18px; color: var(--tinta); font-weight: 600; }
+.ad figcaption i { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--tinta); margin-bottom: 2px; }
+@media (min-width: 900px) { .ad:not(.ad--movil) figcaption { grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } }
+.ad__pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ad__pareja .zoom img { width: 100%; height: auto; outline: 1px solid var(--linea); border-radius: 8px; }
+
+/* ---------- Antes y después ---------- */
+.ads { display: grid; gap: clamp(48px, 6vw, 88px); margin-top: clamp(32px, 4vw, 56px); }
+.ads--movil { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px); }
+@media (max-width: 760px) { .ads--movil { grid-template-columns: minmax(0, 1fr); } }
+.ad { margin: 0; }
+.ad__marco { position: relative; overflow: hidden; border-radius: 10px; outline: 1px solid var(--linea); aspect-ratio: 16 / 10; background: #000; }
+.ad__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ad__antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ad__linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); pointer-events: none; }
+.ad__tirador { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.ad__tirador::before, .ad__tirador::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent; }
+.ad__tirador::before { left: 7px; border-right-color: #161616; }
+.ad__tirador::after { right: 7px; border-left-color: #161616; }
+.ad__rot { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(22,22,22,.85); color: #fff; pointer-events: none; }
+.ad__rot--antes { left: 12px; } .ad__rot--nuevo { right: 12px; }
+.ad__rango { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.ad__marco:has(.ad__rango:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.ad figcaption { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--gris); max-width: none; }
+.ad figcaption b { font-size: 18px; color: var(--tinta); font-weight: 600; }
+.ad figcaption i { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--tinta); margin-bottom: 2px; }
+@media (min-width: 900px) { .ad:not(.ad--movil) figcaption { grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } }
+.ad__pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ad__pareja .zoom img { width: 100%; height: auto; outline: 1px solid var(--linea); border-radius: 8px; }
+
 /* ---------- Auditoría ---------- */
 .hallazgo { margin-top: clamp(40px, 5vw, 72px); padding-top: 24px; border-top: 2px solid var(--tinta); }
 .hallazgo__cab { display: grid; gap: 6px; margin-bottom: 24px; }
@@ -1240,7 +1288,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <nav aria-label="Navegación del caso" class="topbar">
 <div class="topbar-in">
 <a class="firma" href="../../index.html">Claudia Erustes Barba</a><a class="back" href="../../index.html#trabajo"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg><span>Proyectos</span></a>
-<div class="toc"><ol><li><a href="#inicio">Inicio</a></li><li><a href="#s01"><span class="n">01</span>Por qué</a></li><li><a href="#s02"><span class="n">02</span>Método</a></li><li><a href="#s03"><span class="n">03</span>Hallazgos</a></li><li><a href="#s04"><span class="n">04</span>Perceptible</a></li><li><a href="#s05"><span class="n">05</span>Operable</a></li><li><a href="#s06"><span class="n">06</span>Comprensible</a></li><li><a href="#s07"><span class="n">07</span>Más allá</a></li><li><a href="#s08"><span class="n">08</span>Verificación</a></li><li><a href="#s09"><span class="n">09</span>Siguientes pasos</a></li></ol></div>
+<div class="toc"><ol><li><a href="#inicio">Inicio</a></li><li><a href="#s01"><span class="n">01</span>Por qué</a></li><li><a href="#s02"><span class="n">02</span>Método</a></li><li><a href="#s03"><span class="n">03</span>Hallazgos</a></li><li><a href="#s04"><span class="n">04</span>Antes y después</a></li><li><a href="#s05"><span class="n">05</span>Perceptible</a></li><li><a href="#s06"><span class="n">06</span>Operable</a></li><li><a href="#s07"><span class="n">07</span>Comprensible</a></li><li><a href="#s08"><span class="n">08</span>Más allá</a></li><li><a href="#s09"><span class="n">09</span>Verificación</a></li><li><a href="#s10"><span class="n">10</span>Siguientes pasos</a></li></ol></div>
 <a class="cta" href="https://claudiaerustesmp-sketch.github.io/danza-triana-propuesta/" target="_blank" rel="noopener">Ver prototipo</a>
 </div>
 </nav>
@@ -1261,7 +1309,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 </header>
 
 <section aria-labelledby="t-01" class="sec revela" id="s01"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">01</span>de 09</p>
+<p class="eyebrow"><span class="eyebrow-n">01</span>de 10</p>
 <h2 class="bloque__titulo" id="t-01">Por qué una auditoría de accesibilidad</h2>
 <div class="bloque__cuerpo">
 
@@ -1286,7 +1334,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 
 </div></section>
 <section aria-labelledby="t-02" class="sec revela white" id="s02"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">02</span>de 09</p>
+<p class="eyebrow"><span class="eyebrow-n">02</span>de 10</p>
 <h2 class="bloque__titulo" id="t-02">Método: revisión manual criterio por criterio</h2>
 <div class="bloque__cuerpo">
 
@@ -1313,7 +1361,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 
 </div></section>
 <section aria-labelledby="t-03" class="sec revela" id="s03"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">03</span>de 09</p>
+<p class="eyebrow"><span class="eyebrow-n">03</span>de 10</p>
 <h2 class="bloque__titulo" id="t-03">Lo que encontré: 11 criterios incumplidos</h2>
 <div class="bloque__cuerpo">
 
@@ -1328,8 +1376,89 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p class="tabla-nota">La gravedad es la del problema más serio asociado a cada criterio. Las secciones siguientes agrupan los hallazgos por los cuatro principios de WCAG.</p>
 </div></section>
 <section aria-labelledby="t-04" class="sec revela white" id="s04"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">04</span>de 09</p>
-<h2 class="bloque__titulo" id="t-04">Perceptible: que la información se pueda leer</h2>
+<p class="eyebrow"><span class="eyebrow-n">04</span>de 10</p>
+<h2 class="bloque__titulo" id="t-04">Antes y después, pantalla a pantalla</h2>
+<div class="bloque__cuerpo">
+
+<p>Antes de entrar criterio por criterio, así cambia la web en conjunto. En
+      escritorio, desliza el control de cada imagen para pasar de la web
+      actual al rediseño; también funciona con las flechas del teclado. Cada
+      comparativa resume qué cambió en el diseño y qué en la accesibilidad.</p>
+</div>
+<div class="ads"><figure class="ad">
+<div class="ad__marco" style="--pos:50%">
+<img class="ad__img" src="img/portada.jpg" alt="Rediseño: portada con la foto de una bailaora por capas, el titular y los botones de clase de prueba" width="1800" height="1125" loading="lazy" decoding="async">
+<div class="ad__antes"><img class="ad__img" src="img/antes-escritorio-inicio.jpg" alt="Antes: portada con el logotipo, un menú azul en dos filas y fotos sin texto" width="1800" height="1125" loading="lazy" decoding="async"></div>
+<span class="ad__linea" aria-hidden="true"><span class="ad__tirador"></span></span>
+<span class="ad__rot ad__rot--antes" aria-hidden="true">Antes</span><span class="ad__rot ad__rot--nuevo" aria-hidden="true">Rediseño</span>
+<input class="ad__rango" type="range" min="0" max="100" value="50" aria-label="Comparar La portada: desliza para ver más de la web anterior o del rediseño">
+</div>
+<figcaption><b>La portada</b><span><i>Diseño</i>De un logotipo y fotos sin texto a una foto a sangre por capas, con un titular que dice qué es la escuela y para quién, y la clase de prueba como acción principal.</span><span><i>Accesibilidad</i>Titular en texto real con un degradado que asegura el contraste sobre la foto; las capas decorativas no se leen y el movimiento se detiene con «reducir movimiento».</span></figcaption>
+</figure><figure class="ad">
+<div class="ad__marco" style="--pos:50%">
+<img class="ad__img" src="img/escritorio-horario.jpg" alt="Rediseño: horario en columnas por día, con tarjetas por clase y el color de cada público" width="1800" height="1125" loading="lazy" decoding="async">
+<div class="ad__antes"><img class="ad__img" src="img/antes-escritorio-horarios.jpg" alt="Antes: página de horarios con la tabla del curso como una imagen" width="1800" height="1125" loading="lazy" decoding="async"></div>
+<span class="ad__linea" aria-hidden="true"><span class="ad__tirador"></span></span>
+<span class="ad__rot ad__rot--antes" aria-hidden="true">Antes</span><span class="ad__rot ad__rot--nuevo" aria-hidden="true">Rediseño</span>
+<input class="ad__rango" type="range" min="0" max="100" value="50" aria-label="Comparar El horario: desliza para ver más de la web anterior o del rediseño">
+</div>
+<figcaption><b>El horario</b><span><i>Diseño</i>La imagen de la tabla pasa a ser una semana en columnas, con tarjetas por clase, el estilo de baile delante y color por público.</span><span><i>Accesibilidad</i>Todo en texto: se lee con lector de pantalla, se amplía y se filtra. El color siempre va acompañado de su etiqueta.</span></figcaption>
+</figure><figure class="ad">
+<div class="ad__marco" style="--pos:50%">
+<img class="ad__img" src="img/escritorio-salas.jpg" alt="Rediseño: página propia de alquiler de salas con fotos de las salas" width="1800" height="1125" loading="lazy" decoding="async">
+<div class="ad__antes"><img class="ad__img" src="img/antes-escritorio-instalaciones.jpg" alt="Antes: página de instalaciones con el texto del alquiler bajo el menú azul" width="1800" height="1125" loading="lazy" decoding="async"></div>
+<span class="ad__linea" aria-hidden="true"><span class="ad__tirador"></span></span>
+<span class="ad__rot ad__rot--antes" aria-hidden="true">Antes</span><span class="ad__rot ad__rot--nuevo" aria-hidden="true">Rediseño</span>
+<input class="ad__rango" type="range" min="0" max="100" value="50" aria-label="Comparar El alquiler de salas: desliza para ver más de la web anterior o del rediseño">
+</div>
+<figcaption><b>El alquiler de salas</b><span><i>Diseño</i>Un servicio escondido en un submenú pasa a tener página propia en el menú principal, con fotos y su propia petición.</span><span><i>Accesibilidad</i>Un solo H1 por página y regiones con nombre; antes la estructura de encabezados estaba rota.</span></figcaption>
+</figure><figure class="ad">
+<div class="ad__marco" style="--pos:50%">
+<img class="ad__img" src="img/escritorio-escuela.jpg" alt="Rediseño: página La escuela con la historia, el profesorado y la compañía" width="1800" height="1125" loading="lazy" decoding="async">
+<div class="ad__antes"><img class="ad__img" src="img/antes-escritorio-quienes-somos.jpg" alt="Antes: página Quiénes somos con un párrafo largo sobre fondo azul" width="1800" height="1125" loading="lazy" decoding="async"></div>
+<span class="ad__linea" aria-hidden="true"><span class="ad__tirador"></span></span>
+<span class="ad__rot ad__rot--antes" aria-hidden="true">Antes</span><span class="ad__rot ad__rot--nuevo" aria-hidden="true">Rediseño</span>
+<input class="ad__rango" type="range" min="0" max="100" value="50" aria-label="Comparar La escuela: desliza para ver más de la web anterior o del rediseño">
+</div>
+<figcaption><b>La escuela</b><span><i>Diseño</i>Historia, profesorado y compañía reunidos en una página editorial, con jerarquía clara y fotos de la escuela.</span><span><i>Accesibilidad</i>Texto principal a 16,7:1 de contraste y sin la arroba en «alumn@s», que los lectores de pantalla leen mal.</span></figcaption>
+</figure><figure class="ad">
+<div class="ad__marco" style="--pos:50%">
+<img class="ad__img" src="img/escritorio-contacto.jpg" alt="Rediseño: página de contacto con teléfono pulsable, mapa y acceso a la clase de prueba" width="1800" height="1125" loading="lazy" decoding="async">
+<div class="ad__antes"><img class="ad__img" src="img/antes-escritorio-contacto.jpg" alt="Antes: página de contacto con formulario genérico y captcha" width="1800" height="1125" loading="lazy" decoding="async"></div>
+<span class="ad__linea" aria-hidden="true"><span class="ad__tirador"></span></span>
+<span class="ad__rot ad__rot--antes" aria-hidden="true">Antes</span><span class="ad__rot ad__rot--nuevo" aria-hidden="true">Rediseño</span>
+<input class="ad__rango" type="range" min="0" max="100" value="50" aria-label="Comparar El contacto: desliza para ver más de la web anterior o del rediseño">
+</div>
+<figcaption><b>El contacto</b><span><i>Diseño</i>Del formulario genérico a una página con el teléfono, la dirección y el acceso directo a la clase de prueba.</span><span><i>Accesibilidad</i>Teléfono pulsable, sin captcha visual y con los campos etiquetados y con autocompletado.</span></figcaption>
+</figure></div><div class="ads ads--movil"><figure class="ad ad--movil">
+<div class="ad__pareja">
+<div><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Portada de la web actual en el móvil: logotipo grande y fotos, sin texto" class="zoom" data-full="img/antes-movil-inicio.jpg" type="button"><img alt="Portada de la web actual en el móvil: logotipo grande y fotos, sin texto" decoding="async" height="1688" loading="lazy" src="img/antes-movil-inicio.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+<div class="comparar__lado--nuevo"><p class="comparar__rotulo">Rediseño</p><button aria-label="Ampliar imagen: Portada del rediseño en el móvil: titular, botones y barra fija de clase de prueba" class="zoom" data-full="img/movil-portada.jpg" type="button"><img alt="Portada del rediseño en el móvil: titular, botones y barra fija de clase de prueba" decoding="async" height="1688" loading="lazy" src="img/movil-portada.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</div>
+<figcaption><b>La portada en el móvil</b><span><i>Diseño</i>La primera pantalla dice qué es la escuela y cómo empezar.</span><span><i>Accesibilidad</i>Se puede ampliar con los dedos; antes estaba bloqueado.</span></figcaption>
+</figure><figure class="ad ad--movil">
+<div class="ad__pareja">
+<div><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Página Cursos de la web actual en el móvil: cada grupo es una imagen" class="zoom" data-full="img/antes-movil-cursos.jpg" type="button"><img alt="Página Cursos de la web actual en el móvil: cada grupo es una imagen" decoding="async" height="1688" loading="lazy" src="img/antes-movil-cursos.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+<div class="comparar__lado--nuevo"><p class="comparar__rotulo">Rediseño</p><button aria-label="Ampliar imagen: Ficha de grupo del rediseño en el móvil, en texto" class="zoom" data-full="img/movil-ficha.jpg" type="button"><img alt="Ficha de grupo del rediseño en el móvil, en texto" decoding="async" height="1688" loading="lazy" src="img/movil-ficha.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</div>
+<figcaption><b>Los grupos</b><span><i>Diseño</i>Cada grupo deja de ser una imagen y tiene su ficha en texto.</span><span><i>Accesibilidad</i>Edad, días y estilos en texto; antes, imágenes con alt vacío.</span></figcaption>
+</figure><figure class="ad ad--movil">
+<div class="ad__pareja">
+<div><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Horario de la web actual en el móvil: tabla en imagen ilegible" class="zoom" data-full="img/antes-movil-horarios.jpg" type="button"><img alt="Horario de la web actual en el móvil: tabla en imagen ilegible" decoding="async" height="1688" loading="lazy" src="img/antes-movil-horarios.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+<div class="comparar__lado--nuevo"><p class="comparar__rotulo">Rediseño</p><button aria-label="Ampliar imagen: Horario del rediseño en el móvil: un día cada vez, en tarjetas" class="zoom" data-full="img/movil-horario.jpg" type="button"><img alt="Horario del rediseño en el móvil: un día cada vez, en tarjetas" decoding="async" height="1688" loading="lazy" src="img/movil-horario.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</div>
+<figcaption><b>El horario en el móvil</b><span><i>Diseño</i>Un día cada vez, con pestañas.</span><span><i>Accesibilidad</i>De letra de 5 px en una imagen a texto real que se adapta hasta 320 px.</span></figcaption>
+</figure><figure class="ad ad--movil">
+<div class="ad__pareja">
+<div><p class="comparar__rotulo">Antes · web actual</p><button aria-label="Ampliar imagen: Formulario de la web actual en el móvil, con captcha y campos cortados" class="zoom" data-full="img/antes-movil-contacto.jpg" type="button"><img alt="Formulario de la web actual en el móvil, con captcha y campos cortados" decoding="async" height="1688" loading="lazy" src="img/antes-movil-contacto.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+<div class="comparar__lado--nuevo"><p class="comparar__rotulo">Rediseño</p><button aria-label="Ampliar imagen: Formulario de clase de prueba del rediseño en el móvil, en tres pasos" class="zoom" data-full="img/movil-form.jpg" type="button"><img alt="Formulario de clase de prueba del rediseño en el móvil, en tres pasos" decoding="async" height="1688" loading="lazy" src="img/movil-form.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div>
+</div>
+<figcaption><b>El formulario</b><span><i>Diseño</i>Tres pasos cortos, con el grupo ya elegido desde la ficha.</span><span><i>Accesibilidad</i>Sin captcha, con errores junto a cada campo y nada se sale de la pantalla.</span></figcaption>
+</figure></div>
+</div></section>
+<section aria-labelledby="t-05" class="sec revela" id="s05"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">05</span>de 10</p>
+<h2 class="bloque__titulo" id="t-05">Perceptible: que la información se pueda leer</h2>
 <div class="bloque__cuerpo">
 
 <p>Es el principio con más fallos y el más grave: si la información está
@@ -1390,9 +1519,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p class="hallazgo__verif"><span>Cómo lo comprobé</span>Medí el ancho de cada página a 320 px. Al hacerlo para este caso encontré un fallo en mi propio rediseño: en la barra fija del móvil, el botón «Prueba una clase gratis» se cortaba por debajo de 360 px. Lo corregí dejando «Llamar» solo con su icono a ese ancho, con el texto disponible para lectores de pantalla.</p>
 </article>
 </div></section>
-<section aria-labelledby="t-05" class="sec revela" id="s05"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">05</span>de 09</p>
-<h2 class="bloque__titulo" id="t-05">Operable: que se pueda usar sin ratón</h2>
+<section aria-labelledby="t-06" class="sec revela white" id="s06"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">06</span>de 10</p>
+<h2 class="bloque__titulo" id="t-06">Operable: que se pueda usar sin ratón</h2>
 <div class="bloque__cuerpo">
 
 <p>Con el teclado, la web actual se puede recorrer, pero mal: no hay atajos,
@@ -1436,9 +1565,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p class="hallazgo__verif"><span>Cómo lo comprobé</span>Pendiente de comprobar con un lector de pantalla real. El marcado lo revisa axe sin errores.</p>
 </article>
 </div></section>
-<section aria-labelledby="t-06" class="sec revela white" id="s06"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">06</span>de 09</p>
-<h2 class="bloque__titulo" id="t-06">Comprensible: un formulario que no se equivoca por ti</h2>
+<section aria-labelledby="t-07" class="sec revela" id="s07"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">07</span>de 10</p>
+<h2 class="bloque__titulo" id="t-07">Comprensible: un formulario que no se equivoca por ti</h2>
 <div class="bloque__cuerpo">
 
 <p>El formulario es la única puerta de entrada para pedir información, y es
@@ -1482,9 +1611,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p class="hallazgo__verif"><span>Cómo lo comprobé</span>El campo no recibe el foco con Tab y no aparece en el árbol de accesibilidad. Su eficacia contra el spam real solo se podrá medir con la web publicada.</p>
 </article>
 </div></section>
-<section aria-labelledby="t-07" class="sec revela" id="s07"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">07</span>de 09</p>
-<h2 class="bloque__titulo" id="t-07">Más allá de los criterios</h2>
+<section aria-labelledby="t-08" class="sec revela white" id="s08"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">08</span>de 10</p>
+<h2 class="bloque__titulo" id="t-08">Más allá de los criterios</h2>
 <div class="bloque__cuerpo">
 
 <p>Cumplir WCAG es el mínimo. Algunas decisiones de diseño
@@ -1505,9 +1634,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <figure class="comparar__lado comparar__lado--nuevo"><p class="comparar__rotulo">Rediseño</p><button aria-label="Ampliar imagen: Portada del rediseño en el móvil: titular, entradilla, botones y la barra fija con «Llamar» y «Prueba una clase gratis»" class="zoom" data-full="img/movil-portada.jpg" type="button"><img alt="Portada del rediseño en el móvil: titular, entradilla, botones y la barra fija con «Llamar» y «Prueba una clase gratis»" decoding="async" height="1688" loading="lazy" src="img/movil-portada.jpg" width="780"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El rediseño: texto real desde la primera pantalla y las dos acciones siempre a mano.</figcaption></figure>
 </div>
 </div></section>
-<section aria-labelledby="t-08" class="sec revela white" id="s08"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">08</span>de 09</p>
-<h2 class="bloque__titulo" id="t-08">Verificación: lo comprobado y lo que no</h2>
+<section aria-labelledby="t-09" class="sec revela" id="s09"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">09</span>de 10</p>
+<h2 class="bloque__titulo" id="t-09">Verificación: lo comprobado y lo que no</h2>
 <div class="bloque__cuerpo">
 
 <p>Construí el rediseño en código para poder comprobarlo, no solo
@@ -1538,9 +1667,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 </ul>
 </div>
 </div></section>
-<section aria-labelledby="t-09" class="sec revela" id="s09"><div class="wrap">
-<p class="eyebrow"><span class="eyebrow-n">09</span>de 09</p>
-<h2 class="bloque__titulo" id="t-09">Siguientes pasos</h2>
+<section aria-labelledby="t-10" class="sec revela white" id="s10"><div class="wrap">
+<p class="eyebrow"><span class="eyebrow-n">10</span>de 10</p>
+<h2 class="bloque__titulo" id="t-10">Siguientes pasos</h2>
 <div class="bloque__cuerpo">
 
 <ol class="secuencia">
@@ -1660,5 +1789,6 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === stage) close(); });
   dlg.addEventListener('close', function () { if (big) big.removeAttribute('src'); if (opener) { opener.focus(); opener = null; } });
 })();
-</script></body>
+</script><script>document.querySelectorAll(".ad__rango").forEach(function(r){var m=r.closest(".ad__marco");r.addEventListener("input",function(){m.style.setProperty("--pos",r.value+"%")});});</script>
+</body>
 </html>
