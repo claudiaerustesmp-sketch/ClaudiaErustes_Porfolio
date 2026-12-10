@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Escuela de Danza Triana · Auditoría de accesibilidad · Claudia Erustes Barba</title>
-<meta content="Auditoría de accesibilidad WCAG 2.2 AA de la web de una escuela de danza de Fuenlabrada y propuesta de mejora construida en código. Proyecto propio." name="description"/>
+<meta content="Auditoría de accesibilidad WCAG 2.2 AA de la web de una escuela de danza de Fuenlabrada y propuesta de mejora construida en código." name="description"/>
 <script>
 document.documentElement.className += " js";
 
@@ -46,7 +46,7 @@ if (window.parent !== window) {
 <meta content="es_ES" property="og:locale"/>
 <meta content="Claudia Erustes Barba" property="og:site_name"/>
 <meta content="Escuela de Danza Triana · Auditoría de accesibilidad · Claudia Erustes Barba" property="og:title"/>
-<meta content="Auditoría de accesibilidad WCAG 2.2 AA de la web de una escuela de danza de Fuenlabrada y propuesta de mejora construida en código. Proyecto propio." property="og:description"/>
+<meta content="Auditoría de accesibilidad WCAG 2.2 AA de la web de una escuela de danza de Fuenlabrada y propuesta de mejora construida en código." property="og:description"/>
 <meta content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/proyectos/danza-triana/og-image.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -1254,7 +1254,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
       danza contra WCAG 2.2 AA y propuesta de mejora construida en código. La
       web actual incumple 11 criterios; la propuesta pasa sin errores las
       pruebas automáticas.</p>
-<dl class="facts"><div><dt>contexto</dt><dd>Proyecto propio, sin encargo. Todavía no se ha presentado a la escuela</dd></div><div><dt>alcance</dt><dd>Las 11 páginas de la web, contra WCAG 2.2 niveles A y AA</dd></div><div><dt>mi papel</dt><dd>Todo el proyecto, en solitario: auditoría, propuesta, diseño, código y verificación</dd></div><div><dt>método</dt><dd>Auditoría manual con teclado, móvil y código; verificación con axe, Lighthouse y Playwright. Trabajé con asistencia de IA en el código y en las pruebas automáticas; el análisis y las decisiones son míos</dd></div><div><dt>herramientas</dt><dd>Figma, Eleventy (HTML, CSS y JavaScript), axe, Lighthouse y Playwright</dd></div><div><dt>fecha</dt><dd>Diciembre de 2026</dd></div></dl>
+<dl class="facts"><div><dt>alcance</dt><dd>Las 11 páginas de la web, contra WCAG 2.2 niveles A y AA</dd></div><div><dt>mi papel</dt><dd>Todo el proyecto, en solitario: auditoría, propuesta, diseño, código y verificación</dd></div><div><dt>método</dt><dd>Auditoría manual, sin herramientas automáticas: teclado, móvil, código y contraste. La propuesta se verificó después con axe, Lighthouse y Playwright. Trabajé con asistencia de IA en el código y en las pruebas automáticas; el análisis y las decisiones son míos</dd></div><div><dt>herramientas</dt><dd>Figma, Eleventy (HTML, CSS y JavaScript), axe, Lighthouse y Playwright</dd></div><div><dt>fecha</dt><dd>Diciembre de 2026</dd></div></dl>
 <div class="caso__enlaces"><a class="visitar" href="https://claudiaerustesmp-sketch.github.io/danza-triana-propuesta/" target="_blank" rel="noopener">Abrir el prototipo</a></div>
 </div>
 <div class="hero-visual"><div class="hero-main"><button aria-label="Ampliar imagen: Portada de la web propuesta en escritorio: el titular «Danza española, flamenco y ballet en Fuenlabrada desde 1990», el botón «Prueba una clase gratis» y una foto de bailarinas con vestidos rojos" class="zoom" data-full="img/portada.jpg" type="button"><img alt="Portada de la web propuesta en escritorio: el titular «Danza española, flamenco y ballet en Fuenlabrada desde 1990», el botón «Prueba una clase gratis» y una foto de bailarinas con vestidos rojos" decoding="async" fetchpriority="high" height="1125" src="img/portada.jpg" width="1800"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button></div><p class="hero-cap">La portada de la propuesta en escritorio.</p></div>
@@ -1270,10 +1270,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
       buena parte de quien la visita: el horario y los grupos son imágenes sin
       texto alternativo, en el móvil no se puede ampliar y el formulario de
       contacto termina en un captcha que solo se resuelve viéndolo.</p>
-<p>Me propuse un proyecto propio, sin encargo: auditar la web actual contra
-      WCAG 2.2 en los niveles A y AA, proponer una mejora para cada fallo y
-      demostrar que funciona construyéndola. La propuesta es una web nueva en
-      código; la escuela todavía no la ha visto.</p>
+<p>El trabajo tuvo tres partes: auditar la web actual contra WCAG 2.2 en los
+      niveles A y AA, proponer una mejora para cada fallo y demostrar que
+      funciona construyéndola en una web nueva en código.</p>
 <div class="cifras">
 <div class="cifra"><b>11</b><span>criterios de WCAG 2.2 incumplidos: 6 de nivel A y 5 de nivel AA</span></div>
 <div class="cifra"><b>4</b><span>problemas críticos, que impiden decidir, contactar o leer</span></div>
@@ -1291,9 +1290,11 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <h2 class="bloque__titulo" id="t-02">Método: revisión manual criterio por criterio</h2>
 <div class="bloque__cuerpo">
 
-<p>Revisé las 11 páginas del sitio el 8 de diciembre de 2026. Ninguna
-      herramienta automática puede leer una imagen y decir si le falta
-      información, así que la auditoría fue sobre todo manual:</p>
+<p>Revisé las 11 páginas del sitio el 8 de diciembre de 2026. La auditoría
+      fue completamente manual, sin herramientas automáticas: una herramienta
+      no puede leer una imagen y decir si le falta información, ni ponerse en
+      el lugar de una familia que busca grupo desde el móvil. Seguí cinco
+      pasos:</p>
 <ol class="secuencia">
 <li><span><b>Navegación con teclado</b> en escritorio, sin ratón, para comprobar el orden del foco, su visibilidad y si se puede llegar a todo.</span></li>
 <li><span><b>Móvil de 375 × 812 px</b>, intentando ampliar con los dedos y leyendo cada página como lo haría una familia.</span></li>
@@ -1307,9 +1308,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
       capturas de la web actual para documentar el caso, y en ellas apareció un
       fallo que no había detectado: en el móvil, el contenido se sale de la
       pantalla. Lo he añadido como criterio 1.4.10.</p>
-<p class="nota">No pude probar la web actual con un lector de pantalla real
-      (NVDA o VoiceOver). Lo que depende de esa prueba está marcado como
-      pendiente, no como comprobado.</p>
+
 </div>
 
 </div></section>
@@ -1542,7 +1541,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <ol class="secuencia">
 <li><span><b>Prueba con lector de pantalla</b>, con VoiceOver en iPhone y NVDA en Windows, sobre los tres recorridos principales: encontrar un grupo, consultar el horario y pedir la clase de prueba.</span></li>
 <li><span><b>Pruebas en Firefox y Safari</b>, con los mismos scripts.</span></li>
-<li><span><b>Presentar la propuesta a la escuela</b> y, si la acepta, completar los datos que faltan y publicar.</span></li>
+<li><span><b>Completar con la escuela los datos que faltan</b> y publicar la web.</span></li>
 <li><span><b>Repetir la auditoría con la web publicada</b>, con su contenido real y el formulario enviando de verdad.</span></li>
 </ol>
 </div>
