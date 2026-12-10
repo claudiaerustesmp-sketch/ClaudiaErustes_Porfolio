@@ -1422,7 +1422,7 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <header class="hallazgo__cab"><p class="hallazgo__crit">2.4.7 · 2.5.8</p><h3>Un foco que casi no se ve</h3><p class="hallazgo__tags"><span>Nivel AA</span><span class="g-baja">Gravedad baja</span></p></header>
 <div class="hallazgo__par">
 <div class="hallazgo__lado"><p class="hallazgo__rot">Problema en la web actual</p><p>El indicador de foco existe, pero es una línea punteada de 1 px sobre el azul del menú: muy difícil de seguir. Los enlaces del menú y del pie son pequeños y están muy juntos.</p></div>
-<div class="hallazgo__lado hallazgo__lado--nuevo"><p class="hallazgo__rot">Propuesta de mejora</p><p>Un contorno de 3 px en burdeos, separado 3 px del elemento, en todos los controles. Los botones y enlaces de acción miden al menos 44 px de alto, por encima del mínimo de 24 px de WCAG 2.2.</p><figure class="evidencia "><button aria-label="Ampliar imagen: Botón «Prueba una clase gratis» de la cabecera con el contorno de foco burdeos alrededor" class="zoom" data-full="img/propuesta-foco.jpg" type="button"><img alt="Botón «Prueba una clase gratis» de la cabecera con el contorno de foco burdeos alrededor" decoding="async" height="170" loading="lazy" src="img/propuesta-foco.jpg" width="1180"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El foco del teclado en el botón principal.</figcaption></figure></div>
+<div class="hallazgo__lado hallazgo__lado--nuevo"><p class="hallazgo__rot">Propuesta de mejora</p><p>Un contorno de 3 px, separado 3 px del elemento, en todos los controles: burdeos sobre los fondos claros y crema sobre la foto oscura de la portada. Los botones y enlaces de acción miden al menos 44 px de alto, por encima del mínimo de 24 px de WCAG 2.2.</p><figure class="evidencia "><button aria-label="Ampliar imagen: Botón «Prueba una clase gratis» de la cabecera con el contorno de foco burdeos alrededor" class="zoom" data-full="img/propuesta-foco.jpg" type="button"><img alt="Botón «Prueba una clase gratis» de la cabecera con el contorno de foco burdeos alrededor" decoding="async" height="170" loading="lazy" src="img/propuesta-foco.jpg" width="1180"/><span aria-hidden="true" class="zoom-hint">Ampliar</span></button><figcaption>El foco del teclado en el botón principal.</figcaption></figure></div>
 </div>
 <p class="hallazgo__verif"><span>Cómo lo comprobé</span>Recorrí la portada con Tab en Chromium y capturé el foco en cada control de la cabecera.</p>
 </article><article class="hallazgo">
@@ -1494,7 +1494,9 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <li><b>El color nunca va solo.</b> En el horario, el burdeos marca las clases de niñas y niños y el ocre las de adultos, pero cada tarjeta lo dice también en texto (1.4.1).</li>
 <li><b>El teléfono se puede pulsar.</b> En la web actual no hay ni un enlace tel: en todo el sitio. En la propuesta, el teléfono es un enlace en la cabecera, en la barra fija del móvil y en cada ficha.</li>
 <li><b>Sin arroba.</b> «Alumn@s» se lee de forma confusa con un lector de pantalla. La propuesta usa formas como «alumnado» o «niñas y niños».</li>
-<li><b>Menos movimiento si se pide.</b> Con la preferencia de reducir movimiento del sistema activada, desaparecen las transiciones y animaciones.</li>
+<li><b>Una portada con movimiento, pero opcional.</b> La foto de la portada está montada en tres capas (el escenario, la palabra «Triana» y la bailaora recortada) que se desplazan a distinta velocidad con el ratón y el scroll. Con la preferencia de reducir movimiento del sistema, las capas se quedan quietas y desaparecen el resto de transiciones.</li>
+<li><b>Texto sobre foto, siempre legible.</b> El titular de la portada no depende de la imagen: un degradado oscuro bajo el texto garantiza el contraste en cualquier ancho de pantalla.</li>
+<li><b>Lo decorativo no se lee.</b> Las capas de la foto y la palabra gigante están ocultas para los lectores de pantalla, que reciben en su lugar una descripción breve de la escena.</li>
 <li><b>Títulos de página correctos.</b> En la web actual, «Instalaciones» se titula «: noticias» y «Compañía», «: cursos». Cada página de la propuesta tiene un título propio, que es lo primero que anuncia un lector de pantalla.</li>
 </ul>
 </div>
@@ -1511,7 +1513,10 @@ dialog.viewer::backdrop { background: var(--c-visor-fondo); }
 <p>Construí la propuesta en código para poder comprobarla, no solo
       dibujarla. Después de una auditoría propia del prototipo, en la que
       corregí desbordes, márgenes y un salto de maquetación al cargar la
-      letra, pasé estas pruebas en Chromium:</p>
+      letra, pasé estas pruebas en Chromium. Las repetí al rediseñar la
+      portada con la foto por capas, y encontraron un detalle que corregí: el
+      contorno de foco de «Saltar al contenido» apenas se veía sobre la foto
+      oscura.</p>
 <div class="cifras">
 <div class="cifra"><b>0</b><span>errores con axe en 30 páginas y 9 estados de la interfaz</span></div>
 <div class="cifra"><b>100</b><span>en accesibilidad en Lighthouse</span></div>
