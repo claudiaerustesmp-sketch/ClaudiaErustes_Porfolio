@@ -493,10 +493,16 @@ a.otro__marco { display: block; }
   letter-spacing: -0.012em;
 }
 
-/* Pequeño: pone cara al texto sin quitarle protagonismo. */
-.sobre__retrato { grid-column: 10 / -1; max-width: 20rem; margin: 0; align-self: start; }
+/* El retrato acompaña al texto desde arriba, sin hueco muerto entre ambos. */
+.sobre__retrato { grid-column: 10 / -1; margin: 0; align-self: start; }
+.sobre__texto { grid-column: 1 / 8; }
+/* Variante B: retrato a la izquierda, texto a la derecha. */
+.sobre--ficha .sobre__retrato { grid-column: 1 / 5; grid-row: 1; width: 100%; max-width: 18rem; justify-self: end; }
+.sobre--ficha .sobre__texto { grid-column: 5 / 12; grid-row: 1; }
 
 .sobre__retrato img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.sobre--ficha .sobre__retrato img { aspect-ratio: 4 / 5; object-position: 50% 30%; border-radius: 0.75rem; }
+.sobre__texto p { text-wrap: pretty; }
 
 /* Ficha técnica: dos columnas, para no empujar los proyectos hacia abajo */
 .tabla { margin-top: clamp(2rem, 4vw, 3rem); }
@@ -677,6 +683,8 @@ a:active { opacity: 0.72; }
   .proyecto__indice { grid-column: 1 / -1; margin-bottom: 0.5rem; }
   .proyecto__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 1rem; margin-bottom: 1.25rem; }
   .sobre__retrato { max-width: 14rem; margin-top: 2rem; }
+  .sobre--ficha .sobre__retrato, .sobre--ficha .sobre__texto { grid-row: auto; grid-column: 1 / -1; }
+  .sobre--ficha .sobre__retrato { order: -1; margin: 0 0 1.5rem; justify-self: start; max-width: 14rem; }
   .tabla__valor { margin-top: 0.6rem; }
   .pie span:nth-of-type(1),
   .pie span:nth-of-type(2),
@@ -977,29 +985,29 @@ a:active { opacity: 0.72; }
       <p class="seccion__cuenta">Leganés, Madrid</p>
     </div>
 
-    <div class="sobre rejilla revela">
+    <div class="sobre sobre--ficha rejilla revela">
       <div class="sobre__texto">
         <p>
-          Me formé en marketing y publicidad, después en diseño gráfico y
-          multimedia, y completé el máster de UX/UI. Esa combinación define
-          cómo trabajo: entiendo qué necesita comunicar una marca, cómo se
-          construye su identidad y cómo convertirlo en un producto que la gente
-          entiende y usa.
+          Soy diseñadora gráfica y digital. Me formé en marketing y publicidad,
+          después en diseño gráfico y multimedia, y terminé con un máster de
+          UX/UI. Esa mezcla se nota en cómo trabajo: antes de dibujar, ordeno
+          qué tiene que entender quien&nbsp;lo&nbsp;mira.
         </p>
         <p>
-          Entre 2020 y 2026 trabajé como diseñadora freelance. La colaboración
-          más continuada fue con el equipo de Migraciones.io: primero con sus
-          fundadores, cuando trabajaban por su cuenta, y desde 2025 con la
-          agencia Shopify que constituyeron, para marcas de ecommerce de
-          cosmética, moda, deporte, mascotas, vino y productos infantiles.
-          Antes hice prácticas de diseño gráfico en Compass Group, para Eurest,
-          y trabajé como técnica de marketing y publicidad en JustEasy Digital
-          Agency.
+          Entre 2020 y 2026 trabajé como freelance. La colaboración más larga
+          fue con el equipo de Migraciones.io, primero con sus fundadores y
+          desde 2025 con la agencia Shopify que constituyeron: flujos de email
+          y campañas para marcas de cosmética, moda, deporte, mascotas, vino y
+          productos infantiles. Como encargos directos hice diseño editorial y
+          packaging, como la guía clínica de Dômes Pharma y la etiqueta de
+          Horsesite. Antes hice prácticas de diseño gráfico en Compass Group,
+          para Eurest, y trabajé como técnica de marketing y publicidad en
+          JustEasy Digital Agency.
         </p>
         <p>
-          Me adapto con rapidez a marcas y sectores muy distintos, y cuido por
-          igual lo visual y lo funcional. Busco incorporarme a un equipo de
-          diseño de producto, en Madrid o en remoto.
+          Me muevo igual en InDesign, preparando un archivo para imprenta, que
+          en Figma o en HTML y CSS. Busco incorporarme a un equipo de diseño,
+          de marca, marketing o producto, en Madrid o en remoto.
         </p>
       </div>
 
@@ -1192,7 +1200,7 @@ a:active { opacity: 0.72; }
       avance.style.transform = 'scaleX(' + parte.toFixed(4) + ')';
     }
 
-    var corte = window.scrollY + 90;
+    var corte = window.scrollY + window.innerHeight * 0.35;
     var actual = null;
     secciones.forEach(function (s) {
       var arriba = s.nodo.getBoundingClientRect().top + window.scrollY;
