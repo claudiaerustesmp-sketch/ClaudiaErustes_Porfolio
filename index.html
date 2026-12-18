@@ -731,8 +731,9 @@ a:active { opacity: 0.72; }
 }
 
 /* Sobre la portada oscura, la barra también es oscura. */
-.barra { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-.barra.barra--oscura { background: #121212; color: #B5B5B5; border-bottom-color: #2A2A2A; }
+.barra { transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; border-bottom-color: transparent; box-shadow: 0 0 0 100vmax var(--fondo-barra, var(--papel)); clip-path: inset(0 -100vmax); }
+.barra::after { content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: -1px; height: 1px; background: var(--linea-barra, var(--linea)); pointer-events: none; }
+.barra.barra--oscura { background: #121212; color: #B5B5B5; border-bottom-color: #2A2A2A; --fondo-barra: #121212; --linea-barra: #2A2A2A; }
 .barra--oscura .barra__firma, .barra--oscura .barra__menu a:hover, .barra--oscura .barra__menu a.aqui { color: #FAFAFA; }
 .barra--oscura .barra__menu a { color: #B5B5B5; }
 .barra--oscura .barra__avance { background: #FAFAFA; }
