@@ -359,6 +359,8 @@ a { color: inherit; }
   align-items: start;
 }
 
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 .proyecto__indice {
   grid-column: 1 / 2;
   font-size: var(--t-nota);
@@ -368,7 +370,7 @@ a { color: inherit; }
 /* Imagen y texto lado a lado: la portada ocupa media página, no la página
    entera, y el título y la ficha se leen sin bajar. */
 .proyecto__medio {
-  grid-column: 2 / 8;
+  grid-column: 2 / 7;
   grid-row: 1 / span 3;
   margin: 0;
   aspect-ratio: 16 / 9;
@@ -383,7 +385,7 @@ a { color: inherit; }
 }
 
 .proyecto__titulo {
-  grid-column: 8 / -1;
+  grid-column: 7 / -1;
   grid-row: 1;
   font-family: var(--display);
   font-weight: 600;
@@ -403,7 +405,7 @@ a { color: inherit; }
 .proyecto:hover .proyecto__titulo a { color: var(--acento); }
 
 .proyecto__meta {
-  grid-column: 8 / -1;
+  grid-column: 7 / -1;
   grid-row: 2;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -412,7 +414,7 @@ a { color: inherit; }
 }
 
 .proyecto__texto {
-  grid-column: 8 / -1;
+  grid-column: 7 / -1;
   grid-row: 3;
   align-self: start;
 }
@@ -722,9 +724,8 @@ a:active { opacity: 0.72; }
   <a class="barra__firma" href="index.html">Claudia Erustes</a>
   <span class="barra__rol">Graphic &amp; Digital Designer</span>
   <nav class="barra__menu" aria-label="Principal">
-    <a href="#trabajo" data-rotulo="trabajo seleccionado">Proyectos</a>
-    <a href="#mas-trabajo" data-rotulo="otros proyectos">Otros proyectos</a>
-    <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
+    <a href="#trabajo" data-rotulo="proyectos">Proyectos</a>
+        <a href="#sobre" data-rotulo="perfil">Sobre mí</a>
     <a href="#contacto" data-rotulo="contacto">Contacto</a>
     <a href="cv-claudia-erustes.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
@@ -768,11 +769,7 @@ a:active { opacity: 0.72; }
 
   <!-- ============ TRABAJO SELECCIONADO ============ -->
   <section class="seccion marco" id="trabajo">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">proyectos</p>
-      <h2 class="seccion__titulo">Trabajo seleccionado</h2>
-      <p class="seccion__cuenta">01 a 08</p>
-    </div>
+    <h2 class="visualmente-oculto">Proyectos</h2>
 
       <article class="proyecto rejilla revela filete">
         <p class="proyecto__indice">01</p>
@@ -884,24 +881,48 @@ a:active { opacity: 0.72; }
         <p class="proyecto__indice">06</p>
 
         <figure class="proyecto__medio">
-          <img src="imagenes/horsesite-portada-800.webp" srcset="imagenes/horsesite-portada-800.webp 800w, imagenes/horsesite-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Botella del insecticida Horsesite con la etiqueta aplicada" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="imagenes/paw-match-portada-800.webp" srcset="imagenes/paw-match-portada-800.webp 800w, imagenes/paw-match-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Pantallas de PAW MATCH en diagonal: la bienvenida rosa en el centro, el onboarding, la ficha de Lira con su foto, la revisión antes de enviar y el mensaje enviado" width="1600" height="900" loading="lazy" decoding="async">
         </figure>
 
-        <h3 class="proyecto__titulo"><a href="proyectos/etiqueta-horsesite.html">Horsesite</a></h3>
+        <h3 class="proyecto__titulo"><a href="proyectos/paw-match/index.html">PAW MATCH</a></h3>
 
         <div class="proyecto__meta">
-          <div><span class="dato">tipo</span><span class="valor">Encargo freelance · Packaging y etiquetado</span></div>
-          <div><span class="dato">mi papel</span><span class="valor">Diseño y maquetación de la etiqueta</span></div>
-          <div><span class="dato">año</span><span class="valor">2025</span></div>
+          <div><span class="dato">tipo</span><span class="valor">Rediseño UX/UI de una app móvil</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Auditoría, recorrido, prototipo, identidad y logo</span></div>
+          <div><span class="dato">año</span><span class="valor">2026</span></div>
         </div>
 
         <div class="proyecto__texto">
-          <p>Insecticida zoosanitario: jerarquía y legibilidad cuando casi todo el contenido lo impone la normativa.</p>
-          <a class="entrar" href="proyectos/etiqueta-horsesite.html">Ver el caso completo</a>
+          <p>Una app de adopción de perros que nació durante mi formación universitaria, rediseñada como proyecto personal para que cada perro
+            se presente primero por lo que necesita en su día a día. Su foto llega después, y el contacto
+            con la protectora es un mensaje claro y revisado.</p>
+          <a class="entrar" href="proyectos/paw-match/index.html">Ver el caso completo</a>
         </div>
       </article>
       <article class="proyecto rejilla revela filete">
         <p class="proyecto__indice">07</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/uxflow-portada-800.webp" srcset="imagenes/uxflow-portada-800.webp 800w, imagenes/uxflow-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Portátil con el dashboard de UXFlow AI junto a las pantallas de Revisión IA e Informe Strategy" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/uxflow-ai/index.html">UXFlow AI</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Proyecto conceptual de Product Design</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Concepto, requisitos y revisión de las decisiones de diseño</span></div>
+          <div><span class="dato">año</span><span class="valor">2026</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Mi sistema de agentes de IA del máster, convertido en el concepto de una plataforma B2B
+            para equipos UX: los resultados de la IA se revisan, se rastrean hasta
+            su origen y los deciden las personas.</p>
+          <a class="entrar" href="proyectos/uxflow-ai/index.html">Ver el caso completo</a>
+        </div>
+      </article>
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">08</p>
 
         <figure class="proyecto__medio">
           <img src="imagenes/madrid-habitada-portada-800.webp" srcset="imagenes/madrid-habitada-portada-800.webp 800w, imagenes/madrid-habitada-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Dos móviles en una terraza de barrio con el inicio de Madrid Habitada y la ficha de Café Athenea, junto al logotipo" width="1600" height="901" loading="lazy" decoding="async">
@@ -923,7 +944,7 @@ a:active { opacity: 0.72; }
         </div>
       </article>
       <article class="proyecto rejilla revela filete">
-        <p class="proyecto__indice">08</p>
+        <p class="proyecto__indice">09</p>
 
         <figure class="proyecto__medio">
           <img src="imagenes/eurest-portada-800.webp" srcset="imagenes/eurest-portada-800.webp 800w, imagenes/eurest-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="El cartel del taller de cocina de Eurest junto a dos fichas de receta" width="1600" height="900" loading="lazy" decoding="async">
@@ -942,59 +963,70 @@ a:active { opacity: 0.72; }
           <a class="entrar" href="proyectos/eurest.html">Ver el caso completo</a>
         </div>
       </article>
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">10</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/horsesite-portada-800.webp" srcset="imagenes/horsesite-portada-800.webp 800w, imagenes/horsesite-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Botella del insecticida Horsesite con la etiqueta aplicada" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/etiqueta-horsesite.html">Horsesite</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Encargo freelance · Packaging y etiquetado</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Diseño y maquetación de la etiqueta</span></div>
+          <div><span class="dato">año</span><span class="valor">2025</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Insecticida zoosanitario: jerarquía y legibilidad cuando casi todo el contenido lo impone la normativa.</p>
+          <a class="entrar" href="proyectos/etiqueta-horsesite.html">Ver el caso completo</a>
+        </div>
+      </article>
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">11</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/mediterraneo-portada-800.webp" srcset="imagenes/mediterraneo-portada-800.webp 800w, imagenes/mediterraneo-portada.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Cartel de la campaña «Madrileño, el Mediterráneo se muere» en un andén de metro" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/design-thinking.html">El Mediterráneo se muere</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Proyecto académico · Campaña</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Proyecto completo, de la investigación a la encuesta final</span></div>
+          <div><span class="dato">año</span><span class="valor">Grado</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Campaña que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking.</p>
+          <a class="entrar" href="proyectos/design-thinking.html">Ver el caso completo</a>
+        </div>
+      </article>
+      <article class="proyecto rejilla revela filete">
+        <p class="proyecto__indice">12</p>
+
+        <figure class="proyecto__medio">
+          <img src="imagenes/ue-portada-home-800.webp" srcset="imagenes/ue-portada-home-800.webp 800w, imagenes/ue-portada-home.webp 1600w" sizes="(max-width: 44rem) 100vw, 50vw" alt="Dos botellas-termo blancas con corazones y una cara sonriente dibujados con píxeles rojos" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+
+        <h3 class="proyecto__titulo"><a href="proyectos/merchandising-ue.html">Merchandising Universidad Europea</a></h3>
+
+        <div class="proyecto__meta">
+          <div><span class="dato">tipo</span><span class="valor">Proyecto académico · Concepto gráfico y merchandising</span></div>
+          <div><span class="dato">mi papel</span><span class="valor">Concepto, gráfica y elección de materiales</span></div>
+          <div><span class="dato">año</span><span class="valor">Grado</span></div>
+        </div>
+
+        <div class="proyecto__texto">
+          <p>Propuesta que usa el cuadrado de la marca como píxel: cinco objetos pensados para el día a día del estudiante.</p>
+          <a class="entrar" href="proyectos/merchandising-ue.html">Ver el caso completo</a>
+        </div>
+      </article>
   </section>
 
   <!-- ============ MÁS TRABAJO ============ -->
-  <section class="seccion marco" id="mas-trabajo">
-    <div class="seccion__cabeza rejilla filete revela">
-      <p class="seccion__rotulo">conceptuales, académicos y personales</p>
-      <h2 class="seccion__titulo">Otros proyectos</h2>
-      <p class="seccion__cuenta">09 a 12</p>
-    </div>
-
-    <div class="otros rejilla revela escalona">
-        <figure class="otro">
-          <a class="otro__marco" href="proyectos/paw-match/index.html">
-            <img src="imagenes/paw-match-portada-800.webp" alt="Pantallas de PAW MATCH en diagonal: la bienvenida rosa en el centro, el onboarding, la ficha de Lira con su foto, la revisión antes de enviar y el mensaje enviado" width="800" height="450" loading="lazy" decoding="async">
-          </a>
-          <p class="otro__tipo"><span class="otro__num">09</span>Proyecto personal · 2026</p>
-          <h3><a href="proyectos/paw-match/index.html">PAW MATCH</a></h3>
-          <p>Una app de adopción de perros que nació durante mi formación universitaria, rediseñada como proyecto personal para que cada perro
-            se presente primero por lo que necesita en su día a día. Su foto llega después, y el contacto
-            con la protectora es un mensaje claro y revisado.</p>
-          <p><a class="entrar" href="proyectos/paw-match/index.html">Ver el caso completo</a></p>
-        </figure>
-        <figure class="otro">
-          <a class="otro__marco" href="proyectos/uxflow-ai/index.html">
-            <img src="imagenes/uxflow-portada-800.webp" alt="Portátil con el dashboard de UXFlow AI junto a las pantallas de Revisión IA e Informe Strategy" width="800" height="450" loading="lazy" decoding="async">
-          </a>
-          <p class="otro__tipo"><span class="otro__num">10</span>Proyecto conceptual · 2026</p>
-          <h3><a href="proyectos/uxflow-ai/index.html">UXFlow AI</a></h3>
-          <p>Mi sistema de agentes de IA del máster, convertido en el concepto de una plataforma B2B
-            para equipos UX: los resultados de la IA se revisan, se rastrean hasta
-            su origen y los deciden las personas.</p>
-          <p><a class="entrar" href="proyectos/uxflow-ai/index.html">Ver el caso completo</a></p>
-        </figure>
-        <figure class="otro">
-          <a class="otro__marco" href="proyectos/design-thinking.html">
-            <img src="imagenes/otros-design-thinking-700.webp" alt="Cartel de la campaña «Madrileño, el Mediterráneo se muere» en un andén de metro" width="1200" height="900" loading="lazy" decoding="async">
-          </a>
-          <p class="otro__tipo"><span class="otro__num">11</span>Proyecto académico</p>
-          <h3><a href="proyectos/design-thinking.html">El Mediterráneo se muere</a></h3>
-          <p>Campaña que convierte el transporte público de Madrid en fondo marino. Proceso completo de Design Thinking.</p>
-          <p><a class="entrar" href="proyectos/design-thinking.html">Ver el proyecto</a></p>
-        </figure>
-        <figure class="otro">
-          <a class="otro__marco" href="proyectos/merchandising-ue.html">
-            <img src="imagenes/otros-ue-700.webp" alt="Dos botellas-termo blancas con corazones y una cara sonriente dibujados con píxeles rojos" width="1200" height="900" loading="lazy" decoding="async">
-          </a>
-          <p class="otro__tipo"><span class="otro__num">12</span>Proyecto académico</p>
-          <h3><a href="proyectos/merchandising-ue.html">Universidad Europea · Merchandising sostenible</a></h3>
-          <p>Propuesta que usa el cuadrado de la marca como píxel: cinco objetos pensados para el día a día del estudiante.</p>
-          <p><a class="entrar" href="proyectos/merchandising-ue.html">Ver el proyecto</a></p>
-        </figure>
-    </div>
-  </section>
+  
 
   <!-- ============ SOBRE MÍ ============ -->
   <section class="seccion marco" id="sobre">
