@@ -711,6 +711,35 @@ a:active { opacity: 0.72; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Portada: mosaico oscuro con todos los proyectos detrás del titular. */
+.portada--mosaico { position: relative; overflow: clip; background: #121212; color: #FAFAFA; padding: 0; min-height: min(calc(100svh - 3.25rem), 56rem); display: flex; align-items: flex-end; }
+.mosaico { position: absolute; inset: -3rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; transform: rotate(-6deg) scale(1.15); opacity: 0.42; pointer-events: none; }
+.mosaico div { aspect-ratio: 16 / 10; overflow: hidden; }
+.mosaico img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portada--mosaico::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #121212 18%, rgba(18, 18, 18, 0.2) 70%); }
+.portada__contenido { position: relative; z-index: 1; width: 100%; padding-block: 6rem clamp(3rem, 7vw, 5rem); }
+.portada--mosaico .portada__firma { color: #B5B5B5; }
+.portada--mosaico .portada__rol { color: #FAFAFA; font-size: clamp(3.25rem, 1rem + 7.4vw, 7.75rem); line-height: 0.9; letter-spacing: -0.045em; margin: 0; }
+.portada--mosaico .portada__frase { color: #E2E2E2; font-size: clamp(1.125rem, 0.9rem + 0.7vw, 1.4rem); max-width: 40rem; margin: 1.5rem 0 0; line-height: 1.35; }
+.portada--mosaico .boton { color: #FAFAFA; border-color: #FAFAFA; }
+.portada--mosaico .boton:hover { background: #FAFAFA; color: #161616; }
+.portada--mosaico .boton--lleno { background: #FAFAFA; color: #161616; border-color: #FAFAFA; }
+.portada--mosaico .boton--lleno:hover { background: #D9D9D9; border-color: #D9D9D9; }
+.portada--mosaico .boton:focus-visible { outline-color: #FAFAFA; }
+@media (max-width: 44rem) {
+  .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); inset: -2rem -4rem; }
+  .portada--mosaico { min-height: 36rem; }
+  .portada--mosaico::after { background: linear-gradient(0deg, #121212 35%, rgba(18, 18, 18, 0.6) 100%); }
+}
+
+/* Sobre la portada oscura, la barra también es oscura. */
+.barra { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.barra.barra--oscura { background: #121212; color: #B5B5B5; border-bottom-color: #2A2A2A; }
+.barra--oscura .barra__firma, .barra--oscura .barra__menu a:hover, .barra--oscura .barra__menu a.aqui { color: #FAFAFA; }
+.barra--oscura .barra__menu a { color: #B5B5B5; }
+.barra--oscura .barra__avance { background: #FAFAFA; }
+@media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
 </style>
 <link rel="canonical" href="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/">
 <meta property="og:url" content="https://claudiaerustesmp-sketch.github.io/ClaudiaErustes_Porfolio/">
@@ -735,35 +764,34 @@ a:active { opacity: 0.72; }
 <main id="contenido">
 
   <!-- ============ PORTADA ============ -->
-  <section class="portada marco">
-    <p class="portada__firma">Claudia Erustes</p>
-    <h1 class="portada__rol">Graphic &amp; <span class="nowrap">Digital Designer</span></h1>
-
-    <div class="rejilla">
-      <div class="portada__texto">
-        <p class="portada__frase">Diseño identidades, packaging y piezas digitales para marcas que venden en tienda y en pantalla.</p>
-        <p class="portada__acciones">
-          <a class="boton boton--lleno" href="#trabajo">Ver proyectos</a>
-          <a class="boton" href="cv-claudia-erustes.pdf" download>Descargar CV <span class="boton__nota">PDF</span></a>
-        </p>
-      </div>
-
-      <ul class="portada__oficios">
-        <li>Branding</li>
-        <li>Packaging</li>
-        <li>Diseño editorial</li>
-        <li>Diseño digital</li>
-        <li>UX/UI</li>
-        <li>Leganés, Madrid · presencial o en remoto</li>
-      </ul>
+  <section class="portada portada--mosaico">
+    <div class="mosaico" aria-hidden="true">
+      <div><img src="imagenes/pauca-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/eurest-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/mediterraneo-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/haerentia-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/ue-portada-home-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/domes-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/flujos-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/horsesite-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/danza-triana-portada-v2-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/paw-match-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/uxflow-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/madrid-habitada-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/pauca-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/eurest-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/mediterraneo-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
+      <div><img src="imagenes/haerentia-portada-800.webp" alt="" width="800" height="450" decoding="async"></div>
     </div>
-
-    <ul class="portada__muestras rejilla" aria-label="Proyectos destacados">
-      <li><a href="proyectos/pauca/index.html"><img src="imagenes/pauca-portada-800.webp" srcset="imagenes/pauca-portada-800.webp 800w, imagenes/pauca-portada.webp 1600w" sizes="(max-width: 44rem) 50vw, 300px" alt="" width="1600" height="900"><span>PAUCA</span><small class="portada__disciplina">Marca y packaging</small></a></li>
-      <li><a href="proyectos/intoxicaciones.html"><img src="imagenes/domes-portada-800.webp" srcset="imagenes/domes-portada-800.webp 800w, imagenes/domes-portada.webp 1600w" sizes="(max-width: 44rem) 50vw, 300px" alt="" width="1600" height="900"><span>Dômes Pharma</span><small class="portada__disciplina">Editorial</small></a></li>
-      <li><a href="proyectos/flujos-email/"><img src="imagenes/flujos-portada-800.webp" srcset="imagenes/flujos-portada-800.webp 800w, imagenes/flujos-portada.webp 1600w" sizes="(max-width: 44rem) 50vw, 300px" alt="" width="1600" height="900"><span>Flujos de email</span><small class="portada__disciplina">Email y ecommerce</small></a></li>
-      <li><a href="proyectos/danza-triana/index.html"><img src="imagenes/danza-triana-portada-v2-800.webp" srcset="imagenes/danza-triana-portada-v2-800.webp 800w, imagenes/danza-triana-portada-v2.webp 1600w" sizes="(max-width: 44rem) 50vw, 300px" alt="" width="1600" height="900"><span>Escuela de Danza Triana</span><small class="portada__disciplina">Diseño web</small></a></li>
-    </ul>
+    <div class="portada__contenido marco">
+      <p class="portada__firma">Claudia Erustes · 12 proyectos de marca, editorial, packaging y digital</p>
+      <h1 class="portada__rol">Graphic &amp;<br>Digital Designer</h1>
+      <p class="portada__frase">Diseño identidades, packaging y piezas digitales para marcas que venden en tienda y en pantalla.</p>
+      <p class="portada__acciones">
+        <a class="boton boton--lleno" href="#trabajo">Ver proyectos</a>
+        <a class="boton" href="cv-claudia-erustes.pdf" download>Descargar CV <span class="boton__nota">PDF</span></a>
+      </p>
+    </div>
   </section>
 
 
@@ -1248,5 +1276,20 @@ a:active { opacity: 0.72; }
 })();
 </script>
 
+<script>
+(function () {
+  var barra = document.querySelector('.barra');
+  var portada = document.querySelector('.portada--mosaico');
+  if (!barra || !portada) return;
+  var pendiente = false;
+  function revisa() {
+    pendiente = false;
+    barra.classList.toggle('barra--oscura', portada.getBoundingClientRect().bottom > barra.offsetHeight);
+  }
+  window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(revisa); } }, { passive: true });
+  window.addEventListener('resize', revisa);
+  revisa();
+})();
+</script>
 </body>
 </html>
