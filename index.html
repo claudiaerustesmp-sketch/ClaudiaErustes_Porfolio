@@ -558,9 +558,6 @@ a.otro__marco { display: block; }
 /* ---------- Contacto ---------- */
 
 .contacto {
-  /* Alto mínimo: es la última sección y, sin él, el enlace «Contacto» no
-     podía subirla hasta arriba y parecía que no llevaba a ningún sitio. */
-  min-height: calc(100svh - 6.5rem);
   /* La banda llega a los bordes de la pantalla aunque el contenido siga
      dentro del ancho máximo. */
   box-shadow: 0 0 0 100vmax var(--tinta);
@@ -1250,7 +1247,7 @@ a:active { opacity: 0.72; }
       avance.style.transform = 'scaleX(' + parte.toFixed(4) + ')';
     }
 
-    var corte = window.scrollY + window.innerHeight * 0.35;
+    var corte = window.scrollY + Math.min(window.innerHeight * 0.35, 180);
     var actual = null;
     secciones.forEach(function (s) {
       var arriba = s.nodo.getBoundingClientRect().top + window.scrollY;
@@ -1259,6 +1256,8 @@ a:active { opacity: 0.72; }
 
     // La última sección es más corta que la ventana, así que su borde superior
     // nunca llega a cruzar el corte. Al tocar fondo se marca igualmente.
+    var portadaM = document.querySelector('.portada--mosaico');
+    if (portadaM && portadaM.getBoundingClientRect().bottom > document.querySelector('.barra').getBoundingClientRect().bottom + 1) actual = null;
     var fondo = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     if (fondo && secciones.length) actual = secciones[secciones.length - 1];
 
@@ -1280,11 +1279,13 @@ a:active { opacity: 0.72; }
 (function () {
   var barra = document.querySelector('.barra');
   var portada = document.querySelector('.portada--mosaico');
-  if (!barra || !portada) return;
+  var oscuras = [portada, document.querySelector('.contacto')].filter(Boolean);
+  if (!barra || !oscuras.length) return;
   var pendiente = false;
   function revisa() {
     pendiente = false;
-    barra.classList.toggle('barra--oscura', portada.getBoundingClientRect().bottom > barra.offsetHeight);
+    var h = barra.getBoundingClientRect().bottom + 1;
+    barra.classList.toggle('barra--oscura', oscuras.some(function (s) { var r = s.getBoundingClientRect(); return r.top <= h && r.bottom > h; }));
   }
   window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(revisa); } }, { passive: true });
   window.addEventListener('resize', revisa);
